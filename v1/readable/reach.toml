@@ -1,0 +1,25 @@
+# The first prompt of a session reaching a wayfinder map's destination. `read` is `issue.read.*`,
+# `sigil` the agent's skill sigil, and `land` is `land.branch` or `land.here`.
+
+prompt = '''
+Reach the destination of this wayfinder map: {map}
+
+Every ticket on it is closed, so the way is clear. Wayfinder only plans; this session produces what the map was finding its way to.
+
+1. Read the map ({read}): its Destination, Notes, Decisions so far, Not yet specified and Out of scope. Zoom into the closed tickets' resolutions as you need them, since each decision lives on its ticket.
+2. If anything is left in Not yet specified, settle it first, since no ticket is left to graduate it. Bring every item to me at once, each with your recommendation: one the Destination already covers is removed from the section, one past the destination moves to Out of scope with why, and one still to decide becomes a ticket on the map, wired as wayfinder does. Edit the map to match. If any became a ticket, stop there and say which: the destination waits for its decision, and the map stays open.
+3. Produce the destination as the Destination and Notes describe it, and nothing past it. A spec is written up from the decisions, where and in the form the map says; where it doesn't say, use the repo's spec skill if it has one, such as {sigil}to-spec. A decision is recorded, and a change made in place is made. Open any hand-off issue the Destination asks for, with the split into build issues it asks for, if it does.
+4. {land}
+
+Ask me about anything the decisions leave open before you write it up, rather than deciding it yourself.'''
+
+# On a branch of its own. `open` is `issue.open.*`, `closes` one of `closes.*` or nothing for a
+# local map, `also` is `also` for a local map, and `close` is `issue.close_map.*`.
+"land.branch" = '''You are on a branch of your own in a git worktree. Once what you wrote is committed, push the branch and open a {open}{closes}. Leave the merge to the reviewer.{also} If nothing in the repo changed, {close} instead.'''
+"land.here" = '''Commit what you wrote to the repo, if anything, then {close}.'''
+also = ''' Also {close}, in the same pull request.'''
+
+# The pull request closes a map on its own forge; one elsewhere it only names, and Switchyard closes
+# once it merges. `comment` is `issue.comment_map.*`.
+"closes.same" = ''' whose body says `Closes {map}`, then {comment}'''
+"closes.other" = ''' whose body links the map ({map}), then {comment}. Switchyard closes the map once it merges'''

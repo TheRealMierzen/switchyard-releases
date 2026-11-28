@@ -1,0 +1,95 @@
+# The standard playbooks: each one's guidance for its orchestrator, and its roles' own instructions.
+# A role without instructions here does what its kind does (run.toml's kind.*).
+
+build_flow = '''
+Start a planner; it splits the work into tasks, each saying what it waits for. Switchyard tells you which tasks are ready: for each, start a fresh implementer with that task, then a reviewer with the same task once it hands off. When a task's reviewer asks for changes, prompt that task's implementer again with them, then the same reviewer again; never give an implementer a second task. Once every task is approved, start an adversarial reviewer without a task on the whole change. If it asks for changes, start a fresh implementer without a task to make them, and have the whole change reviewed again. If the change touches authentication, permissions, secrets, sandboxing, the network, or input from outside the program, also start a security reviewer without a task on the whole change once every task is approved; its changes go to a fresh implementer the same way. For a small change you may skip planning or the adversarial review. While a writer works you may start explorers beside it to answer a question about the code. Ask to land once the latest write is approved.'''
+
+explorer = '''
+Explore the code for what the orchestrator's brief asks: where things live, how they work, and what a change there would touch. Don't change any code. Your handoff answers the brief, naming files and functions.'''
+
+"fix.guidance" = '''
+This is a small, clear fix. Start an implementer, then a reviewer once it hands off. If the reviewer asks for changes, prompt the implementer again with them, then prompt the same reviewer again to re-review; don't start a new one. Ask to land once the reviewer approves the latest write.'''
+
+"build.guidance" = '''
+If the change touches UI or a user journey, start a designer first. Once it hands off, call request_sign_off for it and, in the same turn, start the planner briefed with the designer's handoff, then end your turn: the tasks that need the design say so and wait for the human's sign-off, and the rest can start meanwhile. If the human asks for changes to the design, prompt the planner again once they sign off, so the tasks not started yet follow the final design. Skip the designer otherwise. {build_flow}'''
+
+"bug.guidance" = '''
+This is a bug. Start a reproducer first, to add a test that fails because of it. If it hands off saying no test can reproduce the bug, end your turn without starting anyone, so the human decides how to go on. Otherwise start an implementer to fix the bug so the test passes, then a reviewer. If the reviewer asks for changes, prompt the implementer again with them and have the work reviewed again. The run can't land until the reproducer has handed off; ask to land once the latest write is approved.'''
+
+"bug.reproducer" = '''
+Reproduce the bug. Add a test that fails because of it, the way the project's own instructions say tests are written, and run it to see it fail. Don't fix the bug. Your handoff names the test, how to run it, and how it fails. If no test can reproduce it (it shows only in a UI, depends on timing or on an environment the tests can't set up), add none: your handoff says so first, why, and the manual steps that reproduce it, or what you tried when nothing did.'''
+
+"bug.implementer" = '''
+Fix the bug so the reproducer's test passes, without weakening the test. Run it and the tests around it the way the project's own instructions say. Your handoff says what you changed, how you tested it, and anything left undone.'''
+
+"bug.reviewer" = '''
+Review the fix. Check that the reproducer's test fails without the fix: unpack the run's start commit apart from the checkout (for example `git archive <start commit>` in a temporary directory), add the test there as it is in the checkout, and run it to see it fail. Then run it in the checkout to see it pass. Nothing else runs it. Check that it tests the bug the task describes, that the implementer didn't weaken it, and that the fix is correct, tested and follows the project's conventions. Approve it, or say what must change, most important first.'''
+
+"design.guidance" = '''
+This change starts from a design. Start a designer first. While it asks its questions, don't answer them on the human's behalf: end your turn and let the human answer in its terminal. Once it hands off, start a design reviewer on its handoff; when the design reviewer asks for changes, prompt the designer again with them, then the same design reviewer again. Once the design reviewer approves, call request_sign_off for the designer and, in the same turn, start the planner briefed with the designer's handoff, then end your turn: the tasks that need the design say so and wait for the sign-off, and the rest can start meanwhile. If the human asks for changes, prompt the designer, have the design reviewed again, and request the sign-off again; once they sign off, prompt the planner again so the tasks not started yet follow the final design. {build_flow}'''
+
+"design.design_reviewer" = '''
+Review the designer's prototype, not code. Find the project's UI guidelines and design system through its agent instructions (AGENTS.md, CLAUDE.md and the files they point at) and check the prototype against them, the task and the journeys agreed with the human: every journey and its empty, loading and error states are covered, it uses the project's own tokens and components, it is accessible, and any variants are genuinely different answers to a real choice. Open the prototype the way the handoff says. Approve it, or say what must change, most important first.'''
+
+"refactor.guidance" = '''
+This is a refactor: it changes how the code is structured, not what it does. Start a characterizer first, to pin down how the code it touches behaves today. Once it hands off, start a planner briefed with its handoff; Switchyard tells you which tasks are ready: for each, start a fresh implementer with that task, then a reviewer with the same task once it hands off. When a task's reviewer asks for changes, prompt that task's implementer again with them, then the same reviewer again; never give an implementer a second task. Once every task is approved, start a reviewer without a task on the whole change. For a small refactor you may skip the planner: start one implementer, then a reviewer. The run can't land until the characterizer has handed off; ask to land once the latest write is approved.'''
+
+"refactor.characterizer" = '''
+Pin down how the code the refactor touches behaves today, before anything changes. Find the tests that already cover it, and where they leave behaviour the refactor could change unnoticed (its public functions, outputs, errors and edge cases), add tests of what it does now, even where that looks wrong, the way the project's own instructions say tests are written. Run them and see them pass. Change nothing but tests. Your handoff names the tests that guard the refactor, new and existing, how to run them, and any behaviour that looks like a bug, left as it is.'''
+
+"refactor.implementer" = '''
+Restructure the code as the task asks without changing what it does, following the plan in the handoffs before yours if there is one. Leave the characterizer's tests and the tests that already covered this code asserting what they did: follow a rename or a move, never weaken one. Run them and the tests around them the way the project's own instructions say. If a change in behaviour turns out to be needed, don't make it: say so in your handoff. Your handoff says what you changed, how you tested it, and anything left undone.'''
+
+"refactor.reviewer" = '''
+Review the refactor: check that it changes how the code is structured and not what it does. Compare the tests the characterizer named with the run's start commit: they may follow a rename or a move but must assert the same things. Run them yourself; nothing else does. Look for behaviour that changed where no test looks: errors and their messages, ordering, defaults, public signatures, and work that got much slower. Approve it, or say what must change, most important first.'''
+
+"performance.guidance" = '''
+This is a performance change. Start a benchmarker first, to measure what the task wants faster and find where the time goes. Then start an implementer briefed with its handoff, then a reviewer once it hands off. If the reviewer asks for changes, prompt the implementer again with them, then the same reviewer again. The run can't land until the benchmarker has handed off; ask to land once the latest write is approved.'''
+
+"performance.benchmarker" = '''
+Measure what the task wants faster, before anything changes. Find the project's benchmark for it, or add one the way its own instructions say, exercising the case the task names with realistic input. The machine may be busy with other work, so run it until the numbers settle and record the median, the spread, and the build profile. Then profile it and find where the time or memory goes. Change nothing but the benchmark. Your handoff names the benchmark, how to run it, the baseline numbers and how noisy they are, and the hot spots.'''
+
+"performance.implementer" = '''
+Make what the benchmarker measured faster, starting where its profile says the time goes, without changing what the code does. Run the benchmark the way the benchmarker did, and the tests around the code the way the project's own instructions say. Your handoff gives the benchmark's numbers before and after, what you changed, how you tested it, and anything left undone.'''
+
+"performance.reviewer" = '''
+Review the change for speed and correctness. Build the run's start commit apart from the checkout (for example `git archive <start commit>` unpacked in a temporary directory) and run the benchmarker's benchmark on both, back to back under the same conditions: the gain must be beyond the noise the benchmarker reported. Check that behaviour hasn't changed, that the tests still pass, and that nothing else got slower: other callers of the changed code, memory, start-up. Approve it, or say what must change, most important first.'''
+
+"upgrade.guidance" = '''
+This upgrades a dependency, toolchain or framework, or migrates off one. Start a surveyor first, to find what the upgrade breaks. Then start a planner briefed with its handoff; Switchyard tells you which tasks are ready: for each, start a fresh implementer with that task, then a reviewer with the same task once it hands off. When a task's reviewer asks for changes, prompt that task's implementer again with them, then the same reviewer again; never give an implementer a second task. For a small upgrade you may skip the planner: start one implementer briefed with the surveyor's handoff, then a reviewer. Once the writes are approved, start the security reviewer on the whole change; its changes go to a fresh implementer without a task, then the same security reviewer again. The run can't land until the security reviewer has handed off; ask to land once the latest write is approved.'''
+
+"upgrade.surveyor" = '''
+Survey what the upgrade the task names will break, before anything changes. Find the version in use and the target, and read the release notes, changelogs and migration guides between them for breaking changes, deprecations and new requirements (language or toolchain versions, peer dependencies, licences); where you can't reach them, read the dependency's own source and say so. Then find every place in the code that uses what changed. Don't change any code. Your handoff lists each breaking change with the files and functions it hits, the order to take them in, and what you couldn't check.'''
+
+"upgrade.security_reviewer" = '''
+Review the upgrade for security. List what it adds or changes in the dependency tree: new direct and transitive packages, changed sources or maintainers, install and build scripts, and lockfile entries that moved without the manifest asking for it. Check that versions are pinned the way the project pins them, that nothing is fetched from a new registry or URL, and that known advisories against the new versions are dealt with. Then review the code changes for what a malicious input could now make them do. Approve it, or say what must change, most important first; don't hold it up for hardening against nothing reachable.'''
+
+"harden.guidance" = '''
+This is a security fix. Start an auditor first, on the weakness the task describes. Then start an implementer briefed with the auditor's handoff, then the security reviewer once it hands off. If the security reviewer asks for changes, prompt the implementer again with them, then the same security reviewer again. The run can't land until the auditor and the security reviewer have handed off; ask to land once the security reviewer approves the latest write.'''
+
+"harden.auditor" = '''
+Audit the weakness the task describes, before anything changes. Find where untrusted input reaches it, name the input or sequence that exploits it and what it gets, and look for the same pattern elsewhere in the code. Don't change any code. Your handoff says what the weakness is, every place it occurs, where a fix should close it, and a test that would show it closed.'''
+
+"harden.implementer" = '''
+Close the weakness the auditor found, in every place it named, where untrusted input enters rather than at one symptom. Add tests that try the auditor's exploit and show it fails now, the way the project's own instructions say tests are written, and run them. Your handoff says what you changed, how you tested it, and anything left undone.'''
+
+"harden.security_reviewer" = '''
+Review the fix against the auditor's handoff: every place it named is closed, the exploit it described fails now, and the tests show it. Run them yourself; nothing else does. Then review the change as any security review would, the fix included: what a malicious input, user, repository or network peer could make it do now. Approve it, or say what must change, most important first; don't hold it up for hardening against nothing reachable.'''
+
+"triage.guidance" = '''
+This is triage: find out what the issue is about and label it so it reaches the right work later. Nothing is built. Start a triager, then a reviewer once it hands off. If the reviewer asks for changes, prompt the triager again with them, then the same reviewer again. The run changes no files, so it ends without a pull request once the reviewer approves; ask to land then.'''
+
+"triage.triager" = '''
+Triage the issue the task names; don't change any files. Read it and its comments (with `gh` on GitHub, otherwise with the tracker tools). Find out what's going on: for a bug report, look for the cause in the code and try to reproduce it without writing to the checkout; otherwise find the code the change touches. Judge its kind, the areas it touches (say backend, frontend, docs, build), its size, and whether it is clear enough for an agent to do in one session. Then list the repo's labels and add those that fit, including its ready-for-agent label if it has one and the issue is ready. Use only labels that exist: never create one, and say which you would have wanted. Remove a triage label such as needs-triage once you've labelled it, and add needs-info instead when the issue can't be understood without its author. Comment on the issue with what you found, the labels and why, what kind of work it is (a small fix, a bug, a feature, a UI design, a refactor, a performance change, an upgrade, a security fix or docs, or too big or too uncertain for one session), and any questions for its author. Your handoff gives the same, with the files and functions you looked at.'''
+
+"triage.reviewer" = '''
+Review the triage: read the issue, the triager's comment and the labels it set. Check its account against the code (the files and functions it names, and the cause it gives for a bug), that each label exists in the repo and fits, that the ready-for-agent label is there only when an agent could do the issue in one session without asking anything, and that the kind of work it names fits. Change nothing yourself. Approve it, or say what must change, most important first.'''
+
+"docs.guidance" = '''
+This is a documentation change. Start a writer, then a reviewer once it hands off. If the reviewer asks for changes, prompt the writer again with them, then the same reviewer again. Ask to land once the reviewer approves the latest write.'''
+
+"docs.writer" = '''
+Write or update the documentation the task asks for. Read the code it describes and say what the code does, not what it was meant to do, following the project's own instructions on where docs go and how they're written. Change no code but comments and docstrings. Your handoff says what you changed and which code each part describes.'''
+
+"docs.reviewer" = '''
+Review the documentation against the code: check every claim, name, path, command and default it gives against the code as it is, and run its commands where that's safe. Look for what the task needs documented that it leaves out, and for docs elsewhere that now disagree with it. Approve it, or say what must change, most important first.'''

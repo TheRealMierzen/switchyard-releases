@@ -1,0 +1,81 @@
+# The slot rules, for a session whose project has slots on.
+
+rules = '''
+Builds and tests on this machine take turns. A heavy command (one that compiles, links, bundles, runs a test suite or builds an image) needs a slot. For this project these include: {list}. When you run one, Switchyard runs it through `switchyard slot -- …`, which may wait for its turn before it starts. Let it wait. If you judge something heavy that isn't on the list (a script, a make target, an unfamiliar tool), run it as `switchyard slot -- <command>` yourself. Never work around the wait: don't call the tool by another name or path, wrap it to escape matching, split it up, or touch `SWITCHYARD_*` variables. Don't interrupt a waiting command to retry it. If a command is refused, don't run it another way. Carry on with work that doesn't need it, and say it didn't run (in a run, put that in your handoff).'''
+
+# The `switchyard:` lines `switchyard slot` prints, after `switchyard: `. The daemon sends its own
+# with its replies; the wrapper uses its build's only when it never reached the daemon.
+waiting = '''waiting for a slot ({why})'''
+got = '''got a slot after {waited}'''
+# `hint` is what the daemon had to say of a command that ran this long.
+took = '''that took {took}. {hint}'''
+not_run = '''not run: {reason}'''
+unreachable = '''Switchyard couldn't be reached, so this runs without a slot'''
+no_shell = '''couldn't start a shell to run it: {error}'''
+nothing = '''nothing to run'''
+"split.lost" = '''Switchyard went away, so the parts it has no result for run here'''
+"split.no_shell" = '''couldn't start a shell to run {what}: {error}'''
+"split.merge" = '''the merge command'''
+"split.part" = '''part {index}'''
+
+# Why a command waits, which the daemon says. `holders` names the commands holding the slots.
+"why.machine_hold" = '''a hold is on for this machine'''
+"why.project_hold" = '''a hold is on for {project}'''
+"why.machine_cap" = '''machine {used}/{cap}: {holders}'''
+"why.project_cap" = '''{project} {used}/{cap}: {holders}'''
+"why.in_line" = '''{why}; {place} in line'''
+
+# Why a waiting command was turned away, when not by you with a reason of yours.
+"reason.ended" = '''it was ended before it started'''
+"reason.session_ended" = '''its session ended'''
+"reason.turned_away" = '''turned away in Switchyard'''
+
+# A shell command its place denies, refused by the hook before it runs.
+denied = '''`{command}` is a denied command in this project's Switchyard sandbox settings. Don't try to run it another way; say it didn't run.'''
+
+# A split test run's result, which the wrapper writes into the command's output: its header, the rule
+# over each part's output (the `──` marks and ` · ` between a computer and its OS are the code's), the
+# closing line, and what's said of reports, a before-a-part command and the merge. `os` is the OS's
+# name, or `split.unknown_os`; `on` is where a part ran, as `{name}, {os}`. The daemon sends these, so
+# the wrapper says them in the set it uses.
+"split.header.offload" = '''Run on {name} ({os}) at {commit}, not on this computer: nothing it built or wrote is here.'''
+"split.header" = '''Split {count} ways at {commit}: {parts}.'''
+"split.header.part" = '''part {index} on {name} ({os})'''
+"split.header.part_here" = '''part {index} on this computer ({name}, {os})'''
+"split.rule.here" = '''{name} (this computer)'''
+"split.rule.lost" = '''lost ({why}), run here · {here}'''
+"split.rule.part" = '''part {index} of {count} · {at}'''
+"split.verdict.offload" = '''Exit {exit}, from {name} ({os}).{lost}'''
+"split.verdict.offload_lost" = ''' It was lost on the other host ({why}) and ran here.'''
+"split.verdict.passed" = '''Exit 0, from all {count} parts.'''
+"split.verdict.failed" = '''Exit {exit}, from part {index} ({on}).'''
+"split.verdict.also" = ''' Part {index} also failed, with exit {exit} ({on}).'''
+"split.verdict.lost" = ''' Part {index} was lost ({why}) and ran here.'''
+"split.cut" = '''[the start of this part's output was cut: its last {mb} MB follow]'''
+"split.before_failed" = '''The before-a-part command (`{command}`) exited {exit}, so part {index} didn't run.'''
+"split.reports.not_copied" = '''Part {index}'s reports couldn't be copied: {error}.'''
+"split.reports.leaves" = '''The report path `{path}` leaves the checkout, so nothing is collected from it.'''
+"split.reports.missing" = '''Part {index}'s reports are missing: {why}.'''
+"split.merge.rule" = '''merge'''
+"split.merge.failed" = '''The merge command (`{command}`) exited {exit}. The exit code below is the parts' own.'''
+"split.unknown_os" = '''unknown OS'''
+"split.gone" = '''Switchyard went away'''
+
+# Why a lent part was lost (`why` above), from what its lender said, and why its reports didn't come
+# back. `name` is the lender's. These are the daemon's, sent to the wrapper as values.
+"split.lost.ended" = '''ended on {name}'''
+"split.lost.time" = '''reached its time limit on {name}'''
+"split.lost.memory" = '''ran out of memory on {name}'''
+"split.lost.commit" = '''{name} couldn't get the commit'''
+"split.lost.wall" = '''{name} couldn't start its wall'''
+"split.lost.before" = '''its before-a-part command failed on {name}'''
+"split.lost.toolchain" = '''{name} can't start its command'''
+"split.lost.refused" = '''{name} didn't start it'''
+"split.lost.away" = '''{name} went away'''
+"split.lost.said" = '''{how}: {said}'''
+"split.left.relayed" = '''the connection to {name} is relayed, not direct'''
+"split.left.limit" = '''they are over {mb} MB or {files} files'''
+"split.left.path" = '''a report path leaves the checkout'''
+"split.left.away" = '''{name} went away before they were back'''
+"split.left.refused" = '''{name} didn't send them'''
+"split.left.here" = '''they couldn't be written here ({why})'''

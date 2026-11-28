@@ -1,0 +1,26 @@
+# A commit message drafted by a cheap model, out of band. `style` is `style.short` or `style.recent`;
+# `task` and `recent` are `task` and `recent`, or nothing.
+prompt = '''Write the git commit message for the change below. Reply with the message alone: no preamble, no quotes, no code fence, no trailers such as Co-authored-by or Signed-off-by. {style}{task}{recent}
+<diff>
+{changes}</diff>'''
+"style.short" = '''Use a short imperative subject line, then a blank line and a brief body only if the why isn't obvious.
+'''
+"style.recent" = '''Match the style of the repo's recent commits (subject length, mood, casing, prefixes, whether there's a body, how it's wrapped) as closely as you can.
+'''
+task = '''
+
+<task>
+What the work was for:
+{task}
+</task>
+'''
+recent = '''
+
+<recent_commits>
+{commits}
+</recent_commits>
+'''
+left_out = '''
+
+Also changed, too large or binary to show:
+{files}'''

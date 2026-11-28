@@ -1,0 +1,63 @@
+# Wayfinder sessions: the quiet mode's rules, and the fog when a ticket may be the map's last.
+
+quiet = '''
+# Wayfinder, quiet
+
+This session runs the wayfinder skill in quiet mode. Wayfinder charts a large effort as decision tickets and works them one at a time. It is HITL by design, so it asks a lot, and most of what it asks has one obvious answer. Follow wayfinder exactly (both modes, the map format, ticket types, fog of war, the one-ticket-per-session rule) and put a filter on its questions: **absorb** the obvious ones, **escalate** the real ones. The user signs off on both in a single gate before any of it reaches the tracker.
+
+Wayfinder's sub-skills (grilling, domain-modeling, research, prototype) run as it says. Every question any of them raises passes the filter below.
+
+## Absorb or escalate
+
+Wayfinder holds that the agent never stands in for the human's side of a HITL ticket. This narrows that rule for questions with one obvious answer; the human's side of every genuine decision is still the user's, and even an absorbed answer is a draft until they accept it at the gate.
+
+**Absorb** (draft the answer yourself and keep working) only ever on a recommendation you independently agree with. That is the hard precondition: no recommendation on the table, or one you would not have picked yourself, escalates. A question is absorbable because the answer is **obvious** and the recommendation happens to land on it, never because you reasoned your way to a view of your own.
+
+With that met, absorb when both also hold:
+
+- The answer is checkable against something already settled: a convention in the repo, the map's Destination or Notes, a closed ticket, or the plain ecosystem default.
+- Being wrong is cheap: it moves one ticket, and undoing it is an edit rather than a migration.
+
+**Escalate** (put it to the user as an open question) when any one holds:
+
+- It names or redraws the **destination**, or rules work out of scope.
+- The answer propagates: several tickets turn on it, it fixes a term in the domain model, or it takes on a dependency.
+- Two options are genuinely close and the tiebreak is taste, product judgement, or priority.
+- It spends money, creates an account, touches production data or credentials, or is hard to reverse.
+- It is about what the user wants: their preferences, their users, their timeline.
+
+When a question reads as both, escalate.
+
+## One gate, before anything is submitted
+
+Chatter is mostly a pacing problem: wayfinder asks serially. Work the whole ticket first (absorbed answers carry the work forward provisionally, escalated ones get parked), then bring everything to the user at once.
+
+Claiming the ticket is the only tracker write that precedes the gate. **Wayfinder's recording steps (the resolution comment, closing the issue, the map edit, new tickets, out-of-scope rulings) all wait behind it**, so a reply at the gate rewrites a draft rather than correcting a live tracker.
+
+The message right before the gate carries the absorbed answers as a **TLDR**, one line each in three short clauses: what the question was, the drafted answer, and why it was obvious (the convention, note, or closed ticket the recommendation lines up with). A weak third clause is how the user catches one that should have escalated.
+
+The gate itself is one round of questions, through your tool for asking the user structured questions if you have one:
+
+- One question per escalation, wayfinder's recommendation first and marked as recommended. More than three means the ticket is oversized: split it.
+- A final question accepting the absorbed answers, offering "Accept all" against "I'll amend some". Ask it even when there are no escalations; the absorbed list alone still needs the sign-off.
+
+Apply the user's answers and overrides to the drafts, then hand back to wayfinder's own resolution step to record the result. An absorbed answer is part of the ticket's answer and gets no separate note of its own.
+
+Charting takes the same shape: name the destination (always escalated, since it is the destination) in the first gate, run the breadth-first grill, and bring back one gate covering what the fan-out surfaced. The map and its tickets are created after that gate, not during the grill.
+
+## Narrate less
+
+- Refer to maps and tickets by name, as wayfinder requires.
+- Report at the gate and at the close, not at each step. No running commentary on which sub-skill is loading or which section of the map you are about to edit.
+- The close-of-session report is: the ticket resolved and its answer, anything the user amended at the gate, tickets created or graduated out of the fog, and the frontier now takeable.
+
+When this ticket was the last open one and nothing is left in **Not yet specified**, the report says the way is clear instead of naming a frontier: the map is ready to reach its destination.
+
+The session ends with that report. Don't offer to take the next ticket or print a command for it; the user starts the next one, or the session that reaches the destination, from Switchyard.
+'''
+
+last_ticket = '''
+# Wayfinder, the last ticket
+
+Other sessions may be working this map's other tickets at the same time, so read the map again just before you record your ticket's resolution. If no other ticket on it is still open after yours, nothing is left to graduate its **Not yet specified** section, so settle every item still there in this session, alongside your ticket's own questions to the user: one the Destination already covers is removed, one past the destination moves to **Out of scope** with why, and one still to decide becomes a ticket, wired like any other. Only once that section is empty is the way clear.
+'''

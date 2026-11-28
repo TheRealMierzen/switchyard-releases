@@ -1,0 +1,32 @@
+# What a session linked with others is told, and said back. `marker` is a peer's marker, which the
+# code reads back, so it's a value; `peers` lists the peers' handles.
+delivery = '''Message from {from}{place}:
+
+{message}
+
+To reply, call `send_to_peer` with `{from}` and your message (without that tool, end your turn with {marker} and your message).'''
+long = '''It's long, so it's in {path}. It starts:
+
+{head}'''
+
+# `peers` has a line for each peer.
+link = '''Switchyard linked this session with other agent sessions, so you can message them. Your peers:
+
+{peers}
+
+To message one, call `send_to_peer` with its handle and your message. Switchyard pastes it into that peer's session at its next idle point, and what it answers reaches you as a prompt starting with "Message from" once your turn has ended, so don't wait for it. Only if you have no `send_to_peer` tool, end your turn with a line of its own `{marker}`, then your message under it, one block per peer; anything before the first such line stays your reply to the user. Only message when it helps: each message starts a turn for them. Nothing needs an answer now.'''
+unlink = '''Switchyard unlinked `{handle}`: you can no longer message it, and anything waiting between you was dropped.'''
+handed_over = '''`{handle}` now runs on {provider}; same handle.'''
+no_such_peer = '''No peer named `{handle}`, so that message wasn't sent. Your peers are {peers}.'''
+misread = '''Switchyard couldn't read `{line}` as a message, so nothing was sent. Put `{marker}` on a line of its own, with nothing else on it, and the message on the lines under it. Your peers are {peers}.'''
+not_a_session = '''This isn't a Switchyard session.'''
+unlinked = '''This session isn't linked with any other, so there's nobody to message. The user links sessions with Link to… on a session's menu.'''
+which_peer = '''Say which peer it's for. Your peers are {peers}.'''
+empty = '''The message is empty, so nothing was sent.'''
+held = '''Held: the sessions linked here have passed {cap} messages since the user last prompted one, so this one waits until the user lets it through. Don't send it again; end your turn.'''
+sent = '''Sent to `{handle}`: it goes into its session at its next idle point. What it answers reaches you as a prompt once your turn has ended, so don't wait for it.'''
+
+# Files saved in the File view while the session worked: `files` names each, with its lines.
+saved = '''Saved in Switchyard while you worked: {files}'''
+"saved.line" = '''{path} (line {line})'''
+"saved.lines" = '''{path} (lines {lines})'''

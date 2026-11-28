@@ -1,0 +1,12 @@
+# The first prompt of a session taking over another's work. `model` is ` (<model>)` when it named one,
+# and `wrote` is `wrote` when it left a handover.
+takeover = '''[Switchyard] You're taking over this work from {agent}{model}, which was working here with me. Our conversation so far is in {conversation}.{wrote} Read it and check the work is where it says, then tell me in a few lines where things stand and what's next, and wait for me.'''
+wrote = ''' It also wrote a handover, at {handover}; read that too.'''
+
+# A session's conversation as another agent reads it (a takeover, the improver, Explain): who said
+# each part (`you`, or the agent's name), and the tools used between them (`used`). `model` is
+# `doc.model` when the session names one. Headings' `#` marks and italics are the code's.
+"doc.intro" = '''The conversation so far with {agent}{model}, in {dir}.'''
+"doc.model" = ''' ({model})'''
+"doc.you" = '''You'''
+"doc.used" = '''Used {tools}.'''

@@ -1,0 +1,4 @@
+# The test split rules, for a session whose project splits its tests across teammates' computers.
+
+rules = '''
+Some test commands here may be split across teammates' computers: {commands}. Run them whole and exactly as written, and don't shard them or split them by hand. Only committed and pushed work is sent, and the result names the commit that was tested and where each part ran. If a part that ran on another computer fails, run the failing tests alone to confirm: that always runs here. To keep a whole run on this computer, use `switchyard slot --here -- <command>`.'''

@@ -1,0 +1,35 @@
+# A session started on an issue: its first prompt without a skill, how its work lands as a pull
+# request, and how an agent reaches the tracker the issue is on.
+
+plain = '''Work on this issue: {target}'''
+
+# How work on a branch of its own lands. `open` is one of `open.*`; `closes` is `closes`, or nothing
+# for a local file; `into` is one of `into.*`, or nothing into the default branch.
+pull_request = '''You are on a branch of your own in a git worktree. Once the work is committed, push the branch and open a {open}{closes}.{into} Leave the merge to the reviewer.'''
+
+# `title` is `title` on Shortcut, Linear and Jira, else nothing.
+closes = '''{title} whose body says `Closes {url}`'''
+title = ''', whose title starts with `{reference}`,'''
+
+"into.github" = ''' Your branch started from `{branch}`, not the default branch, so the pull request goes into `{branch}`: pass `--base {quoted}`.'''
+"into.gitlab" = ''' Your branch started from `{branch}`, not the default branch, so the merge request goes into `{branch}`: give the tool that as its `base`.'''
+
+"open.github" = '''pull request with `gh pr create`'''
+"open.gitlab" = '''merge request with the `tracker_open_pull` tool, which opens it on GitLab for you,'''
+
+# Which issue a session on an issue's branch is on, after its prompt.
+branch = '''This is {id}, and this checkout is on its branch `{branch}`. Commit its work there and push that branch; don't move this checkout to another branch.'''
+
+# How an agent reads, edits and closes items on the tracker a reference is on: `gh` on GitHub, the
+# file for a local one, Switchyard's tracker tools on another tracker.
+"read.github" = '''`gh issue view {target} --comments`'''
+"read.local" = '''the file'''
+"read.other" = '''with the `tracker_read` tool, which reaches {tracker} for you'''
+"write.github" = '''Edit the issue's body with `gh issue edit --body-file`, keeping what it says and adding yours under a `## Spec` heading'''
+"write.local" = '''Add yours to the file under a `## Spec` heading, keeping what it says'''
+"write.other" = '''Edit the issue's body with the `tracker_edit` tool, keeping what it says and adding yours under a `## Spec` heading'''
+"close_map.github" = '''close the map with a comment linking the result (`gh issue close {target} --comment ...`)'''
+"close_map.local" = '''close the map: add a `Status: closed` line under its title, and a line linking the result'''
+"close_map.other" = '''close the map with the `tracker_close` tool, with a comment linking the result'''
+"comment_map.github" = '''comment on the map linking the pull request'''
+"comment_map.other" = '''comment on the map linking the pull request, with the `tracker_comment` tool'''

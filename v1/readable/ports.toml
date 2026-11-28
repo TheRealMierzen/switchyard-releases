@@ -1,0 +1,39 @@
+# Loopback ports through the daemon, and the hosts on a private network a place allows.
+
+rules = '''
+Each of your shell commands has a loopback of its own here: a server one starts can't be reached from your next command, from the browser or from other sessions, and this PC's 127.0.0.1 can't be reached from them. This project lets you reach and serve on these ports of this PC's loopback: {ports}. To reach one from a command, run it as `switchyard reach <port> -- <command>`: 127.0.0.1:<port> inside it is this PC's for as long as it runs. To put a server a command starts on this PC's loopback, where the browser and other sessions find it, run it as `switchyard serve <port> -- <command>`: it's served while the command runs, so start a dev server that way, in the background, and reach it from later commands with `switchyard reach <port>`. Each takes several ports, and the other's as a flag: `switchyard serve 5173 --reach 8000 -- npm run dev`. A port off the list is refused. If the task needs one, ask the user for it with your `request_port` tool, which waits for their answer; without that tool, or once they've said no, say which port you need rather than try another way.'''
+
+none = '''
+none yet (its Loopback ports, in its Sandbox settings in Switchyard, are empty)'''
+
+hosts = '''
+This project also allows these hosts on the private network: {list}. Your commands can't connect to them directly: the sandbox sends a private address past its proxy, where it fails. Run a command that needs one as `switchyard reach <host>:<port> -- <command>` and have it connect to 127.0.0.1:<port> instead, which is that host's port for as long as it runs (`switchyard reach 18123=<host>:<port>` puts it on 127.0.0.1:18123). Any TCP client works that way. Something that checks the name it connected to, HTTPS against a certificate or a server choosing by `Host`, may need the host's name set back on its side. A host or port off the list is refused: say so rather than try another way.'''
+
+# What `switchyard reach` and `switchyard serve` say on a `switchyard:` line of a command's output.
+# `target` is what it was to reach (`line.port`, or a host and port); `why` is why not.
+"line.nothing_to_run" = '''nothing to run'''
+"line.no_carrying" = '''couldn't start carrying ports, so this runs without them'''
+"line.cant_listen" = '''not reaching {target}: can't listen on 127.0.0.1:{local} here ({error})'''
+"line.serving" = '''serving 127.0.0.1:{port} on this PC while this runs'''
+"line.not_serving" = '''not serving 127.0.0.1:{port} on this PC: {why}'''
+"line.not_reaching" = '''not reaching {target}: {why}'''
+"line.no_shell" = '''couldn't start a shell to run it: {error}'''
+"line.port" = '''this PC's port {port}'''
+"line.unreached" = '''Switchyard couldn't be reached'''
+"line.unanswered" = '''Switchyard didn't answer'''
+"line.no_address" = '''no daemon address'''
+"line.bad_token" = '''a token that isn't a header'''
+
+# Why the daemon won't carry a session's port (`why` above). `name` is `refused.session` or
+# `refused.another_session`.
+"refused.unknown_session" = '''its session is unknown'''
+"refused.port_not_listed" = '''port {port} isn't in {place}'s loopback ports (its Sandbox settings in Switchyard); don't try another way'''
+"refused.host_not_listed" = '''{host}:{port} isn't in {place}'s allowed domains (its Sandbox settings in Switchyard); don't try another way'''
+"refused.lookup_failed" = '''{host} couldn't be looked up ({error})'''
+"refused.lookup_slow" = '''{host} couldn't be looked up in time'''
+"refused.no_address" = '''{host} has no address'''
+"refused.never" = '''{host} is at {ip}, which no place may reach'''
+"refused.served" = '''{name} serves 127.0.0.1:{port} on this PC already'''
+"refused.session" = '''"{name}"'''
+"refused.another_session" = '''another session'''
+"refused.in_use" = '''127.0.0.1:{port} is in use on this PC ({error})'''

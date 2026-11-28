@@ -1,0 +1,54 @@
+# The improver's first prompt: look back on a run or a session and suggest how the project's agent
+# setup could make the next one go better. `opening`, `what` and `it` are those of `run.*` or
+# `session.*`; `land` is `land` (with `open` one of `open.*`) or `advise`.
+prompt = '''{opening} and suggest how this project's agent setup could make the next one go better. Change nothing until I say which suggestions to take.
+
+What happened is in {dir}: {what}. Read the project's agent setup too: AGENTS.md and CLAUDE.md files (the nested ones as well), skills under `.claude/skills` and `.agents/skills`, rules under `.claude/rules` and `.cursor/rules`, and `.claude/settings.json`.
+
+Look for where {it} lost time or went wrong, and what would have headed it off: commands guessed or run wrong, the layout or conventions found out the hard way, instructions missing, stale, contradicted or ignored, the same mistake caught by a reviewer more than once, permission prompts that keep coming, a workflow that a skill would have done better.
+
+Then end your turn with your suggestions as a numbered list, at most about eight, the strongest first. Each says what happened (which session, and its words where they help), the change, and why it would help. A change is one of:
+- an addition to or fix of an AGENTS.md or CLAUDE.md, with the text;
+- a new or changed project skill, with what it does and when it triggers;
+- a rule, or a `.claude/settings.json` change such as a permission or a hook, with the text;
+- a skill or plugin worth installing that already exists, with where it's from (advice only).
+Suggest only what {it} shows, and only what will matter again: nothing that just restates the code or the git history, and nothing about this task alone. Fewer, sharper suggestions beat many; none is a fine answer, if that's what {it} shows.
+
+I'll answer with the numbers I take, perhaps changed. {land}'''
+"run.opening" = '''A run of agents has just ended. Look back on it'''
+"run.what" = '''`run.md` says what the run was and how it ended, `conversations/` holds each session's conversation, and `handoffs/` what each worker handed on, if they were kept'''
+"run.it" = '''the run'''
+"session.opening" = '''I'd like you to look back on a session of an agent's in this project'''
+"session.what" = '''`session.md` says what it was working on and where it stands, and `conversations/` holds its conversation so far'''
+"session.it" = '''the session'''
+land = '''Then make only the changes I took, in this worktree. It is on a branch of its own off the default branch, apart from {it}'s: never touch {it}'s branch or its pull request. Commit them the way the project's own instructions say, then {open}. Its description lists each change and what in the run it came from. Recommendations to install something are advice only: never commit them. If I take nothing you'd commit, change nothing and say so.'''
+"open.gitlab" = '''push the branch and open a merge request with the `tracker_open_pull` tool'''
+"open.github" = '''push the branch and open a pull request with `gh pr create`'''
+"open.none" = '''leave the commit on this branch; this repo has nowhere to open a pull request, so say so'''
+advise = '''There is no repo here, so only advise: change nothing, and say what you'd have changed for the ones I took.'''
+
+# What the improver reads of a run (`run.md`) and of a session (`session.md`). Headings' `#` marks,
+# list bullets and blank lines are the code's.
+"reads.run" = '''The run'''
+"reads.task" = '''The task:'''
+"reads.unlanded" = '''You finished it without landing it.'''
+"reads.landed.pull" = '''It landed by opening a pull request from its branch.'''
+"reads.landed.here" = '''It landed by committing its work where it was.'''
+"reads.nothing" = '''It had nothing to land.'''
+"reads.playbook" = '''It ran on the playbook {name}.'''
+"reads.sessions" = '''Its sessions, in the order they started'''
+"reads.status.handed_off" = ''', handed off'''
+"reads.status.skipped" = ''', skipped by you'''
+"reads.status.paused" = ''', left asking you something'''
+"reads.status.working" = ''', never handed off'''
+"reads.rounds" = ''', {count} rounds'''
+"reads.verdict.approved" = ''', approved'''
+"reads.verdict.changes" = ''', asked for changes'''
+"reads.refused" = '''Moves of the orchestrator's that were refused'''
+"reads.session" = '''The session'''
+"reads.working_on" = '''It was working on:'''
+"reads.untitled" = '''It has no title; its conversation says what it was working on.'''
+"reads.ran" = '''It ran on {agent}{branch}{end}'''
+"reads.branch" = ''', on the branch `{branch}`'''
+"reads.live" = ''', and is still going: its conversation may not be over.'''
+"reads.stopped" = ''', and has stopped.'''

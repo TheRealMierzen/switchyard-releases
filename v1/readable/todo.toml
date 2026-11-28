@@ -1,0 +1,23 @@
+# What the TODO tools tell an agent: the list, the time here, how its ask ended, and why a call
+# can't be done. A list's line (`#3 [x] text (…)`) is the code's; `due` and `remind` are its words
+# for an item's times. `tool` names a tool; `time` is this computer's local time.
+empty = '''The TODO list is empty.'''
+due = '''due {time}'''
+remind = '''remind {time}'''
+clock = '''Times are this computer's local time; it's now {time}.'''
+done = '''Done. The list now:'''
+said_no = '''The user said no. Don't ask again unless they tell you to.'''
+withdrawn = '''The ask was withdrawn before the user answered.'''
+unanswered = '''The user didn't answer within {minutes} minutes, so it was withdrawn.'''
+
+# Why a call can't be done. `key` names the argument; `text` is what the agent gave.
+no_id = '''Say which item by its id, from {tool}.'''
+no_text = '''Say the item's text.'''
+bad_time = '''Give {key} as a time, YYYY-MM-DDTHH:MM, or "" to take it off.'''
+not_a_time = '''“{text}” isn't a time. Give it as YYYY-MM-DDTHH:MM, this computer's local time.'''
+no_tool = '''There is no TODO tool {tool}.'''
+needs_text = '''An item needs some text.'''
+reminder_gone = '''A reminder needs a time still to come; {time} has gone.'''
+no_item = '''There is no item #{id} on the TODO list. Read it again for the ids.'''
+nothing_to_change = '''Say a new text, done, a due time, a reminder, or more than one.'''
+unsaved = '''The TODO list couldn't be saved: {error}'''

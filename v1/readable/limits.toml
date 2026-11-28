@@ -1,0 +1,6 @@
+# A busy session past its account's wrap-up line, and its resume after the stop. The wrap-up message
+# is typed into the agent's prompt, so it stays one line. `why` is one of `why.*`.
+wrap_up = '''[Switchyard] {why} Prepare for the shutdown now and don't start anything new. If what you're doing can be finished in a few more steps, finish it and leave everything working. If it's too big for that, bring it to a safe stopping point and write a handover document to {handover} covering the goal, what's done, what's half done and where, decisions made and why, open questions, and the exact next steps, so you can pick the work up from it when this session is resumed. Either way, end with a short summary of where things stand.'''
+"why.stop" = '''{account}'s {window} usage is at {used}%, and this session will be shut down at {stop}%.'''
+"why.no_stop" = '''{account}'s {window} usage is at {used}%, past the line set for winding down.'''
+resume = '''[Switchyard] This session was shut down at a usage limit and you left a handover at {handover}. Read it, check the work is where it says, and carry on from its next steps.'''

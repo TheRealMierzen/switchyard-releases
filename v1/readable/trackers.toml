@@ -1,0 +1,56 @@
+# Where a project's issues and maps are, for a session in a repo with no tracker doc.
+
+note = '''
+This repo has no tracker doc ({tracker_doc}), so here is where its work is tracked. Its issues are {issues}. Its wayfinder maps go {maps}: a map is an issue labelled `wayfinder:map` whose tickets are its sub-issues, each labelled `wayfinder:<type>`, claimed by assigning it to yourself and blocked by `Blocked by:` lines or the tracker's own blocking links. Local issues and maps under .scratch/<feature>/ count too.'''
+
+"how.github" = '''
+on GitHub, reached with `gh`'''
+
+"how.local" = '''
+local, as Markdown files under .scratch/<feature>/'''
+
+"how.other" = '''
+on {tracker}{team}, reached only through Switchyard's tracker tools ({tools}), never with a token or tools of your own'''
+
+"how.team" = '''
+ ({team})'''
+
+"issues.several" = '''
+on several trackers, each to be filed on by name ({names}): {hows}'''
+
+"maps.same" = '''
+on the same tracker'''
+
+"maps.same_as_first" = '''
+on the same tracker as the first of them'''
+
+# What the tracker tools say back, or why they can't act. `url` is an issue's or a pull request's;
+# `names` the trackers searched, joined with " or ". Link kinds (`{blocked_by}`, `{parent}`) are the
+# tool's values.
+"tools.give" = '''give the {key}'''
+"tools.nothing_matches" = '''Nothing on {names} matches.'''
+"tools.not_searched" = '''(Not searched: {error})'''
+"tools.pulls_on_github" = '''this project's pull requests are on GitHub: open it with `gh pr create`'''
+"tools.no_forge" = '''this project's repo isn't on a forge Switchyard knows: push the branch and stop there'''
+"tools.no_base" = '''give the base: the repo has no default branch to merge into'''
+"tools.opened" = '''Opened {url}'''
+"tools.filed" = '''Filed {url}'''
+"tools.changed" = '''Changed {url}'''
+"tools.commented" = '''Commented on {url}'''
+"tools.closed" = '''Closed {url}'''
+"tools.assigned" = '''Assigned {url} to you'''
+"tools.linked" = '''Linked {url} to {other}'''
+"tools.bad_link" = '''link is {blocked_by} or {parent}'''
+"tools.no_tool" = '''there's no tool {tool}'''
+"tools.not_an_issue" = '''{reference} isn't an issue on this project's trackers'''
+
+# An issue as `tracker_read` shows it: the facts under its title, and who wrote a comment when it
+# doesn't say. A search's line gives each issue's status, one of `status.*`.
+"tools.state" = '''state: {state}'''
+"tools.by" = '''by {author}'''
+"tools.labels" = '''labels: {labels}'''
+"tools.someone" = '''someone'''
+"tools.status.open" = '''open'''
+"tools.status.blocked" = '''blocked'''
+"tools.status.claimed" = '''claimed'''
+"tools.status.closed" = '''closed'''

@@ -1,0 +1,2 @@
+# What a ping keeping a session's prompt cache warm asks.
+ping = '''Keep-alive ping. Reply with only: ok'''

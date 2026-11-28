@@ -1,0 +1,16 @@
+# A session's scratchpad: its own, or its ticket's; and what a run's step adds.
+
+own = '''
+Your scratchpad, {path}, holds links and notes for this session, which the user reads and writes too. Read it before you start, and keep in it what you'd want to find again if you were resumed after losing your context: links you're working from, a pull request you open, decisions made. It's outside every repo; never commit it or copy it into a repo.'''
+
+ticket = '''
+You're on the ticket {key}. Its scratchpad, {path}, is shared by every Switchyard session on this ticket, in any project, and the user reads and writes it too: links (the ticket, the pull requests in each repo, anything else) and notes. Read it before you start, and add to it what another session on the ticket would want to know, such as a pull request you open or a decision made. It's outside every repo and is dropped once the ticket's pull requests are merged; never commit it or copy it into a repo.'''
+
+orchestrator = '''
+ You're read-only, so only read it. The workers' handoffs carry the run's progress, so it needn't go there.'''
+
+read_only = '''
+ You're read-only, so only read it. Your handoff carries what you found; don't add a separate note in it for the scratchpad.'''
+
+worker = '''
+ You're a step in a run, and your handoff carries your progress, so don't log it there. Add only what outlasts the run: a pull request you open, a decision the user made, a pitfall another session would hit.'''

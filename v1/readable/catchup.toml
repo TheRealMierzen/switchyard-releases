@@ -1,0 +1,38 @@
+# A catch-up on a session, asked of a cheap model out of band. `task` is `task` when the session has
+# one, `now` one of `now.*`, and `conversation` its conversation, cut to `left_out` in the middle when
+# it's long.
+prompt = '''I'm coming back to the coding agent session below after a while away. Catch me up so I can pick it up again quickly. Reply in plain text with no preamble, headings or code fences, laid out exactly like this, each part starting with its label:
+
+Asked: <one line on what I asked it to do>
+Done:
+- <up to four lines on what it has done, naming files, commits or pull requests where it matters>
+Left:
+- <up to four lines on what's still to do, or "Nothing">
+Waiting on: <one line on what it needs from me now, going by its last messages: an answer, an approval, a review, or nothing>
+
+Be concrete and brief. Don't guess at what the conversation doesn't say.
+{task}
+The session is {now}.
+
+<conversation>
+{conversation}</conversation>'''
+task = '''
+
+<task>
+What the session is for:
+{task}
+</task>
+'''
+left_out = '''
+
+
+[… the middle of the conversation is left out …]
+
+'''
+"now.starting" = '''starting up'''
+"now.new" = '''at its prompt, not yet given anything'''
+"now.busy" = '''in the middle of a turn'''
+"now.permission" = '''waiting for my permission to use a tool'''
+"now.input" = '''waiting for my answer to a question'''
+"now.done" = '''at its prompt, its last turn done'''
+"now.exited" = '''stopped, waiting to be resumed'''

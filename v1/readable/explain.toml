@@ -1,0 +1,32 @@
+# Explain: a selection explained out of band, briefly, then in more depth. Each ask opens with
+# `opening`, whose `what` is `as_code`, `diff.change` or `terminal.what`. What's selected follows in
+# tags the code writes.
+opening = '''{what} You may look things up in {folders} with your read tools; check a definition before making any claim about it. When you point at code, write its place as path:line with the whole path from the checkout's root, such as src/lib/api.ts:12, never the file's name alone.'''
+as_code = '''Explain the code I've selected below, briefly: a few sentences on what it does, in plain prose with no headings or preamble.'''
+"file.selection" = '''The selection is {lines} of {path}, {language}, in the checkout at {root}.'''
+"lines.one" = '''line {line}'''
+"lines.range" = '''lines {first}–{last}'''
+plain_text = '''plain text'''
+"file.differs" = '''The file below is as it's open in my editor, with edits not yet saved, so it differs from the file on disk.'''
+cut = '''Only lines {first}–{last} of its {count} are below; read the file for the rest.'''
+"diff.change" = '''Explain the change I've selected in a diff below, briefly, in plain prose with no headings or preamble: first a sentence or two on what the change does, then a few on what the code does.'''
+"diff.selection" = '''The selection is rows of the diff of {path} in the checkout at {root}, in {section}. Each row gives the line's number before the change and after it, blank where it has none, then + for a line added, - for one removed or a space for one left as it was, then the line.'''
+"section.uncommitted" = '''its changes not yet committed'''
+"section.since" = '''what's been committed since {base}'''
+"section.branch" = '''what's been committed on its branch'''
+
+# The rows' column headings, before and after the change.
+before = '''before'''
+after = '''after'''
+"diff.long" = '''Only the start of the file's diff is below, since the rest is too long.'''
+"diff.on_disk" = '''The file below is as it is on disk now, which may have changed since it was last committed.'''
+"diff.gone" = '''{path} is no longer on disk.'''
+"terminal.what" = '''Explain what I've selected in a terminal below, briefly: a few sentences on what it says or does, in plain prose with no headings or preamble.'''
+"terminal.agent" = '''The terminal is a {agent} agent session's, working in {folder}.'''
+"terminal.shell" = '''The terminal is a shell's, working in {folder}.'''
+"terminal.its_folder" = '''its folder'''
+"terminal.conversation" = '''Its conversation so far is below too, so you can say what the agent meant.'''
+deeper = '''Now explain it in more depth: how it works, why it's written as it is, what it relies on and what relies on it. Look things up as you need to, and point at code as path:line, the whole path from the checkout's root.'''
+
+# The next question asked of a new process, after the questions and answers before it.
+resent = '''This carries on an earlier conversation with you. Here it is, then my next question.'''

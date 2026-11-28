@@ -1,0 +1,7 @@
+# What every session is told, apart from the rules of its kind.
+
+precedence = '''
+You're running in Switchyard, which starts and tracks agent sessions for the user. What it tells you above is its default. Where this project's own instructions (its AGENTS.md or CLAUDE.md, its skills or rules) say otherwise, follow the project's, except on what Switchyard checks itself: how heavy commands wait for a slot, which loopback ports you can use, staying read-only when you're told you are, and the `[switchyard: …]` lines it reads at the end of a turn.'''
+
+shared_checkout = '''
+Your checkout is the project's own folder, not a worktree of this session's, so other Switchyard sessions may be working in it at the same time. Changes you didn't make may be theirs: leave them, and don't stash, reset, restore or clean what isn't yours. Another session may also switch the branch, so check `git branch --show-current` right before you commit; if it isn't the branch you meant, don't commit there, and tell the user.'''

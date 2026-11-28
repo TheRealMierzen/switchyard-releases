@@ -1,0 +1,81 @@
+# What a following session is told back about its answers: bounces of what it couldn't post, and what
+# its tools say. Markers (`{reply}`, …), the words of a comment and a `ready for review`
+# (`{comment_word}`, `{ready_word}`) and verdict words (`{verdict_comment}`, …) are values: the code
+# reads them back. `answer` is one of `answer.*`, which says how to answer instead.
+how = '''Put `{reply}`, `{resolve}`, `{comment}` or `{ready}` on a line of its own, with nothing else on it, and the text on the lines under it.'''
+how_review = '''Put `{review}` (`{verdict_comment}`, `{verdict_approve}` or `{verdict_changes}`) on a line of its own with the summary under it, and `{review_on}` or `{range}` with each comment on lines under it.'''
+"answer.reply.marker" = '''Answer with `{reply}`.'''
+"answer.reply.tool" = '''Answer with `reply_in_thread`.'''
+"answer.reply_or_comment.marker" = '''Answer with `{reply}` or `{comment}`.'''
+"answer.reply_or_comment.tool" = '''Answer with `reply_in_thread` or `comment_on_pr`.'''
+"answer.review.tool" = '''Call `draft_review` with the verdict you propose (`{verdict_comment}`, `{verdict_approve}` or `{verdict_changes}`), its summary, and each comment on lines.'''
+
+# How to name the pull request a comment or `ready for review` is for. `named` is the marker with
+# the pull request in it.
+"name.marker" = '''Name the one it's for, as `{named}`.'''
+"name.tool" = '''Name the one it's for in `pr`, as `{label}`.'''
+
+# A review drafted where none may be. `whose` is one of `whose.*`.
+no_draft = '''Only a Reviewing session drafts a review, and this is {whose}, so that review wasn't drafted. {answer}'''
+"whose.own" = '''your own pull request'''
+"whose.following" = '''a pull request you follow without reviewing it'''
+no_verdict = '''A drafted review needs its verdict and summary, so it wasn't drafted. {how_review} Give the summary and every comment each time: a turn with any of them redrafts the whole review.'''
+bad_verdict = '''`{word}` isn't a verdict, so the review wasn't drafted. Propose `{verdict_comment}`, `{verdict_approve}` or `{verdict_changes}`. {answer}'''
+bad_place = '''`{place}` isn't a place on the change, so the review wasn't drafted. {answer}'''
+
+# The threads it can reply in. `list` names each, by number.
+"open_threads.none" = '''There are no open threads you've been told of; answer in a comment instead.'''
+open_threads = '''The open threads are {list}.'''
+"reviewing.ready" = '''`{ready_word}` isn't for a Reviewing session: the author asks for another look, not you. Nothing was posted.'''
+"reviewing.not_submitted" = '''Your review isn't submitted yet, so that wasn't posted: until the user submits it, what you have to say goes in the drafted review. {answer}'''
+"reviewing.not_its_thread" = '''Thread {number} isn't one your review started, so it wasn't resolved: leave others' threads to them.'''
+"no_thread.reply" = '''There's no thread {number} to reply in, so that reply wasn't posted. {open_threads}'''
+"no_thread.resolve" = '''There's no thread {number} to resolve, so nothing was resolved. {open_threads}'''
+not_yours = '''Thread {number} is on a pull request that isn't yours, so it wasn't resolved: leave it to its author and reviewers. {answer}'''
+
+# A comment or `ready for review` (`word`, `{comment_word}` or `{ready_word}`) for no pull request it
+# follows. `labels` lists those it follows; `name` is `name.*`.
+not_followed = '''You don't follow `{given}`, so that {word} wasn't posted. You follow {labels}.'''
+unnamed = '''You follow more than one pull request, so that {word} wasn't posted. {name} You follow {labels}.'''
+already_asked = '''You already asked for another look at {label} and nothing has been pushed since, so that wasn't posted. Push your changes, then ask again.'''
+
+# A line meant as a marker that can't be read as one, quoted as `line`. `several` is `several` when it
+# follows more than one pull request.
+misread = '''Switchyard couldn't read `{line}` as an answer, so nothing was posted. {how}{several}'''
+several = ''' Name the pull request after `{comment_word}` or `{ready_word}`: {labels}.'''
+
+# What its tools say back.
+follows_none = '''This session follows no pull request, so there's nowhere to post. The user follows one from the pull request's chip under the session, or its menu.'''
+empty = '''The text is empty, so nothing was posted.'''
+nothing_to_post = '''That isn't something to post.'''
+drafted = '''Drafted as a pending review proposing `{verdict}`, with {comments}; it replaces the draft before. Only the user submits it. A comment on lines outside the diff comes back to you.'''
+"comments.none" = '''no comments on lines'''
+"comments.one" = '''1 comment on lines'''
+"comments.many" = '''{count} comments on lines'''
+not_reviewing = '''This isn't a Reviewing session.'''
+"held.cap" = '''Held: you've posted {cap} times since the user last prompted you, so this waits until they let it through. Don't post it again.'''
+"held.reviewing" = '''Held for the user, who lets each through before it goes. Don't post it again.'''
+"queued.resolve" = '''Queued: Switchyard resolves it.'''
+"queued.post" = '''Queued: Switchyard posts it as the user.'''
+
+# An answer that won't be posted: its thread is gone, or the forge refused it for good (`error`).
+# `what` is one of `what.*`; `number` is the thread's, and the `.unnumbered` forms are for an answer
+# that named none. What it wrote follows, quoted under `you_wrote`.
+"what.reply" = '''your reply'''
+"what.comment" = '''your comment'''
+"what.ready" = '''your {ready_word}'''
+"what.resolve" = '''resolving it'''
+"refused.resolve" = '''The forge refused to resolve thread {number}, so it's still open ({error}).'''
+"refused.resolve.unnumbered" = '''The forge refused to resolve thread, so it's still open ({error}).'''
+refused = '''The forge refused {what}, so it wasn't posted ({error}).'''
+"gone.resolve" = '''Thread {number} was deleted, so there was nothing to resolve.'''
+"gone.resolve.unnumbered" = '''Thread was deleted, so there was nothing to resolve.'''
+gone = '''Thread {number} was deleted, so {what} in it wasn't posted. You may answer in a comment instead.'''
+"gone.unnumbered" = '''Thread was deleted, so {what} in it wasn't posted. You may answer in a comment instead.'''
+you_wrote = '''You wrote'''
+
+# A drafted review's comments that aren't on the change (`list`, why for each, `count` of them), and
+# a drafted review the forge refused for good (`error`).
+"draft.misplaced.one" = '''1 of your review's comments wasn't drafted, as it isn't on the change: {list}. Lines are on the new side of the diff. The rest of the review was drafted.'''
+"draft.misplaced" = '''{count} of your review's comments weren't drafted, as they aren't on the change: {list}. Lines are on the new side of the diff. The rest of the review was drafted.'''
+"draft.refused" = '''The forge refused your drafted review, so it isn't all in the pending review ({error}). Draft it again.'''

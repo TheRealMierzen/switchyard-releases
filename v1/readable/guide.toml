@@ -1,0 +1,189 @@
+# The pointer to `switchyard_guide` in a session's standing rules, and the guide itself: each
+# section, clause and word for an empty list is a piece, and the code picks which are said.
+
+pointer = '''
+When something is refused or out of reach here (a file you can't write or read, a host, a port, a socket, a command, a credential, Switchyard's own CLI or API), read `switchyard_guide`, one of your Switchyard tools, before you try another way or tell the user it can't be done: it says what this session may do, what Switchyard gives you for it, which of your tools asks the user for it, and which setting they would change, by name. Read it too when the user asks how to do something in Switchyard.'''
+
+# The guide's opening: where the session is and how its commands are held, then how asking works.
+intro = '''
+Switchyard, for a session in {place}: {held}. Below is what Switchyard stops, what you can do about each yourself, and what only the user can change.
+
+The user's settings are in the Switchyard app: {place}'s settings (the gear on its page, or Settings), on the tab named below as `Tab › Field`. Sandbox settings are read when a session starts, so a change reaches this session once the user stops and resumes it (Stop, then Resume, in its bar), except where it says at once.
+
+Never work around a refusal. Where a tool of yours asks the user for it (`request_port`, `request_domain`, `request_writable`, `request_socket`), use it: the call waits while they answer Allow or Deny in Switchyard, and Allow adds the entry for you. Ask only for what the task needs, once, with a `why` they can judge it by; each is their call, since each loosens what holds every session in {place}. For the rest, tell them what you need, why, and the setting that gives it.'''
+
+"held.agent" = '''
+its commands run in your agent's own sandbox'''
+
+"held.sbx" = '''
+you run whole in a Docker Sandboxes VM of this session's own, so your file tools and web fetches are held as your commands are'''
+
+"held.off" = '''
+the sandbox is off, so your commands run with the user's own reach'''
+
+# With asks off for the place, and the sandbox on.
+no_asks = '''
+The user has turned asks off for {place} (`Sandbox › Ask me`): those tools, and `propose_test_split`, turn you down at once, so don't call them. Tell the user what you need, why, and the setting that gives it.'''
+
+# With the sandbox off, in place of the sections on files, hosts, ports and sockets.
+off = '''
+## Files, hosts, ports and sockets
+Nothing of the sandbox holds here: your commands write and reach what the user can, this PC's 127.0.0.1 included. Your file tools still can't edit Switchyard's own files, the accounts' settings and sign-ins, `~/.ssh` or the shells' startup files, and can't read the daemon's token. Don't use a command to write those instead.'''
+
+# A file it can't write: each line after the first is a piece of its own.
+write = '''
+## A file you can't write
+You may write your checkout, your scratchpad, temp (`$TMPDIR`) and your repo's git dir, but not its `hooks/` or `config`. Also writable in {place}: {writable}.'''
+
+"write.none" = '''
+nothing more'''
+
+"write.caches" = '''
+- A tool's cache or build output elsewhere (`~/.cargo`, `~/.npm`, a `target/` you can't write): point the tool at temp first, such as `CARGO_HOME=$TMPDIR/cargo-home`, `CARGO_TARGET_DIR=$TMPDIR/target` or `npm_config_cache=$TMPDIR/npm-cache`.'''
+
+"write.ask" = '''
+- A folder the task really needs: ask with your `request_writable` tool, or without it the user adds it to `Sandbox › Also writable`. Writable from this session's next start. A cache shared that way is one any session can poison for the others, so say what it's for.'''
+
+"write.protected" = '''
+- `~/.ssh`, the shells' startup files, `gh`'s config, the repo's `.git/hooks` and `.git/config`: protected, unless ticked in `Sandbox › Also writable, built in`. Ticked in {place}: {ticked}.'''
+
+"write.protected.none" = '''
+none'''
+
+# The built-in protected paths, as `write.protected` lists those ticked.
+"builtin.ssh" = '''
+~/.ssh'''
+
+"builtin.shell" = '''
+the shells' startup files'''
+
+"builtin.gh" = '''
+gh's config'''
+
+"builtin.git_hooks" = '''
+.git/hooks'''
+
+"builtin.git_config" = '''
+.git/config'''
+
+"write.read_only" = '''
+- Read-only in {place} by the user's choice (`Sandbox › Read-only`): {list}.'''
+
+"write.never" = '''
+- Never, whatever the settings: Switchyard's own files and binary, and the accounts' settings and sign-ins (Claude's `settings.json`, `CLAUDE.md`, `hooks/`, `skills/`; Codex's `config.toml`, `AGENTS.md`, `rules/`). If one must change, give the user the exact edit to make themselves.'''
+
+"write.read_only_step" = '''
+- A step of a run that's read-only writes only temp. That isn't a setting: put what should change in your handoff.'''
+
+read = '''
+## A file you can't read
+Switchyard's `daemon.json`, `agent-tokens.json`, `iroh.key`, `phones.json`, `teammates.json`, `todo.json` and its `codex/` folder are kept from every session: they hold the daemon's token, other sessions' tokens and the user's keys. No setting opens them. The user's TODO list is reached with your `todo_*` tools.'''
+
+"read.unreadable" = '''
+Kept from {place}'s sessions by the user's choice (`Sandbox › Never readable`): {list}.'''
+
+hosts = '''
+## A host you can't reach
+Your commands reach Switchyard itself, your agent's provider, the repo's forge (GitHub's hosts, or its own GitLab or GitHub Enterprise site) and the package registries (crates.io, npm, PyPI, Go's proxy, NuGet, rust-lang.org, nodejs.org). Also allowed in {place}: {domains}.{blocked} Everything else is refused, and the refusal is in the command's output.'''
+
+"hosts.none" = '''
+nothing more'''
+
+# Filled into `hosts` as {blocked} where the place blocks any, with its space before.
+"hosts.blocked" = '''
+ Taken off in {place} (`Sandbox › Blocked domains`): {list}.'''
+
+"hosts.ask" = '''
+- Another host: ask with your `request_domain` tool, a call for each host, redirect and download hosts included; or without it the user adds it to `Sandbox › Allowed domains`, as `db.example.com`, `*.example.com`, or with one port, `db.lan:5432`. Your commands reach it from this session's next start; a host listed with a port is carried at once by `switchyard reach`, below.'''
+
+"hosts.private" = '''
+- A listed host on the private network (10.x, 172.16-31.x, 192.168.x), or a client that ignores the proxy, such as a database driver: run the command as `switchyard reach <host>:<port> -- <command>`, and inside it the host is at `127.0.0.1:<port>`.'''
+
+"hosts.node" = '''
+- Node's `fetch` ignores the proxy unless `NODE_USE_ENV_PROXY=1` is set.'''
+
+"hosts.ssh" = '''
+- `ssh` and git over SSH don't work, nor QUIC or UDP. Use the repo's HTTPS remote; on github.com `gh` and git are signed in for you through `GH_TOKEN`.'''
+
+"hosts.tracker" = '''
+- A tracker that isn't GitHub (Linear, Jira, Shortcut, GitLab issues): through your `tracker_*` tools if you have them, never from a command, since its token stays with Switchyard.'''
+
+"hosts.never" = '''
+- Never allowed, by any setting: link-local addresses and the clouds' metadata addresses.'''
+
+"hosts.chip" = '''
+- The user sees which hosts this session reached and was refused from the chip on its status line.'''
+
+loopback = '''
+## This PC's 127.0.0.1
+A command may have a loopback of its own, so a server one command starts isn't there for the next, nor for the user's browser, and this PC's own services aren't there for it. Ports {place} lets you use: {ports}.
+- Reach one: `switchyard reach <port> -- <command>`. Serve on one, for the browser and other sessions: `switchyard serve <port> -- <command>`, in the background, for as long as it should be up. Both take several ports, and `serve` takes `--reach <port>`.
+- A port that isn't listed: ask with your `request_port` tool, which waits for the user's answer and works at once when they allow it. Without the tool, they add it to `Sandbox › Loopback ports`, which `reach` and `serve` also pick up at once.
+- Don't move a server to another port to get past a refusal.'''
+
+"loopback.none" = '''
+none yet'''
+
+sockets = '''
+## A Unix socket (Docker's, a database's)
+Refused unless listed. Listed in {place}: {sockets}. Ask with your `request_socket` tool, or without it the user adds one to `Sandbox › Unix sockets`, by its path, such as `/var/run/docker.sock`. Reachable from this session's next start. Say what it opens: Docker's socket is as good as root on this PC, and on Linux listing any socket lets Claude's commands reach every socket, the desktop keyring's among them.'''
+
+"sockets.none" = '''
+none'''
+
+"sockets.sbx" = '''
+## A Unix socket (Docker's, a database's)
+This PC's sockets aren't in your VM, and no setting brings one in. For Docker, say so: the user would have to run this project in the agent's own sandbox instead (`Sandbox › Runs in`).'''
+
+# A command that's refused or waits: the denied commands, then the slots, then running outside the sandbox.
+commands = '''
+## A command that's refused, or waits
+- Denied in {place}, by the words they start with (`Sandbox › Denied commands`): {denied}. The user chose that, so don't run one through a script, an alias or another path; say what you'd have run and let them run it or lift it.'''
+
+"commands.none" = '''
+none'''
+
+"commands.slots" = '''
+- A build or test that sits at `switchyard: waiting for a slot` isn't refused: heavy commands take turns on this PC. Let it wait and do other work. `switchyard: not run: <reason>` with exit code 75 is a refusal: carry on without it and say it didn't run. The user sees the queue in the app, can let a waiting command through there, and sets the slots and what counts as heavy in `Builds and tests` (the number of slots for the whole PC is in Settings).'''
+
+"commands.no_slots" = '''
+- Heavy commands don't wait for a slot in {place}: its slots are off (`Builds and tests`).'''
+
+"commands.outside" = '''
+- Running a command outside the sandbox isn't offered, and bypass mode is off. If only that would do, say which command and why; the user can run it in their own terminal, or in this session's shell pane.'''
+
+splits = '''
+## Test splits
+A test split says how one of {place}'s test commands runs as parts, so a run of it can be shared with the user's other computers and with teammates who lend theirs. Split in {place}: {splits}. Run those whole and exactly as written: Switchyard splits them, so don't shard them or split them by hand.
+- A long test command with none, whose runner can shard: check the split on this computer with `switchyard slot --here -- <command>`, listing or running each part's tests for a count of 2, so that every part has tests and together they are the whole command's, each once. Then propose it with your `propose_test_split` tool, which waits for the user to Add or Dismiss it; don't propose again one they dismissed. Without the tool, they add it in `Builds and tests › Test splits`.
+- A suite that needs a secret, Docker, a service outside the computer or a private package feed gets no test split.'''
+
+"splits.none" = '''
+none yet'''
+
+credentials = '''
+## A credential or an environment variable
+- A value this project's commands need (`DATABASE_URL`, a staging API key): the user adds it under `Secrets`, where its name is the environment variable's. It's in your environment from this session's next start. Ask them to add it there rather than paste it into the chat, and don't write a value you were given into a file, a commit or a message.
+- Their login environment reaches you as it is; the desktop keyring doesn't{keyring}.
+- Sign-ins that open a browser or ask for a password (`gh auth login`, `npm login`, a cloud CLI) are the user's to do in their own terminal.'''
+
+# What `credentials` says of the keyring with the sandbox on, and off; each starts mid-sentence.
+"credentials.keyring.on" = '''
+, which is why `gh` gets `GH_TOKEN` on github.com'''
+
+"credentials.keyring.off" = '''
+ from a sandboxed command, which doesn't apply here'''
+
+cli = '''
+## Switchyard's own CLI and API
+- Yours to run: `switchyard slot -- <command>`, `switchyard reach`, `switchyard serve`, and your Switchyard tools, which act on this session only. `session_info` says where it stands now: its scratchpad, linked sessions, followed pull requests, ports and slots.
+- Not yours: `switchyard status`, `url`, `start`, `stop`, `logs`, `data-dir` and the daemon's HTTP API. They need the daemon's token, which is kept from sessions on purpose. If one would help, give the user the command to run in their own terminal. Never stop or restart the daemon: it ends every session, this one too.
+- Don't read or set `SWITCHYARD_*` variables, and don't call the daemon with this session's token yourself.'''
+
+user = '''
+## What only the user does, in the app
+- Starts, stops and resumes sessions, and opens one on another branch or project. You can't start a session; say what it should be started on.
+- Links this session with another (its ⋯ menu › Link to…), after which you message it with `send_to_peer`.
+- Has this session follow a pull request (its ⋯ menu › Follow, or the pull request's chip on its status line), after which you're told of its reviews and checks and answer with `reply_in_thread`, `resolve_thread`, `comment_on_pr` and `ready_for_review`.
+- Changes how {place}'s sessions are held: `Sandbox › Runs in` (the agent's own sandbox, Docker Sandboxes, or Off, which gives every session there their login's full reach). Suggest Off only when asked what the options are.
+- Answers what waits on them: a session waiting on the user shows it in the app, with the buttons to answer.'''

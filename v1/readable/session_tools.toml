@@ -1,0 +1,126 @@
+# What the session tools say back: `session_info`, the asks of a session's sandbox, a proposed test
+# split, the tracker tools, and the refusals of a call that got nowhere. Tool names (`{tool}`) are
+# values.
+# Its place, where its session's project has no name Switchyard knows.
+this_project = '''this project'''
+"refused.not_a_session" = '''This isn't a Switchyard session.'''
+"refused.no_tool" = '''Switchyard has no tool `{tool}`.'''
+"refused.failed" = '''Switchyard failed on that call: {error}'''
+"refused.which_thread" = '''Say which thread, by the number Switchyard told you it by.'''
+"refused.no_line" = '''A comment on `{path}` has no `line`, so the review wasn't drafted.'''
+"refused.not_served" = '''This project's issues are on GitHub or local: use `gh` or the .scratch files.'''
+
+# What `switchyard mcp` says of a call it couldn't send: outside a session, or with no daemon to take
+# it. It holds no set, so these come from its own build's.
+"mcp.no_session" = '''Not in a Switchyard session.'''
+"mcp.unreached" = '''Switchyard couldn't be reached: {error}'''
+
+# What an ask of the sandbox names, refused before you're asked. `tool` is `request_port`.
+"wanted.port" = '''`port` is a port's number, from 1 to 65535.'''
+"wanted.own_port" = '''Port {port} is Switchyard's own, which no project lists: your session reaches it already.'''
+"wanted.domain" = '''`domain` is a host, as `db.example.com`, `*.example.com` or `db.lan:5432`: not a URL, and one host a call.'''
+"wanted.domain.never" = '''`{domain}` is one no project may allow: loopback (ask for a port of it with `{tool}`), link-local, a cloud's metadata address, or everything. Don't reach it another way.'''
+"wanted.domain.bad_port" = '''`{domain}` names a port that isn't one: a port is a number from 1 to 65535.'''
+"wanted.path" = '''`path` is absolute, or under home as `~/…`.'''
+"wanted.too_wide" = '''`{path}` is too wide to ask for: name the folder the task writes.'''
+
+# A proposed test split that couldn't split anything. A part's placeholders (`{index}`, `{index0}`,
+# `{count}`) are values: the split reads them back. `oses` lists the OSes a part may run on.
+"proposed.list_text" = '''`{key}` is a list of text, with nothing empty in it.'''
+"proposed.list" = '''`{key}` is a list.'''
+"proposed.command" = '''`command` is the test command it applies to, as it's run here.'''
+"proposed.not_bare" = '''`{command}` isn't one bare command: a test split applies to a single command, with no `&&`, pipe or `switchyard slot` in it.'''
+"proposed.part" = '''`part` is the command for one part, and has to say which: put `{index}` (from 1) or `{index0}` (from 0) in it, with `{count}` for how many parts there are.'''
+"proposed.max_parts" = '''`max_parts` is a whole number from 2: with one part nothing is split. Leave it out for no limit.'''
+"proposed.reports_many" = '''`reports` takes at most 64 paths: name the folders rather than each file.'''
+"proposed.report" = '''`{path}` isn't a report path: each is relative to the checkout's root and stays under it.'''
+"proposed.os" = '''`{os}` isn't an OS a part runs on: `oses` takes {oses}.'''
+
+# What a session asks its sandbox for, as its agent is told of it (`named`).
+"named.port" = '''port {port}'''
+"named.value" = '''`{value}`'''
+"named.split" = '''a test split for `{command}`'''
+
+# How a session uses what it asked for once it's listed (`how`). `restart` is `how.restart`.
+"how.port" = '''Reach it with `switchyard reach {port} -- <command>`, and serve on it with `switchyard serve {port} -- <command>`.'''
+"how.restart" = '''The sandbox reads that list when a session starts, so tell the user to stop and resume this session (Stop, then Resume, in its bar)'''
+"how.domain_port" = '''`switchyard reach {domain} -- <command>` carries it from now on, at 127.0.0.1:{port} inside the command. {restart} for your commands to reach it without that.'''
+"how.domain" = '''{restart}; your commands reach it from then on.'''
+"how.writable" = '''{restart}; you can write there from then on. What's protected inside it stays protected.'''
+"how.socket" = '''{restart}; your commands can connect to it from then on.'''
+
+# How an ask of the sandbox ended. `list` is the Sandbox tab's name for the list it joins (`Loopback
+# ports`, …), lowercased where it's mid-sentence; `named` is one of `named.*`, and in `ask.listed`
+# starts with a capital. `since` is `ask.listed.since` but for a port, which is carried at once.
+"ask.off" = '''The sandbox is off for {place}, so nothing holds your commands from {named}: use it as it is.'''
+"ask.sbx_socket" = '''{place}'s sessions run in Docker Sandboxes, whose VM has no socket of this PC, so none can be listed. Tell the user what needs it.'''
+"ask.listed" = '''{named} is in {place}'s {list} already.{since} {how}'''
+"ask.listed.since" = ''' If it's still refused, this session started before it was listed.'''
+"ask.asks_off" = '''The user has turned asks off for {place}, so they aren't asked for {named}. Don't ask for anything of its sandbox again, and don't reach it another way: tell them what you need and why, and that `Sandbox › {list}` in {place}'s settings gives it.'''
+"ask.allowed" = '''The user allowed it: {named} is in {place}'s {list} now. {how}'''
+"ask.unsaved" = '''The user allowed it, but {place}'s settings couldn't be saved: {error}'''
+"ask.no" = '''The user said no to {named}. Don't ask for it again unless they tell you to, and don't reach it another way.'''
+"ask.withdrawn" = '''The ask was withdrawn before the user answered.'''
+"ask.unanswered" = '''The user didn't answer within {minutes} minutes, so the ask was withdrawn.'''
+
+# How a proposed test split for `command` ended. `rules` is what a session is told of its place's
+# test splits; `heavy` is `split.heavy` when its prefix joined the heavy commands.
+"split.no_project" = '''This session's folder belongs to no project, and only a project's test commands are split. Tell the user which project the test split is for.'''
+"split.slots_off" = '''{place}'s slots are off, so none of its commands is wrapped and nothing is split. Tell the user: Builds and tests, in {place}'s settings, turns them on.'''
+"split.has" = '''{place} has that test split for `{command}` already. {rules}'''
+"split.asks_off" = '''The user has turned asks off for this session's place, so they aren't asked. Tell them the test split you'd propose for `{command}`, and that Builds and tests › Test splits in {place}'s settings takes it.'''
+"split.added" = '''The user added it: `{command}` is in {place}'s test splits now.{heavy} {rules}'''
+"split.heavy" = ''' `{prefix}` is in its heavy commands now too, so the command takes a slot by itself.'''
+"split.unsaved" = '''The user added it, but {place}'s settings couldn't be saved: {error}'''
+"split.dismissed" = '''The user dismissed the test split for `{command}`. Don't propose it again unless they tell you to, and don't split the command by hand.'''
+"split.withdrawn" = '''The proposal was withdrawn before the user answered.'''
+"split.unanswered" = '''The user didn't answer within {minutes} minutes, so the proposal was withdrawn.'''
+
+# `session_info`'s heavy commands, where its project has slots: this PC's (`slots`, one of `cap.*`),
+# the project's own when lower (`own`), and how many run and wait (`running.*`, `waiting.*`).
+slots = '''{slots} on this PC{own}; {running}, {waiting}. A listed command waits for its turn by itself; run any other heavy one as `switchyard slot -- <command>`.'''
+"cap.one" = '''1 slot'''
+"cap.many" = '''{count} slots'''
+own = ''', {count} for this project'''
+"running.none" = '''none running'''
+"running.one" = '''1 running'''
+"running.many" = '''{count} running'''
+"waiting.none" = '''none waiting'''
+"waiting.one" = '''1 waiting'''
+"waiting.many" = '''{count} waiting'''
+
+# A tracker tool that failed while its project's trackers are in trouble: each trouble (`what`, one
+# of `trouble.*`) follows the error, and where to fix it.
+fix = '''{what}: fix it from the bell in Switchyard's app.'''
+"trouble.missing" = '''The GitHub CLI isn't installed'''
+"trouble.signed_out" = '''Switchyard isn't signed in to {tracker} at {site}'''
+"trouble.rejected" = '''{tracker} turned away the token for {site}'''
+"trouble.locked" = '''The keyring is locked, so {tracker} at {site} can't be reached'''
+
+# What `session_info` says, a line each. `place` is `info.place` when there's one; `title` one of
+# `info.title.*`; `tool` the tool named.
+"info.session" = '''Session: {title}{place}, in {dir}'''
+"info.title.untitled" = '''untitled'''
+"info.title.named" = '''"{title}"'''
+"info.place" = ''' ({place})'''
+"info.scratchpad.ticket" = '''Scratchpad: {path} (ticket {ticket}; shared with every session on it)'''
+"info.scratchpad.own" = '''Scratchpad: {path} (this session's own)'''
+"info.peers.in_run" = '''Linked sessions: none; a session in a run can't be linked.'''
+"info.peers.none" = '''Linked sessions: none.'''
+"info.peers" = '''Linked sessions, which `{tool}` messages by handle:'''
+"info.peer" = '''`{handle}`: "{title}"{place}'''
+"info.follows.none" = '''Pull requests followed: none.'''
+"info.follows" = '''Pull requests followed:'''
+"info.follow" = '''`{label}` {url}{role}: {threads}'''
+"info.role.submitted" = ''', which you review; your review is submitted'''
+"info.role.unsubmitted" = ''', which you review; your review isn't submitted yet'''
+"info.threads.none" = '''no open threads you were told of'''
+"info.threads" = '''open threads {list}'''
+"info.thread" = '''{number} (`{path}`)'''
+"info.ports.off" = '''Loopback ports: the sandbox is off here, so your commands are on this PC's loopback already.'''
+"info.ports.none" = '''Loopback ports: none; ask for one with `{tool}`.'''
+"info.ports" = '''Loopback ports: {ports}, through `switchyard reach` and `switchyard serve`; ask for another with `{tool}`.'''
+"info.heavy" = '''Heavy commands: {slots}'''
+"info.heavy.off" = '''Heavy commands: this project's slots are off, so they run when you start them.'''
+"info.prompts.shipped" = '''Prompts: set {number}, the one this build shipped with.'''
+"info.prompts" = '''Prompts: set {number} (this build shipped with {shipped}).'''

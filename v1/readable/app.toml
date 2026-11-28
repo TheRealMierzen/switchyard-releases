@@ -1,0 +1,34 @@
+# The three prompts the app asks the daemon for (`POST /api/prompts/{kind}`): writing an issue, a
+# diff's comments and a review thread. Built in `app_prompts.rs`.
+
+# A line, or a range of them, as a comment or a thread names it.
+line = 'line {line}'
+lines = 'lines {first}–{last}'
+
+# Writing an issue up from notes. `how` is `issue.gh` on GitHub, else `issue.tool`. The notes follow
+# it, the title (`issue.title`) and the body, a blank line before each.
+issue = 'Write up a {tracker} {noun} from my notes below and file it. Change no code. First explore the code it touches, enough to say what is going on, where, and what done looks like. Show me the draft and ask about anything unclear, then file it {how}'
+"issue.noun.issue" = 'issue'
+"issue.noun.story" = 'story'
+"issue.title" = 'Title: {title}'
+"issue.labels" = ', labelled {labels}'
+"issue.gh" = 'with `gh issue create`{labels}.{under}'
+"issue.gh.under" = " Then make it a sub-issue of {parent}: `gh api -X POST {repo}/sub_issues -F sub_issue_id=<its id>`, the new issue's REST id rather than its number."
+"issue.tool" = 'with the `tracker_create` tool{tracker}{labels}{under}.'
+"issue.tool.tracker" = ', `tracker` set to `{tracker}`'
+"issue.tool.under" = ' under {parent}'
+
+# A diff's comments: one alone, or several after `comments.many` as a list. Each is where it is
+# (`comments.at`), the code it quotes, then `: ` and what it says.
+"comments.many" = 'Some comments on your changes:'
+"comments.at" = 'In `{path}` {lines}'
+"comments.at.removed" = 'In `{path}`, removed {lines}'
+"comments.code" = ' (`{code}`)'
+"comments.code.from" = ' (from `{code}`)'
+
+# A review thread: where it is, each comment (who said it, `:`, then what was said, quoted), then the
+# ask, a blank line between.
+"thread.at" = 'A review thread on the pull request, on `{path}` {lines}:'
+"thread.moved" = "A review thread on the pull request, on `{path}`, left on lines that have changed since:\n\n```diff\n{hunk}\n```"
+"thread.someone" = 'someone'
+"thread.ask" = "Answer this thread alone: make the change it asks for, or if it shouldn't be made, say why. Don't commit, push or reply on GitHub: your change is looked at first."
