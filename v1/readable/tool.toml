@@ -102,7 +102,7 @@ Its title.'''
 Which of the project's issue trackers to file it on, by name (shortcut, github, linear:ENG), when its issues come from several: there's no default among them. Not needed with one, or for a map.'''
 
 tracker_edit = '''
-Change an issue's title or body (each replaces what's there), or add labels to it.'''
+Change an issue's title or body (each replaces what's there), add labels to it, or, where the tracker has workflow states, move it to one of the project's ready states.'''
 
 "tracker_edit.body" = '''
 Its new text, in Markdown, in full.'''
@@ -112,6 +112,9 @@ The issue: its URL, or its short reference (ENG-42, sc-1234, ABC-123, #12).'''
 
 "tracker_edit.labels" = '''
 Labels, by name.'''
+
+"tracker_edit.state" = '''
+The workflow state to move it to, by name: only one of the project's ready states. Ask the user before moving an issue.'''
 
 "tracker_edit.title" = '''
 Its new title.'''
@@ -393,7 +396,7 @@ The runs under way: each one's task, place and where it stands.'''
 Only this host, by its name; `this PC` is the computer Switchyard's app runs on. Left out: every host that can be reached, each under its name.'''
 
 settings = '''
-Switchyard's settings, as the app's Settings shows them: each with its label, where it is, what it's set to and what it takes. Read it before you say whether there's a setting for something, or what one is set to. Left without a `place`, it lists the settings of the whole host, and names the ones each place has for itself. `change_setting` changes one.'''
+Switchyard's settings, as the app's Settings shows them: each with its label, where it is, what it's set to and what it takes. Read it before you say whether there's a setting for something, or what one is set to. Left without a `place`, it lists the settings of the whole host, and names the ones each place has for itself, among them each project's issue rules: what each of its issues starts, by label, type and state. `change_setting` changes one.'''
 
 "settings.host" = '''
 The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
@@ -412,6 +415,12 @@ The host it's on, by its name, when that isn't this PC. An id that ends `@host` 
 
 "show.id" = '''
 For `session`, `place` and `run`: its id.'''
+
+"show.setting" = '''
+For `settings`: the setting to open on, by its key from `settings`. Settings opens on its section, or a place's settings on its tab.'''
+
+"show.place" = '''
+For `settings`: the project, group or This PC whose own settings to open, by its name or its id from `places`.'''
 
 resume_sessions = '''
 Resume stopped sessions, each carrying on its conversation; one that was put away comes back. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer. Give every session the user meant in one call.'''

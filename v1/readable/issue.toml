@@ -5,7 +5,7 @@ plain = '''Work on this issue: {target}'''
 
 # How work on a branch of its own lands. `open` is one of `open.*`; `closes` is `closes`, or nothing
 # for a local file; `into` is one of `into.*`, or nothing into the default branch.
-pull_request = '''You are on a branch of your own in a git worktree. Once the work is committed, push the branch and open a {open}{closes}.{into} Leave the merge to the reviewer.'''
+pull_request = '''You are on a branch of your own in a git worktree. Once the work is committed, push the branch and open a {open}{closes}.{into} Don't merge it or any other pull request, and don't push to its base branch: merging is left to the user.'''
 
 # `title` is `title` on Shortcut, Linear and Jira, else nothing.
 closes = '''{title} whose body says `Closes {url}`'''
@@ -33,3 +33,24 @@ branch = '''This is {id}, and this checkout is on its branch `{branch}`. Commit 
 "close_map.other" = '''close the map with the `tracker_close` tool, with a comment linking the result'''
 "comment_map.github" = '''comment on the map linking the pull request'''
 "comment_map.other" = '''comment on the map linking the pull request, with the `tracker_comment` tool'''
+
+# `{ready}` in investigate.prompt and Triage's triager: how this project marks an issue ready, from
+# its tracker's issue setup, and nothing when the setup sets no ready condition. It is one of
+# `ready.both`, `ready.labels` and `ready.excluded` (or none), then one of `ready.state.*` on a tracker
+# with workflow states. `label` is the first ready label; `labels` lists the excluded ones.
+"ready.both" = ''' Once the issue is ready for an agent, add the `{label}` label and remove any of {labels} that no longer applies; while it isn't, do neither.'''
+"ready.labels" = ''' Once the issue is ready for an agent, add the `{label}` label; while it isn't, don't.'''
+"ready.excluded" = ''' Once the issue is ready for an agent, remove any of {labels} that no longer applies.'''
+
+# `states` names the ready states, or is `ready.unstarted` when the setup names none. `ask` is
+# Investigate's, which asks in the session; `comment` is Triage's, whose questions reach the user in
+# its comment and handoff.
+"ready.state.ask" = ''' It is ready only in {states}. If it is otherwise ready but in another state, say so, name the state it belongs in, and ask me before moving it there with the `tracker_edit` tool's `state`.'''
+"ready.state.comment" = ''' It is ready only in {states}. If it is otherwise ready but in another state, don't move it: say so, name the state it belongs in, and ask whether to move it there, both in your comment on the issue and in your handoff.'''
+"ready.unstarted" = '''a state of the tracker's not-started kind'''
+
+# `{ready}` in Triage's reviewer: what to check of the triager's labels and state, each clause only
+# where the setup sets that part.
+"ready.check.label" = ''' Check that `{label}` is on it only when an agent could do the issue in one session without asking anything.'''
+"ready.check.excluded" = ''' Check that it left none of {labels} on the issue that no longer applies, and took off none that still does.'''
+"ready.check.state" = ''' If the issue is outside {states}, check that the triager named the state it belongs in and asked before moving it, rather than moving it.'''

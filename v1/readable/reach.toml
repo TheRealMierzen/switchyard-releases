@@ -15,7 +15,7 @@ Ask me about anything the decisions leave open before you write it up, rather th
 
 # On a branch of its own. `open` is `issue.open.*`, `closes` one of `closes.*` or nothing for a
 # local map, `also` is `also` for a local map, and `close` is `issue.close_map.*`.
-"land.branch" = '''You are on a branch of your own in a git worktree. Once what you wrote is committed, push the branch and open a {open}{closes}. Leave the merge to the reviewer.{also} If nothing in the repo changed, {close} instead.'''
+"land.branch" = '''You are on a branch of your own in a git worktree. Once what you wrote is committed, push the branch and open a {open}{closes}. Don't merge it or any other pull request, and don't push to its base branch: merging is left to the user.{also} If nothing in the repo changed, {close} instead.'''
 "land.here" = '''Commit what you wrote to the repo, if anything, then {close}.'''
 also = ''' Also {close}, in the same pull request.'''
 

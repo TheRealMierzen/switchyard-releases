@@ -1,11 +1,12 @@
 # The first prompt of an investigation: spec the issue, or chart a map for it, and build nothing.
-# `read` and `write` are `issue.read.*` and `issue.write.*`; `sigil` is the agent's skill sigil.
+# `read` and `write` are `issue.read.*` and `issue.write.*`; `sigil` is the agent's skill sigil;
+# `ready` is how the project marks an issue ready (`issue.ready.*`), or nothing.
 
 prompt = '''
 Investigate this issue and spec it out, without implementing it: {target}
 
 1. Read it ({read}). If it is a bug report, diagnose it with {sigil}triage. Otherwise explore the code it touches until you understand what the change involves and where.
 2. Decide whether it needs a wayfinder map. It does when it is too big or too uncertain for one session to land: several decisions to make with me, or work that splits into several pull requests.
-3. If it does, chart one with {sigil}wayfinder from this issue and what you found, and link the issue and the map to each other: the issue's URL in the map's Notes, and a comment on the issue with the map's URL. If it doesn't, write onto the issue what an implementer needs: what's going on and why, the approach, the files and functions to change, edge cases, and how to verify it. {write}. If the repo labels issues ready for an agent, add that label.
+3. If it does, chart one with {sigil}wayfinder from this issue and what you found, and link the issue and the map to each other: the issue's URL in the map's Notes, and a comment on the issue with the map's URL. If it doesn't, write onto the issue what an implementer needs: what's going on and why, the approach, the files and functions to change, edge cases, and how to verify it. {write}.{ready}
 
 Ask me about anything only I can decide before you write it up. Don't change any code.'''
