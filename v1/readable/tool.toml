@@ -243,7 +243,7 @@ Files or folders a part leaves behind that should come back, relative to the che
 Why this command is worth splitting, in a few words: the user sees this when asked.'''
 
 reply_in_thread = '''
-Reply in a review thread of a pull request this session follows. Switchyard posts it as the user. Commit and push before replying about a change.'''
+Reply in a review thread of a pull request this session follows, only when there's something to say: a disagreement, a change made another way, what's still left, or an answer to a question that's still open. Never to say a change is made or which commit made it (on your own pull request, `resolve_thread` instead), or to answer an LGTM or a thanks. Switchyard posts it as the user. Commit and push before replying about a change.'''
 
 "reply_in_thread.text" = '''
 The reply.'''
@@ -252,7 +252,7 @@ The reply.'''
 The thread, by the number Switchyard told you it by.'''
 
 comment_on_pr = '''
-Comment on a pull request this session follows. Switchyard posts it as the user.'''
+Comment on a pull request this session follows, only when there's something to say. Never to say a change is made or which commit made it, or to answer an LGTM or a thanks. Switchyard posts it as the user.'''
 
 "comment_on_pr.pr" = '''
 Which pull request, when you follow more than one: as its items open (`front#12`), or by number (`#12`).'''
@@ -261,13 +261,13 @@ Which pull request, when you follow more than one: as its items open (`front#12`
 The comment.'''
 
 ready_for_review = '''
-Ask the reviewers of your own pull request for another look, once what they asked is answered and pushed: posts what changed as a comment and requests their review again. Refused until something has been pushed since you last asked.'''
+Ask the reviewers of your own pull request for another look, once what they asked is answered and pushed: posts a short comment and requests their review again. Refused until something has been pushed since you last asked.'''
 
 "ready_for_review.pr" = '''
 Which pull request, when you follow more than one: as its items open (`front#12`), or by number (`#12`).'''
 
 "ready_for_review.text" = '''
-What changed.'''
+Only what the reviewers wouldn't see from the diff and the resolved threads, such as a different approach or something you didn't do, in a few lines. No list of commits or of threads, and no @mentions.'''
 
 resolve_thread = '''
 Resolve a review thread that a push settled, saying nothing in it: on your own pull request, one whose change, asked outright or agreed after discussion, is pushed with nothing in it left open (don't reply to say it's done); in a Reviewing session whose review is submitted, one your review started.'''
@@ -423,7 +423,7 @@ For `settings`: the setting to open on, by its key from `settings`. Settings ope
 For `settings`: the project, group or This PC whose own settings to open, by its name or its id from `places`.'''
 
 resume_sessions = '''
-Resume stopped sessions, each carrying on its conversation; one that was put away comes back. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer. Give every session the user meant in one call.'''
+Resume stopped sessions, each carrying on its conversation; one that was put away comes back. It happens at once, and the user is told and can undo it, which stops them again; when something waits to be pasted into one of them, which would start a turn there, Switchyard asks the user first, in its own words, and the call waits for their answer. Give every session the user meant in one call.'''
 
 "resume_sessions.sessions" = '''
 The sessions to resume, each by its id from `find_sessions`.'''
@@ -513,7 +513,7 @@ The running command, by its number from `slots`.'''
 The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
 
 set_slots_cap = '''
-Change how many heavy commands may run at once: on this whole computer, or in one project. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+Change how many heavy commands may run at once: on this whole computer, or in one project. It happens at once, and the user is told and can undo it.'''
 
 "set_slots_cap.host" = '''
 The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
@@ -594,7 +594,7 @@ Make a timer go off now, as well as at its time. Switchyard asks the user to all
 The timer, by its id from `timers`.'''
 
 skip_timer = '''
-Skip a timer's next time, or the time it's held on. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+Skip a timer's next time, or the time it's held on. It happens at once, and the user is told and can undo it.'''
 
 "skip_timer.timer" = '''
 The timer, by its id from `timers`.'''
@@ -618,19 +618,19 @@ Set how many places a crew keeps. Switchyard asks the user to allow it first, in
 The crew, by its id from `crews`.'''
 
 link_sessions = '''
-Link two sessions, so their agents can message each other: each message is pasted into the other at its next idle point, and starts a turn there. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+Link two sessions, so their agents can message each other: each message is pasted into the other at its next idle point, and starts a turn there. It happens at once, and the user is told and can undo it.'''
 
 "link_sessions.sessions" = '''
 The two sessions to link, each by its id from `find_sessions`.'''
 
 unlink_sessions = '''
-Unlink two linked sessions: whatever waited between them is dropped, and both agents are told. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+Unlink two linked sessions: whatever waited between them is dropped, and both agents are told. It happens at once, and the user is told and can undo it; when a message waits between them, which that drops for good, Switchyard asks the user first, in its own words, and the call waits for their answer.'''
 
 "unlink_sessions.sessions" = '''
 The two sessions to unlink, each by its id from `find_sessions`.'''
 
 follow_pull_request = '''
-Have a session follow a pull request: what others post on it is pasted into the session, and its agent's answers are posted to it as the user. Left without a `url`, it follows the open pull request its branch has, or the one it gets. One session follows a pull request at a time. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+Have a session follow a pull request: what others post on it is pasted into the session, and its agent's answers are posted to it as the user. Left without a `url`, it follows the open pull request its branch has, or the one it gets. One session follows a pull request at a time. It happens at once, and the user is told and can undo it; one that moves the pull request from another session, or takes the place of one this session follows in that project, is asked of the user first, in Switchyard's own words, and the call waits for their answer.'''
 
 "follow_pull_request.place" = '''
 For a group's session: which of its projects the pull request is in, by name or id.'''
@@ -645,7 +645,7 @@ Move it from the session that follows it now, when the user said to.'''
 The pull request's URL. Left out: the one from the session's own branch.'''
 
 stop_following = '''
-Stop a session following a pull request: what waited to be pasted about it is dropped. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+Stop a session following a pull request: what waited to be pasted about it is dropped. It happens at once, and the user is told and can undo it; when something about it waits to be pasted or posted, which that drops for good, Switchyard asks the user first, in its own words, and the call waits for their answer.'''
 
 "stop_following.session" = '''
 The session, by its id.'''
@@ -663,7 +663,7 @@ The session, by its id.'''
 The message, written to its agent, complete enough to act on with nothing else.'''
 
 change_setting = '''
-Change one of Switchyard's settings, when the user asked for it: one `settings` says what it takes. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer. They're shown the setting, what it's set to now and what it would be. A sandbox, an account, a secret, a paired phone and anything `settings` calls set in the app are the user's own to change there.'''
+Change one of Switchyard's settings, when the user asked for it: one `settings` says what it takes. It happens at once, and the user is told and can undo it. One set now to something Settings doesn't offer, which no undo could put back, is asked of the user first, in Switchyard's own words, and the call waits for their answer: they're shown the setting, what it's set to now and what it would be. A sandbox, an account, a secret, a paired phone and anything `settings` calls set in the app are the user's own to change there.'''
 
 "change_setting.host" = '''
 The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
