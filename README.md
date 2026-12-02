@@ -5,6 +5,8 @@ A control panel for terminal coding agents. Start, watch, steer, stop and resume
 session. Wayfinder maps are first-class: browse them, chart new ones, work their tickets one at a
 time or all at once, and reach a map's destination once its way is clear.
 
+Website: [switchyard-app.pages.dev](https://switchyard-app.pages.dev/).
+
 This repository holds Switchyard's releases; it has no source code.
 
 ## Install
@@ -58,7 +60,8 @@ host it can run on, beside a `.sig` signed with the updater's key:
 | Windows (x64) | `switchyard-x86_64-pc-windows-msvc.exe` |
 
 To install one by hand, take it from the release matching your app's version: `v<version>`, or
-`v<version>-linux` for a Linux-only release, which carries the Linux ones. It installs for your
+`v<version>-linux` or `v<version>-windows` for a Linux-only or Windows-only release, each of which
+carries the Linux ones (and the Windows-only one Windows' too). It installs for your
 user, with no root, to `~/.local/bin/switchyard`:
 
 ```bash
