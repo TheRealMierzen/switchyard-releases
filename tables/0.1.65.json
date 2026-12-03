@@ -1,0 +1,9749 @@
+{
+  "app.comments.at": {
+    "offered": [
+      "path",
+      "lines"
+    ],
+    "required": [
+      "path",
+      "lines"
+    ]
+  },
+  "app.comments.at.removed": {
+    "offered": [
+      "path",
+      "lines"
+    ],
+    "required": [
+      "path",
+      "lines"
+    ]
+  },
+  "app.comments.code": {
+    "offered": [
+      "code"
+    ],
+    "required": [
+      "code"
+    ]
+  },
+  "app.comments.code.from": {
+    "offered": [
+      "code"
+    ],
+    "required": [
+      "code"
+    ]
+  },
+  "app.comments.many": {
+    "offered": [],
+    "required": []
+  },
+  "app.issue": {
+    "offered": [
+      "tracker",
+      "noun",
+      "how"
+    ],
+    "required": [
+      "how"
+    ]
+  },
+  "app.issue.gh": {
+    "offered": [
+      "labels",
+      "under"
+    ],
+    "required": [
+      "labels",
+      "under"
+    ]
+  },
+  "app.issue.gh.under": {
+    "offered": [
+      "parent",
+      "repo"
+    ],
+    "required": [
+      "repo"
+    ]
+  },
+  "app.issue.labels": {
+    "offered": [
+      "labels"
+    ],
+    "required": [
+      "labels"
+    ]
+  },
+  "app.issue.noun.issue": {
+    "offered": [],
+    "required": []
+  },
+  "app.issue.noun.story": {
+    "offered": [],
+    "required": []
+  },
+  "app.issue.title": {
+    "offered": [
+      "title"
+    ],
+    "required": [
+      "title"
+    ]
+  },
+  "app.issue.tool": {
+    "offered": [
+      "tracker",
+      "labels",
+      "under"
+    ],
+    "required": [
+      "tracker",
+      "labels",
+      "under"
+    ]
+  },
+  "app.issue.tool.tracker": {
+    "offered": [
+      "tracker"
+    ],
+    "required": [
+      "tracker"
+    ]
+  },
+  "app.issue.tool.under": {
+    "offered": [
+      "parent"
+    ],
+    "required": [
+      "parent"
+    ]
+  },
+  "app.line": {
+    "offered": [
+      "line"
+    ],
+    "required": [
+      "line"
+    ]
+  },
+  "app.lines": {
+    "offered": [
+      "first",
+      "last"
+    ],
+    "required": [
+      "first",
+      "last"
+    ]
+  },
+  "app.thread.ask": {
+    "offered": [],
+    "required": []
+  },
+  "app.thread.at": {
+    "offered": [
+      "path",
+      "lines"
+    ],
+    "required": [
+      "path",
+      "lines"
+    ]
+  },
+  "app.thread.moved": {
+    "offered": [
+      "path",
+      "hunk"
+    ],
+    "required": [
+      "path",
+      "hunk"
+    ]
+  },
+  "app.thread.someone": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.left_out": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.now.busy": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.now.done": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.now.exited": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.now.input": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.now.new": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.now.permission": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.now.starting": {
+    "offered": [],
+    "required": []
+  },
+  "catchup.prompt": {
+    "offered": [
+      "task",
+      "now",
+      "conversation"
+    ],
+    "required": [
+      "task",
+      "now",
+      "conversation"
+    ]
+  },
+  "catchup.task": {
+    "offered": [
+      "task"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "drafts.left_out": {
+    "offered": [
+      "files"
+    ],
+    "required": [
+      "files"
+    ]
+  },
+  "drafts.prompt": {
+    "offered": [
+      "style",
+      "task",
+      "recent",
+      "changes"
+    ],
+    "required": [
+      "style",
+      "task",
+      "recent",
+      "changes"
+    ]
+  },
+  "drafts.recent": {
+    "offered": [
+      "commits"
+    ],
+    "required": [
+      "commits"
+    ]
+  },
+  "drafts.style.recent": {
+    "offered": [],
+    "required": []
+  },
+  "drafts.style.short": {
+    "offered": [],
+    "required": []
+  },
+  "drafts.task": {
+    "offered": [
+      "task"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "explain.after": {
+    "offered": [],
+    "required": []
+  },
+  "explain.as_code": {
+    "offered": [],
+    "required": []
+  },
+  "explain.before": {
+    "offered": [],
+    "required": []
+  },
+  "explain.cut": {
+    "offered": [
+      "first",
+      "last",
+      "count"
+    ],
+    "required": [
+      "first",
+      "last"
+    ]
+  },
+  "explain.deeper": {
+    "offered": [],
+    "required": []
+  },
+  "explain.diff.change": {
+    "offered": [],
+    "required": []
+  },
+  "explain.diff.gone": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "explain.diff.long": {
+    "offered": [],
+    "required": []
+  },
+  "explain.diff.on_disk": {
+    "offered": [],
+    "required": []
+  },
+  "explain.diff.selection": {
+    "offered": [
+      "path",
+      "root",
+      "section"
+    ],
+    "required": [
+      "path",
+      "section"
+    ]
+  },
+  "explain.file.differs": {
+    "offered": [],
+    "required": []
+  },
+  "explain.file.selection": {
+    "offered": [
+      "lines",
+      "path",
+      "language",
+      "root"
+    ],
+    "required": [
+      "lines",
+      "path"
+    ]
+  },
+  "explain.lines.one": {
+    "offered": [
+      "line"
+    ],
+    "required": [
+      "line"
+    ]
+  },
+  "explain.lines.range": {
+    "offered": [
+      "first",
+      "last"
+    ],
+    "required": [
+      "first",
+      "last"
+    ]
+  },
+  "explain.opening": {
+    "offered": [
+      "what",
+      "folders"
+    ],
+    "required": [
+      "what",
+      "folders"
+    ]
+  },
+  "explain.plain_text": {
+    "offered": [],
+    "required": []
+  },
+  "explain.resent": {
+    "offered": [],
+    "required": []
+  },
+  "explain.section.branch": {
+    "offered": [],
+    "required": []
+  },
+  "explain.section.since": {
+    "offered": [
+      "base"
+    ],
+    "required": [
+      "base"
+    ]
+  },
+  "explain.section.uncommitted": {
+    "offered": [],
+    "required": []
+  },
+  "explain.terminal.agent": {
+    "offered": [
+      "agent",
+      "folder"
+    ],
+    "required": [
+      "folder"
+    ]
+  },
+  "explain.terminal.conversation": {
+    "offered": [],
+    "required": []
+  },
+  "explain.terminal.its_folder": {
+    "offered": [],
+    "required": []
+  },
+  "explain.terminal.shell": {
+    "offered": [
+      "folder"
+    ],
+    "required": [
+      "folder"
+    ]
+  },
+  "explain.terminal.what": {
+    "offered": [],
+    "required": []
+  },
+  "follow.closing": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "reply",
+      "comment",
+      "resolve",
+      "ready"
+    ]
+  },
+  "follow.comment": {
+    "offered": [
+      "author"
+    ],
+    "required": [
+      "author"
+    ]
+  },
+  "follow.commits.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "follow.commits.one": {
+    "offered": [],
+    "required": []
+  },
+  "follow.edit": {
+    "offered": [
+      "author"
+    ],
+    "required": [
+      "author"
+    ]
+  },
+  "follow.edit.review_thread": {
+    "offered": [
+      "author",
+      "where"
+    ],
+    "required": [
+      "where"
+    ]
+  },
+  "follow.edit.thread": {
+    "offered": [
+      "author",
+      "number",
+      "where"
+    ],
+    "required": [
+      "number",
+      "where"
+    ]
+  },
+  "follow.lines.one": {
+    "offered": [
+      "line"
+    ],
+    "required": [
+      "line"
+    ]
+  },
+  "follow.lines.range": {
+    "offered": [
+      "first",
+      "last"
+    ],
+    "required": [
+      "first",
+      "last"
+    ]
+  },
+  "follow.long.one": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "follow.long.several": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "follow.others": {
+    "offered": [],
+    "required": []
+  },
+  "follow.pull_rebasing": {
+    "offered": [],
+    "required": []
+  },
+  "follow.push": {
+    "offered": [
+      "pusher",
+      "commits",
+      "list",
+      "then"
+    ],
+    "required": [
+      "list",
+      "then"
+    ]
+  },
+  "follow.reply": {
+    "offered": [
+      "author",
+      "number",
+      "where"
+    ],
+    "required": [
+      "number",
+      "where"
+    ]
+  },
+  "follow.review": {
+    "offered": [
+      "author",
+      "state"
+    ],
+    "required": [
+      "author",
+      "state"
+    ]
+  },
+  "follow.several": {
+    "offered": [
+      "label",
+      "named"
+    ],
+    "required": [
+      "named"
+    ]
+  },
+  "follow.someone": {
+    "offered": [],
+    "required": []
+  },
+  "follow.state.approved": {
+    "offered": [],
+    "required": []
+  },
+  "follow.state.changes": {
+    "offered": [],
+    "required": []
+  },
+  "follow.state.commented": {
+    "offered": [],
+    "required": []
+  },
+  "follow.thread": {
+    "offered": [
+      "number",
+      "where"
+    ],
+    "required": [
+      "number",
+      "where"
+    ]
+  },
+  "follow.where.lines": {
+    "offered": [
+      "path",
+      "lines"
+    ],
+    "required": [
+      "path",
+      "lines"
+    ]
+  },
+  "follow.where.moved": {
+    "offered": [
+      "path",
+      "hunk"
+    ],
+    "required": [
+      "path",
+      "hunk"
+    ]
+  },
+  "follow_posts.already_asked": {
+    "offered": [
+      "label"
+    ],
+    "required": []
+  },
+  "follow_posts.answer.reply.marker": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "reply"
+    ]
+  },
+  "follow_posts.answer.reply.tool": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.answer.reply_or_comment.marker": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "reply",
+      "comment"
+    ]
+  },
+  "follow_posts.answer.reply_or_comment.tool": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.answer.review.tool": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ]
+  },
+  "follow_posts.bad_place": {
+    "offered": [
+      "place",
+      "answer"
+    ],
+    "required": [
+      "place",
+      "answer"
+    ]
+  },
+  "follow_posts.bad_verdict": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes",
+      "word",
+      "answer"
+    ],
+    "required": [
+      "word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes",
+      "answer"
+    ]
+  },
+  "follow_posts.comments.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "follow_posts.comments.none": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.comments.one": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.draft.misplaced": {
+    "offered": [
+      "count",
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "follow_posts.draft.misplaced.one": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "follow_posts.draft.refused": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "follow_posts.drafted": {
+    "offered": [
+      "verdict",
+      "comments"
+    ],
+    "required": [
+      "verdict",
+      "comments"
+    ]
+  },
+  "follow_posts.empty": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.follows_none": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.gone": {
+    "offered": [
+      "number",
+      "what"
+    ],
+    "required": [
+      "what"
+    ]
+  },
+  "follow_posts.gone.resolve": {
+    "offered": [
+      "number"
+    ],
+    "required": []
+  },
+  "follow_posts.gone.resolve.unnumbered": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.gone.unnumbered": {
+    "offered": [
+      "what"
+    ],
+    "required": [
+      "what"
+    ]
+  },
+  "follow_posts.held.cap": {
+    "offered": [
+      "cap"
+    ],
+    "required": []
+  },
+  "follow_posts.held.reviewing": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.how": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready"
+    ]
+  },
+  "follow_posts.how_review": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "review",
+      "review_on",
+      "range",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ]
+  },
+  "follow_posts.misread": {
+    "offered": [
+      "line",
+      "how",
+      "several"
+    ],
+    "required": [
+      "line",
+      "how",
+      "several"
+    ]
+  },
+  "follow_posts.name.marker": {
+    "offered": [
+      "named"
+    ],
+    "required": [
+      "named"
+    ]
+  },
+  "follow_posts.name.tool": {
+    "offered": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ]
+  },
+  "follow_posts.no_draft": {
+    "offered": [
+      "whose",
+      "answer"
+    ],
+    "required": [
+      "answer"
+    ]
+  },
+  "follow_posts.no_thread.reply": {
+    "offered": [
+      "number",
+      "open_threads"
+    ],
+    "required": [
+      "number",
+      "open_threads"
+    ]
+  },
+  "follow_posts.no_thread.resolve": {
+    "offered": [
+      "number",
+      "open_threads"
+    ],
+    "required": [
+      "number",
+      "open_threads"
+    ]
+  },
+  "follow_posts.no_verdict": {
+    "offered": [
+      "how_review"
+    ],
+    "required": [
+      "how_review"
+    ]
+  },
+  "follow_posts.not_followed": {
+    "offered": [
+      "given",
+      "word",
+      "labels"
+    ],
+    "required": [
+      "given",
+      "labels"
+    ]
+  },
+  "follow_posts.not_reviewing": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.not_yours": {
+    "offered": [
+      "number",
+      "answer"
+    ],
+    "required": [
+      "number",
+      "answer"
+    ]
+  },
+  "follow_posts.nothing_to_post": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.open_threads": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "follow_posts.open_threads.none": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.queued.post": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.queued.resolve": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.refused": {
+    "offered": [
+      "what",
+      "error"
+    ],
+    "required": [
+      "what",
+      "error"
+    ]
+  },
+  "follow_posts.refused.resolve": {
+    "offered": [
+      "number",
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "follow_posts.refused.resolve.unnumbered": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "follow_posts.reviewing.not_its_thread": {
+    "offered": [
+      "number"
+    ],
+    "required": [
+      "number"
+    ]
+  },
+  "follow_posts.reviewing.not_submitted": {
+    "offered": [
+      "answer"
+    ],
+    "required": [
+      "answer"
+    ]
+  },
+  "follow_posts.reviewing.ready": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "ready_word"
+    ]
+  },
+  "follow_posts.several": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes",
+      "labels"
+    ],
+    "required": [
+      "comment_word",
+      "ready_word",
+      "labels"
+    ]
+  },
+  "follow_posts.unnamed": {
+    "offered": [
+      "word",
+      "name",
+      "labels"
+    ],
+    "required": [
+      "name",
+      "labels"
+    ]
+  },
+  "follow_posts.what.comment": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.what.ready": {
+    "offered": [
+      "ready_word"
+    ],
+    "required": [
+      "ready_word"
+    ]
+  },
+  "follow_posts.what.reply": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.what.resolve": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.whose.following": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.whose.own": {
+    "offered": [],
+    "required": []
+  },
+  "follow_posts.you_wrote": {
+    "offered": [],
+    "required": []
+  },
+  "guide.builtin.gh": {
+    "offered": [],
+    "required": []
+  },
+  "guide.builtin.git_config": {
+    "offered": [],
+    "required": []
+  },
+  "guide.builtin.git_hooks": {
+    "offered": [],
+    "required": []
+  },
+  "guide.builtin.shell": {
+    "offered": [],
+    "required": []
+  },
+  "guide.builtin.ssh": {
+    "offered": [],
+    "required": []
+  },
+  "guide.cli": {
+    "offered": [],
+    "required": []
+  },
+  "guide.commands": {
+    "offered": [
+      "place",
+      "denied"
+    ],
+    "required": [
+      "denied"
+    ]
+  },
+  "guide.commands.no_slots": {
+    "offered": [
+      "place"
+    ],
+    "required": []
+  },
+  "guide.commands.none": {
+    "offered": [],
+    "required": []
+  },
+  "guide.commands.outside": {
+    "offered": [],
+    "required": []
+  },
+  "guide.commands.slots": {
+    "offered": [],
+    "required": []
+  },
+  "guide.credentials": {
+    "offered": [
+      "keyring"
+    ],
+    "required": [
+      "keyring"
+    ]
+  },
+  "guide.credentials.keyring.off": {
+    "offered": [],
+    "required": []
+  },
+  "guide.credentials.keyring.on": {
+    "offered": [],
+    "required": []
+  },
+  "guide.held.agent": {
+    "offered": [],
+    "required": []
+  },
+  "guide.held.off": {
+    "offered": [],
+    "required": []
+  },
+  "guide.held.sbx": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts": {
+    "offered": [
+      "place",
+      "domains",
+      "blocked"
+    ],
+    "required": [
+      "domains",
+      "blocked"
+    ]
+  },
+  "guide.hosts.ask": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts.blocked": {
+    "offered": [
+      "place",
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "guide.hosts.chip": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts.never": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts.node": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts.none": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts.private": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts.ssh": {
+    "offered": [],
+    "required": []
+  },
+  "guide.hosts.tracker": {
+    "offered": [],
+    "required": []
+  },
+  "guide.intro": {
+    "offered": [
+      "place",
+      "held"
+    ],
+    "required": [
+      "held"
+    ]
+  },
+  "guide.loopback": {
+    "offered": [
+      "place",
+      "ports"
+    ],
+    "required": [
+      "ports"
+    ]
+  },
+  "guide.loopback.none": {
+    "offered": [],
+    "required": []
+  },
+  "guide.no_asks": {
+    "offered": [
+      "place"
+    ],
+    "required": []
+  },
+  "guide.off": {
+    "offered": [],
+    "required": []
+  },
+  "guide.pointer": {
+    "offered": [],
+    "required": []
+  },
+  "guide.read": {
+    "offered": [],
+    "required": []
+  },
+  "guide.read.unreadable": {
+    "offered": [
+      "place",
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "guide.sockets": {
+    "offered": [
+      "place",
+      "sockets"
+    ],
+    "required": [
+      "sockets"
+    ]
+  },
+  "guide.sockets.none": {
+    "offered": [],
+    "required": []
+  },
+  "guide.sockets.sbx": {
+    "offered": [],
+    "required": []
+  },
+  "guide.splits": {
+    "offered": [
+      "place",
+      "splits"
+    ],
+    "required": [
+      "splits"
+    ]
+  },
+  "guide.splits.none": {
+    "offered": [],
+    "required": []
+  },
+  "guide.user": {
+    "offered": [
+      "place"
+    ],
+    "required": []
+  },
+  "guide.write": {
+    "offered": [
+      "place",
+      "writable"
+    ],
+    "required": [
+      "writable"
+    ]
+  },
+  "guide.write.ask": {
+    "offered": [],
+    "required": []
+  },
+  "guide.write.caches": {
+    "offered": [],
+    "required": []
+  },
+  "guide.write.never": {
+    "offered": [],
+    "required": []
+  },
+  "guide.write.none": {
+    "offered": [],
+    "required": []
+  },
+  "guide.write.protected": {
+    "offered": [
+      "place",
+      "ticked"
+    ],
+    "required": [
+      "ticked"
+    ]
+  },
+  "guide.write.protected.none": {
+    "offered": [],
+    "required": []
+  },
+  "guide.write.read_only": {
+    "offered": [
+      "place",
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "guide.write.read_only_step": {
+    "offered": [],
+    "required": []
+  },
+  "improve.advise": {
+    "offered": [],
+    "required": []
+  },
+  "improve.land": {
+    "offered": [
+      "it",
+      "open"
+    ],
+    "required": [
+      "open"
+    ]
+  },
+  "improve.open.github": {
+    "offered": [],
+    "required": []
+  },
+  "improve.open.gitlab": {
+    "offered": [],
+    "required": []
+  },
+  "improve.open.none": {
+    "offered": [],
+    "required": []
+  },
+  "improve.prompt": {
+    "offered": [
+      "opening",
+      "dir",
+      "what",
+      "it",
+      "land"
+    ],
+    "required": [
+      "dir",
+      "land"
+    ]
+  },
+  "improve.reads.branch": {
+    "offered": [
+      "branch"
+    ],
+    "required": [
+      "branch"
+    ]
+  },
+  "improve.reads.landed.here": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.landed.pull": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.live": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.nothing": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.playbook": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "improve.reads.ran": {
+    "offered": [
+      "agent",
+      "branch",
+      "end"
+    ],
+    "required": [
+      "agent",
+      "end"
+    ]
+  },
+  "improve.reads.refused": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.rounds": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "improve.reads.run": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.session": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.status.handed_off": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.status.paused": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.status.skipped": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.status.working": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.stopped": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.task": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.unlanded": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.untitled": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.verdict.approved": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.verdict.changes": {
+    "offered": [],
+    "required": []
+  },
+  "improve.reads.working_on": {
+    "offered": [],
+    "required": []
+  },
+  "improve.run.it": {
+    "offered": [],
+    "required": []
+  },
+  "improve.run.opening": {
+    "offered": [],
+    "required": []
+  },
+  "improve.run.what": {
+    "offered": [],
+    "required": []
+  },
+  "improve.session.it": {
+    "offered": [],
+    "required": []
+  },
+  "improve.session.opening": {
+    "offered": [],
+    "required": []
+  },
+  "improve.session.what": {
+    "offered": [],
+    "required": []
+  },
+  "investigate.prompt": {
+    "offered": [
+      "target",
+      "read",
+      "write",
+      "sigil",
+      "ready"
+    ],
+    "required": [
+      "target",
+      "read",
+      "write"
+    ]
+  },
+  "issue.branch": {
+    "offered": [
+      "id",
+      "branch"
+    ],
+    "required": [
+      "branch"
+    ]
+  },
+  "issue.close_map.github": {
+    "offered": [
+      "target"
+    ],
+    "required": [
+      "target"
+    ]
+  },
+  "issue.close_map.local": {
+    "offered": [],
+    "required": []
+  },
+  "issue.close_map.other": {
+    "offered": [],
+    "required": []
+  },
+  "issue.closes": {
+    "offered": [
+      "title",
+      "url"
+    ],
+    "required": [
+      "title",
+      "url"
+    ]
+  },
+  "issue.comment_map.github": {
+    "offered": [],
+    "required": []
+  },
+  "issue.comment_map.other": {
+    "offered": [],
+    "required": []
+  },
+  "issue.into.github": {
+    "offered": [
+      "branch",
+      "quoted"
+    ],
+    "required": [
+      "quoted"
+    ]
+  },
+  "issue.into.gitlab": {
+    "offered": [
+      "branch"
+    ],
+    "required": [
+      "branch"
+    ]
+  },
+  "issue.open.github": {
+    "offered": [],
+    "required": []
+  },
+  "issue.open.gitlab": {
+    "offered": [],
+    "required": []
+  },
+  "issue.plain": {
+    "offered": [
+      "target"
+    ],
+    "required": [
+      "target"
+    ]
+  },
+  "issue.pull_request": {
+    "offered": [
+      "open",
+      "closes",
+      "into"
+    ],
+    "required": [
+      "open",
+      "closes",
+      "into"
+    ]
+  },
+  "issue.read.github": {
+    "offered": [
+      "target"
+    ],
+    "required": [
+      "target"
+    ]
+  },
+  "issue.read.local": {
+    "offered": [],
+    "required": []
+  },
+  "issue.read.other": {
+    "offered": [
+      "tracker"
+    ],
+    "required": []
+  },
+  "issue.ready.both": {
+    "offered": [
+      "label",
+      "labels"
+    ],
+    "required": [
+      "label",
+      "labels"
+    ]
+  },
+  "issue.ready.check.excluded": {
+    "offered": [
+      "labels"
+    ],
+    "required": [
+      "labels"
+    ]
+  },
+  "issue.ready.check.label": {
+    "offered": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ]
+  },
+  "issue.ready.check.state": {
+    "offered": [
+      "states"
+    ],
+    "required": [
+      "states"
+    ]
+  },
+  "issue.ready.excluded": {
+    "offered": [
+      "labels"
+    ],
+    "required": [
+      "labels"
+    ]
+  },
+  "issue.ready.labels": {
+    "offered": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ]
+  },
+  "issue.ready.state.ask": {
+    "offered": [
+      "states"
+    ],
+    "required": [
+      "states"
+    ]
+  },
+  "issue.ready.state.comment": {
+    "offered": [
+      "states"
+    ],
+    "required": [
+      "states"
+    ]
+  },
+  "issue.ready.unstarted": {
+    "offered": [],
+    "required": []
+  },
+  "issue.title": {
+    "offered": [
+      "reference"
+    ],
+    "required": [
+      "reference"
+    ]
+  },
+  "issue.write.github": {
+    "offered": [],
+    "required": []
+  },
+  "issue.write.local": {
+    "offered": [],
+    "required": []
+  },
+  "issue.write.other": {
+    "offered": [],
+    "required": []
+  },
+  "keepwarm.ping": {
+    "offered": [],
+    "required": []
+  },
+  "limits.resume": {
+    "offered": [
+      "handover"
+    ],
+    "required": [
+      "handover"
+    ]
+  },
+  "limits.why.no_stop": {
+    "offered": [
+      "account",
+      "window",
+      "used"
+    ],
+    "required": []
+  },
+  "limits.why.stop": {
+    "offered": [
+      "account",
+      "window",
+      "used",
+      "stop"
+    ],
+    "required": [
+      "stop"
+    ]
+  },
+  "limits.wrap_up": {
+    "offered": [
+      "why",
+      "handover"
+    ],
+    "required": [
+      "handover"
+    ]
+  },
+  "model_switch.doc.intro": {
+    "offered": [
+      "agent",
+      "model",
+      "dir"
+    ],
+    "required": [
+      "agent",
+      "dir"
+    ]
+  },
+  "model_switch.doc.model": {
+    "offered": [
+      "model"
+    ],
+    "required": [
+      "model"
+    ]
+  },
+  "model_switch.doc.used": {
+    "offered": [
+      "tools"
+    ],
+    "required": [
+      "tools"
+    ]
+  },
+  "model_switch.doc.you": {
+    "offered": [],
+    "required": []
+  },
+  "model_switch.takeover": {
+    "offered": [
+      "agent",
+      "model",
+      "conversation",
+      "wrote"
+    ],
+    "required": [
+      "conversation",
+      "wrote"
+    ]
+  },
+  "model_switch.wrote": {
+    "offered": [
+      "handover"
+    ],
+    "required": [
+      "handover"
+    ]
+  },
+  "peers.delivery": {
+    "offered": [
+      "from",
+      "place",
+      "message",
+      "marker"
+    ],
+    "required": [
+      "from",
+      "message",
+      "marker"
+    ]
+  },
+  "peers.empty": {
+    "offered": [],
+    "required": []
+  },
+  "peers.handed_over": {
+    "offered": [
+      "handle",
+      "provider"
+    ],
+    "required": [
+      "handle"
+    ]
+  },
+  "peers.held": {
+    "offered": [
+      "cap"
+    ],
+    "required": []
+  },
+  "peers.link": {
+    "offered": [
+      "peers",
+      "marker"
+    ],
+    "required": [
+      "peers",
+      "marker"
+    ]
+  },
+  "peers.long": {
+    "offered": [
+      "path",
+      "head"
+    ],
+    "required": [
+      "path",
+      "head"
+    ]
+  },
+  "peers.misread": {
+    "offered": [
+      "line",
+      "marker",
+      "peers"
+    ],
+    "required": [
+      "line",
+      "marker"
+    ]
+  },
+  "peers.no_such_peer": {
+    "offered": [
+      "handle",
+      "peers"
+    ],
+    "required": [
+      "peers"
+    ]
+  },
+  "peers.not_a_session": {
+    "offered": [],
+    "required": []
+  },
+  "peers.saved": {
+    "offered": [
+      "files"
+    ],
+    "required": [
+      "files"
+    ]
+  },
+  "peers.saved.line": {
+    "offered": [
+      "path",
+      "line"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "peers.saved.lines": {
+    "offered": [
+      "path",
+      "lines"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "peers.sent": {
+    "offered": [
+      "handle"
+    ],
+    "required": [
+      "handle"
+    ]
+  },
+  "peers.unlink": {
+    "offered": [
+      "handle"
+    ],
+    "required": [
+      "handle"
+    ]
+  },
+  "peers.unlinked": {
+    "offered": [],
+    "required": []
+  },
+  "peers.which_peer": {
+    "offered": [
+      "peers"
+    ],
+    "required": [
+      "peers"
+    ]
+  },
+  "permissions.denied": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.bug.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.bug.implementer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.bug.reproducer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.bug.reviewer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.build.guidance": {
+    "offered": [
+      "build_flow"
+    ],
+    "required": [
+      "build_flow"
+    ]
+  },
+  "playbook.build_flow": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.design.design_reviewer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.design.guidance": {
+    "offered": [
+      "build_flow"
+    ],
+    "required": [
+      "build_flow"
+    ]
+  },
+  "playbook.docs.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.docs.reviewer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.docs.writer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.explorer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.fix.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.harden.auditor": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.harden.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.harden.implementer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.harden.security_reviewer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.performance.benchmarker": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.performance.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.performance.implementer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.performance.reviewer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.refactor.characterizer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.refactor.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.refactor.implementer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.refactor.reviewer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.triage.excluded": {
+    "offered": [
+      "labels"
+    ],
+    "required": [
+      "labels"
+    ]
+  },
+  "playbook.triage.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.triage.reviewer": {
+    "offered": [
+      "ready"
+    ],
+    "required": []
+  },
+  "playbook.triage.sent": {
+    "offered": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ]
+  },
+  "playbook.triage.triager": {
+    "offered": [
+      "ready",
+      "sent",
+      "excluded"
+    ],
+    "required": []
+  },
+  "playbook.upgrade.guidance": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.upgrade.security_reviewer": {
+    "offered": [],
+    "required": []
+  },
+  "playbook.upgrade.surveyor": {
+    "offered": [],
+    "required": []
+  },
+  "ports.hosts": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "ports.line.bad_token": {
+    "offered": [],
+    "required": []
+  },
+  "ports.line.cant_listen": {
+    "offered": [
+      "target",
+      "local",
+      "error"
+    ],
+    "required": [
+      "target",
+      "local",
+      "error"
+    ]
+  },
+  "ports.line.no_address": {
+    "offered": [],
+    "required": []
+  },
+  "ports.line.no_carrying": {
+    "offered": [],
+    "required": []
+  },
+  "ports.line.no_shell": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "ports.line.not_reaching": {
+    "offered": [
+      "target",
+      "why"
+    ],
+    "required": [
+      "target",
+      "why"
+    ]
+  },
+  "ports.line.not_serving": {
+    "offered": [
+      "port",
+      "why"
+    ],
+    "required": [
+      "port",
+      "why"
+    ]
+  },
+  "ports.line.nothing_to_run": {
+    "offered": [],
+    "required": []
+  },
+  "ports.line.port": {
+    "offered": [
+      "port"
+    ],
+    "required": [
+      "port"
+    ]
+  },
+  "ports.line.serving": {
+    "offered": [
+      "port"
+    ],
+    "required": [
+      "port"
+    ]
+  },
+  "ports.line.unanswered": {
+    "offered": [],
+    "required": []
+  },
+  "ports.line.unreached": {
+    "offered": [],
+    "required": []
+  },
+  "ports.none": {
+    "offered": [],
+    "required": []
+  },
+  "ports.refused.another_session": {
+    "offered": [],
+    "required": []
+  },
+  "ports.refused.host_not_listed": {
+    "offered": [
+      "host",
+      "port",
+      "place"
+    ],
+    "required": [
+      "host",
+      "port",
+      "place"
+    ]
+  },
+  "ports.refused.in_use": {
+    "offered": [
+      "port",
+      "error"
+    ],
+    "required": [
+      "port",
+      "error"
+    ]
+  },
+  "ports.refused.lookup_failed": {
+    "offered": [
+      "host",
+      "error"
+    ],
+    "required": [
+      "host",
+      "error"
+    ]
+  },
+  "ports.refused.lookup_slow": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "ports.refused.never": {
+    "offered": [
+      "host",
+      "ip"
+    ],
+    "required": [
+      "host",
+      "ip"
+    ]
+  },
+  "ports.refused.no_address": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "ports.refused.port_not_listed": {
+    "offered": [
+      "port",
+      "place"
+    ],
+    "required": [
+      "port",
+      "place"
+    ]
+  },
+  "ports.refused.served": {
+    "offered": [
+      "name",
+      "port"
+    ],
+    "required": [
+      "name",
+      "port"
+    ]
+  },
+  "ports.refused.session": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "ports.refused.unknown_session": {
+    "offered": [],
+    "required": []
+  },
+  "ports.rules": {
+    "offered": [
+      "ports"
+    ],
+    "required": [
+      "ports"
+    ]
+  },
+  "reach.also": {
+    "offered": [
+      "close"
+    ],
+    "required": [
+      "close"
+    ]
+  },
+  "reach.closes.other": {
+    "offered": [
+      "map",
+      "comment"
+    ],
+    "required": [
+      "map",
+      "comment"
+    ]
+  },
+  "reach.closes.same": {
+    "offered": [
+      "map",
+      "comment"
+    ],
+    "required": [
+      "map",
+      "comment"
+    ]
+  },
+  "reach.land.branch": {
+    "offered": [
+      "open",
+      "closes",
+      "also",
+      "close"
+    ],
+    "required": [
+      "open",
+      "closes",
+      "also",
+      "close"
+    ]
+  },
+  "reach.land.here": {
+    "offered": [
+      "close"
+    ],
+    "required": [
+      "close"
+    ]
+  },
+  "reach.prompt": {
+    "offered": [
+      "map",
+      "read",
+      "sigil",
+      "land"
+    ],
+    "required": [
+      "map",
+      "read",
+      "land"
+    ]
+  },
+  "review.asked_again": {
+    "offered": [
+      "author"
+    ],
+    "required": []
+  },
+  "review.closing": {
+    "offered": [
+      "reply",
+      "resolve",
+      "comment",
+      "ready",
+      "review",
+      "review_on",
+      "range",
+      "comment_word",
+      "ready_word",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ],
+    "required": [
+      "review",
+      "review_on",
+      "range",
+      "reply",
+      "comment",
+      "resolve",
+      "verdict_comment",
+      "verdict_approve",
+      "verdict_changes"
+    ]
+  },
+  "review.follows": {
+    "offered": [],
+    "required": []
+  },
+  "review.hands_off": {
+    "offered": [],
+    "required": []
+  },
+  "review.instructions": {
+    "offered": [],
+    "required": []
+  },
+  "review.misplaced.file": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "review.misplaced.lines": {
+    "offered": [
+      "place",
+      "shown",
+      "path"
+    ],
+    "required": [
+      "place"
+    ]
+  },
+  "review.note": {
+    "offered": [
+      "note"
+    ],
+    "required": [
+      "note"
+    ]
+  },
+  "review.pull": {
+    "offered": [],
+    "required": []
+  },
+  "review.shown.lines": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "review.shown.none": {
+    "offered": [],
+    "required": []
+  },
+  "review.submitted.none": {
+    "offered": [
+      "verdict"
+    ],
+    "required": [
+      "verdict"
+    ]
+  },
+  "review.submitted.threads": {
+    "offered": [
+      "verdict",
+      "threads",
+      "list",
+      "reply"
+    ],
+    "required": [
+      "threads",
+      "list",
+      "reply"
+    ]
+  },
+  "review.threads.list": {
+    "offered": [
+      "numbers"
+    ],
+    "required": [
+      "numbers"
+    ]
+  },
+  "review.threads.one": {
+    "offered": [
+      "number"
+    ],
+    "required": [
+      "number"
+    ]
+  },
+  "review.threads.run": {
+    "offered": [
+      "first",
+      "last"
+    ],
+    "required": [
+      "first",
+      "last"
+    ]
+  },
+  "review.where.file": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "review.where.line": {
+    "offered": [
+      "path",
+      "line"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "review.where.lines": {
+    "offered": [
+      "path",
+      "first",
+      "last"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "run.answer": {
+    "offered": [
+      "message"
+    ],
+    "required": [
+      "message"
+    ]
+  },
+  "run.brief.after": {
+    "offered": [
+      "deps"
+    ],
+    "required": [
+      "deps"
+    ]
+  },
+  "run.brief.after.role": {
+    "offered": [
+      "role"
+    ],
+    "required": [
+      "role"
+    ]
+  },
+  "run.brief.after.task": {
+    "offered": [
+      "task"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run.brief.approval.counts": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.approval.none": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.caps": {
+    "offered": [
+      "started",
+      "max",
+      "on_tasks",
+      "left"
+    ],
+    "required": [
+      "started",
+      "max",
+      "left"
+    ]
+  },
+  "run.brief.caps.on_tasks": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.caps.rounds": {
+    "offered": [
+      "worker",
+      "round",
+      "max"
+    ],
+    "required": [
+      "worker",
+      "round",
+      "max"
+    ]
+  },
+  "run.brief.decide": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.handover": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "run.brief.no_workers": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.refused": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "run.brief.round": {
+    "offered": [
+      "round"
+    ],
+    "required": [
+      "round"
+    ]
+  },
+  "run.brief.round_of": {
+    "offered": [
+      "round",
+      "max"
+    ],
+    "required": [
+      "round",
+      "max"
+    ]
+  },
+  "run.brief.sign_off.changes": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.sign_off.chosen": {
+    "offered": [
+      "variant"
+    ],
+    "required": [
+      "variant"
+    ]
+  },
+  "run.brief.sign_off.due": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.sign_off.signed": {
+    "offered": [
+      "chosen"
+    ],
+    "required": []
+  },
+  "run.brief.sign_off.waiting": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.status.handed_on": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.status.paused": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.status.pending": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.status.skipped": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.status.working": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.take_over": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.task": {
+    "offered": [
+      "n",
+      "title",
+      "after"
+    ],
+    "required": [
+      "n",
+      "title"
+    ]
+  },
+  "run.brief.task.approved": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.task.being_merged": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.task.conflicted": {
+    "offered": [
+      "id",
+      "files"
+    ],
+    "required": [
+      "id",
+      "files"
+    ]
+  },
+  "run.brief.task.on": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run.brief.task.ready": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.task.returned": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run.brief.task.waiting_integrator": {
+    "offered": [],
+    "required": []
+  },
+  "run.brief.task.waits": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "run.brief.task.with_integrator": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run.brief.tasks": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "run.brief.usage": {
+    "offered": [
+      "provider"
+    ],
+    "required": [
+      "provider"
+    ]
+  },
+  "run.brief.wakes": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "run.brief.workers": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "run.brief.writes": {
+    "offered": [
+      "writes",
+      "by",
+      "approval"
+    ],
+    "required": [
+      "writes",
+      "approval"
+    ]
+  },
+  "run.brief.writes.by": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run.brief.writes.none": {
+    "offered": [],
+    "required": []
+  },
+  "run.carry_on.committing": {
+    "offered": [],
+    "required": []
+  },
+  "run.carry_on.landing": {
+    "offered": [
+      "what",
+      "done"
+    ],
+    "required": [
+      "what",
+      "done"
+    ]
+  },
+  "run.carry_on.opening": {
+    "offered": [],
+    "required": []
+  },
+  "run.carry_on.orchestrator": {
+    "offered": [],
+    "required": []
+  },
+  "run.carry_on.step": {
+    "offered": [],
+    "required": []
+  },
+  "run.changes": {
+    "offered": [
+      "changes"
+    ],
+    "required": [
+      "changes"
+    ]
+  },
+  "run.closing.done": {
+    "offered": [
+      "done"
+    ],
+    "required": [
+      "done"
+    ]
+  },
+  "run.closing.verdict": {
+    "offered": [
+      "approved",
+      "changes_needed"
+    ],
+    "required": [
+      "approved",
+      "changes_needed"
+    ]
+  },
+  "run.conflict": {
+    "offered": [
+      "files"
+    ],
+    "required": [
+      "files"
+    ]
+  },
+  "run.feedback": {
+    "offered": [
+      "said",
+      "list"
+    ],
+    "required": [
+      "said",
+      "list"
+    ]
+  },
+  "run.feedback.asked": {
+    "offered": [
+      "asked"
+    ],
+    "required": [
+      "asked"
+    ]
+  },
+  "run.feedback.round": {
+    "offered": [
+      "round",
+      "max",
+      "asked"
+    ],
+    "required": [
+      "round",
+      "max",
+      "asked"
+    ]
+  },
+  "run.file": {
+    "offered": [
+      "name",
+      "id",
+      "commit",
+      "task"
+    ],
+    "required": [
+      "name",
+      "id",
+      "commit",
+      "task"
+    ]
+  },
+  "run.file.no_commit": {
+    "offered": [],
+    "required": []
+  },
+  "run.first.earlier": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "run.first.task": {
+    "offered": [
+      "task"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run.integrated.kept": {
+    "offered": [
+      "task",
+      "title",
+      "integrator",
+      "handoff"
+    ],
+    "required": [
+      "task",
+      "title",
+      "integrator",
+      "handoff"
+    ]
+  },
+  "run.integrated.returned": {
+    "offered": [
+      "integrator",
+      "task",
+      "title",
+      "handoff",
+      "writer"
+    ],
+    "required": [
+      "integrator",
+      "task",
+      "title",
+      "handoff",
+      "writer"
+    ]
+  },
+  "run.integrated.unsettled": {
+    "offered": [
+      "task",
+      "title",
+      "integrator",
+      "handoff",
+      "why"
+    ],
+    "required": [
+      "task",
+      "title",
+      "integrator",
+      "handoff",
+      "why"
+    ]
+  },
+  "run.integration": {
+    "offered": [
+      "n",
+      "total",
+      "text"
+    ],
+    "required": [
+      "n",
+      "total",
+      "text"
+    ]
+  },
+  "run.integration.check": {
+    "offered": [
+      "before"
+    ],
+    "required": [
+      "before"
+    ]
+  },
+  "run.integration.clean": {
+    "offered": [],
+    "required": []
+  },
+  "run.integration.conflicts": {
+    "offered": [],
+    "required": []
+  },
+  "run.integration.files": {
+    "offered": [],
+    "required": []
+  },
+  "run.integration.handoff": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "run.kind.adversarial_review": {
+    "offered": [],
+    "required": []
+  },
+  "run.kind.design": {
+    "offered": [],
+    "required": []
+  },
+  "run.kind.implement": {
+    "offered": [],
+    "required": []
+  },
+  "run.kind.integrate": {
+    "offered": [],
+    "required": []
+  },
+  "run.kind.plan": {
+    "offered": [
+      "heading"
+    ],
+    "required": [
+      "heading"
+    ]
+  },
+  "run.kind.review": {
+    "offered": [],
+    "required": []
+  },
+  "run.kind.security_review": {
+    "offered": [],
+    "required": []
+  },
+  "run.landing": {
+    "offered": [
+      "what",
+      "sum_up",
+      "handoffs",
+      "done"
+    ],
+    "required": [
+      "what",
+      "sum_up",
+      "handoffs",
+      "done"
+    ]
+  },
+  "run.landing.commit": {
+    "offered": [
+      "since"
+    ],
+    "required": []
+  },
+  "run.landing.follow_up": {
+    "offered": [],
+    "required": []
+  },
+  "run.landing.since": {
+    "offered": [
+      "commit"
+    ],
+    "required": [
+      "commit"
+    ]
+  },
+  "run.landing.sum_up.commit": {
+    "offered": [],
+    "required": []
+  },
+  "run.landing.sum_up.description": {
+    "offered": [],
+    "required": []
+  },
+  "run.landing.sum_up.pull_request": {
+    "offered": [],
+    "required": []
+  },
+  "run.merged.clean": {
+    "offered": [
+      "task",
+      "title"
+    ],
+    "required": [
+      "task",
+      "title"
+    ]
+  },
+  "run.merged.conflicts": {
+    "offered": [
+      "task",
+      "title",
+      "files",
+      "writer"
+    ],
+    "required": [
+      "task",
+      "title",
+      "files",
+      "writer"
+    ]
+  },
+  "run.merged.failed": {
+    "offered": [
+      "task",
+      "title",
+      "why"
+    ],
+    "required": [
+      "task",
+      "title",
+      "why"
+    ]
+  },
+  "run.merged.its_writer": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.caps": {
+    "offered": [
+      "workers",
+      "rounds",
+      "own_caps",
+      "required"
+    ],
+    "required": [
+      "workers",
+      "rounds"
+    ]
+  },
+  "run.orchestrator.follow_up": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.gate": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.guidance": {
+    "offered": [
+      "guidance"
+    ],
+    "required": [
+      "guidance"
+    ]
+  },
+  "run.orchestrator.integrator": {
+    "offered": [
+      "name",
+      "how"
+    ],
+    "required": [
+      "name",
+      "how"
+    ]
+  },
+  "run.orchestrator.integrator.starts": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.integrator.unused": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.intro": {
+    "offered": [
+      "id",
+      "name",
+      "worktrees",
+      "dir"
+    ],
+    "required": [
+      "id",
+      "name",
+      "dir"
+    ]
+  },
+  "run.orchestrator.landing": {
+    "offered": [
+      "gate"
+    ],
+    "required": []
+  },
+  "run.orchestrator.moves": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.own_cap": {
+    "offered": [
+      "role",
+      "n"
+    ],
+    "required": [
+      "role",
+      "n"
+    ]
+  },
+  "run.orchestrator.own_caps": {
+    "offered": [
+      "caps"
+    ],
+    "required": [
+      "caps"
+    ]
+  },
+  "run.orchestrator.parallel.integrated": {
+    "offered": [
+      "n"
+    ],
+    "required": [
+      "n"
+    ]
+  },
+  "run.orchestrator.parallel.merged": {
+    "offered": [
+      "n"
+    ],
+    "required": [
+      "n"
+    ]
+  },
+  "run.orchestrator.parallel.one": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.requires": {
+    "offered": [
+      "roles"
+    ],
+    "required": [
+      "roles"
+    ]
+  },
+  "run.orchestrator.role.read_only": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.role.rounds": {
+    "offered": [
+      "n"
+    ],
+    "required": [
+      "n"
+    ]
+  },
+  "run.orchestrator.role.sign_off": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.role.verdict": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.role.writes": {
+    "offered": [],
+    "required": []
+  },
+  "run.orchestrator.roles": {
+    "offered": [
+      "roles"
+    ],
+    "required": [
+      "roles"
+    ]
+  },
+  "run.orchestrator.sign_off": {
+    "offered": [
+      "roles"
+    ],
+    "required": [
+      "roles"
+    ]
+  },
+  "run.orchestrator.tasks": {
+    "offered": [
+      "max",
+      "parallel"
+    ],
+    "required": [
+      "max",
+      "parallel"
+    ]
+  },
+  "run.orchestrator.worktrees": {
+    "offered": [],
+    "required": []
+  },
+  "run.place.playbook": {
+    "offered": [
+      "run_id",
+      "id",
+      "name",
+      "playbook",
+      "dir"
+    ],
+    "required": [
+      "run_id",
+      "id",
+      "name",
+      "playbook",
+      "dir"
+    ]
+  },
+  "run.place.recipe": {
+    "offered": [
+      "run_id",
+      "name",
+      "n",
+      "total",
+      "recipe",
+      "dir"
+    ],
+    "required": [
+      "run_id",
+      "name",
+      "n",
+      "total",
+      "recipe",
+      "dir"
+    ]
+  },
+  "run.planner": {
+    "offered": [
+      "max",
+      "implementer",
+      "after",
+      "after_tasks",
+      "after_role"
+    ],
+    "required": [
+      "max",
+      "implementer",
+      "after"
+    ]
+  },
+  "run.planner.implementer": {
+    "offered": [
+      "provider",
+      "model"
+    ],
+    "required": [
+      "provider",
+      "model"
+    ]
+  },
+  "run.planner.implementer.default": {
+    "offered": [
+      "provider"
+    ],
+    "required": [
+      "provider"
+    ]
+  },
+  "run.planner.parallel": {
+    "offered": [
+      "n"
+    ],
+    "required": [
+      "n"
+    ]
+  },
+  "run.planner.started": {
+    "offered": [
+      "started",
+      "next"
+    ],
+    "required": [
+      "started",
+      "next"
+    ]
+  },
+  "run.planner.unsigned": {
+    "offered": [
+      "roles"
+    ],
+    "required": [
+      "roles"
+    ]
+  },
+  "run.prototype.canvas": {
+    "offered": [
+      "design",
+      "folder"
+    ],
+    "required": [
+      "design",
+      "folder"
+    ]
+  },
+  "run.prototype.folder": {
+    "offered": [
+      "folder"
+    ],
+    "required": [
+      "folder"
+    ]
+  },
+  "run.ready": {
+    "offered": [
+      "list",
+      "how"
+    ],
+    "required": [
+      "list",
+      "how"
+    ]
+  },
+  "run.ready.all_done": {
+    "offered": [],
+    "required": []
+  },
+  "run.ready.how.one": {
+    "offered": [],
+    "required": []
+  },
+  "run.ready.how.parallel": {
+    "offered": [
+      "n"
+    ],
+    "required": [
+      "n"
+    ]
+  },
+  "run.returned": {
+    "offered": [
+      "id",
+      "handoff"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run.role.brief": {
+    "offered": [
+      "brief"
+    ],
+    "required": [
+      "brief"
+    ]
+  },
+  "run.round.again": {
+    "offered": [],
+    "required": []
+  },
+  "run.round.asked": {
+    "offered": [
+      "round",
+      "asked"
+    ],
+    "required": [
+      "round",
+      "asked"
+    ]
+  },
+  "run.round.earlier": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "run.round.integration": {
+    "offered": [
+      "merge"
+    ],
+    "required": [
+      "merge"
+    ]
+  },
+  "run.rules.hand_off": {
+    "offered": [
+      "verdict",
+      "revising",
+      "closing"
+    ],
+    "required": [
+      "closing"
+    ]
+  },
+  "run.rules.handoff": {
+    "offered": [],
+    "required": []
+  },
+  "run.rules.integrator": {
+    "offered": [
+      "checkout"
+    ],
+    "required": []
+  },
+  "run.rules.integrator.checkout": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "run.rules.no_pull_request": {
+    "offered": [],
+    "required": []
+  },
+  "run.rules.prototype_files": {
+    "offered": [],
+    "required": []
+  },
+  "run.rules.read_only": {
+    "offered": [],
+    "required": []
+  },
+  "run.rules.review": {
+    "offered": [
+      "since"
+    ],
+    "required": [
+      "since"
+    ]
+  },
+  "run.rules.revising": {
+    "offered": [],
+    "required": []
+  },
+  "run.rules.since.commit": {
+    "offered": [
+      "commit"
+    ],
+    "required": [
+      "commit"
+    ]
+  },
+  "run.rules.since.start": {
+    "offered": [],
+    "required": []
+  },
+  "run.rules.task_worktree": {
+    "offered": [
+      "worktree"
+    ],
+    "required": [
+      "worktree"
+    ]
+  },
+  "run.rules.verdict.integrator": {
+    "offered": [
+      "approved",
+      "changes_needed"
+    ],
+    "required": [
+      "approved",
+      "changes_needed"
+    ]
+  },
+  "run.rules.verdict.step": {
+    "offered": [
+      "approved",
+      "changes_needed"
+    ],
+    "required": [
+      "approved",
+      "changes_needed"
+    ]
+  },
+  "run.signed_design": {
+    "offered": [
+      "handoffs",
+      "chosen"
+    ],
+    "required": [
+      "handoffs"
+    ]
+  },
+  "run.signed_design.chosen": {
+    "offered": [
+      "id",
+      "variant"
+    ],
+    "required": [
+      "id",
+      "variant"
+    ]
+  },
+  "run.task.earlier_files": {
+    "offered": [],
+    "required": []
+  },
+  "run.task.earlier_handoffs": {
+    "offered": [],
+    "required": []
+  },
+  "run.task.others.after": {
+    "offered": [],
+    "required": []
+  },
+  "run.task.others.beside": {
+    "offered": [],
+    "required": []
+  },
+  "run.task.plan": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "run.task.reviewer": {
+    "offered": [
+      "n",
+      "total"
+    ],
+    "required": [
+      "n",
+      "total"
+    ]
+  },
+  "run.task.worktree": {
+    "offered": [],
+    "required": []
+  },
+  "run.task.writer": {
+    "offered": [
+      "n",
+      "total",
+      "others"
+    ],
+    "required": [
+      "n",
+      "total",
+      "others"
+    ]
+  },
+  "run.task.writer_handoff": {
+    "offered": [],
+    "required": []
+  },
+  "run.task_changes": {
+    "offered": [
+      "base",
+      "head",
+      "also",
+      "files"
+    ],
+    "required": [
+      "base",
+      "head",
+      "also",
+      "files"
+    ]
+  },
+  "run.task_changes.checkout": {
+    "offered": [],
+    "required": []
+  },
+  "run.task_changes.files": {
+    "offered": [],
+    "required": []
+  },
+  "run.task_changes.none": {
+    "offered": [],
+    "required": []
+  },
+  "run.task_changes.worktree": {
+    "offered": [],
+    "required": []
+  },
+  "run.tasks.after_later": {
+    "offered": [
+      "task",
+      "after"
+    ],
+    "required": [
+      "task",
+      "after"
+    ]
+  },
+  "run.tasks.after_unknown": {
+    "offered": [
+      "task",
+      "name",
+      "roles"
+    ],
+    "required": [
+      "task",
+      "name",
+      "roles"
+    ]
+  },
+  "run.tasks.kept": {
+    "offered": [
+      "kept",
+      "list"
+    ],
+    "required": [
+      "kept",
+      "list"
+    ]
+  },
+  "run.tasks.kept_none": {
+    "offered": [
+      "kept"
+    ],
+    "required": [
+      "kept"
+    ]
+  },
+  "run.tasks.none": {
+    "offered": [
+      "heading",
+      "none"
+    ],
+    "required": [
+      "heading"
+    ]
+  },
+  "run.tasks.none.had": {
+    "offered": [],
+    "required": []
+  },
+  "run.tasks.plan": {
+    "offered": [
+      "count",
+      "list"
+    ],
+    "required": [
+      "count",
+      "list"
+    ]
+  },
+  "run.tasks.start_at": {
+    "offered": [
+      "n"
+    ],
+    "required": [
+      "n"
+    ]
+  },
+  "run.tasks.start_at_kept": {
+    "offered": [
+      "n",
+      "next",
+      "kept"
+    ],
+    "required": [
+      "n",
+      "next",
+      "kept"
+    ]
+  },
+  "run.tasks.too_many": {
+    "offered": [
+      "count",
+      "max"
+    ],
+    "required": [
+      "count",
+      "max"
+    ]
+  },
+  "run.tasks.unreadable": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "run.variants.one": {
+    "offered": [],
+    "required": []
+  },
+  "run.variants.several": {
+    "offered": [
+      "n",
+      "first",
+      "second"
+    ],
+    "required": [
+      "n",
+      "first"
+    ]
+  },
+  "run.waits.role": {
+    "offered": [
+      "task",
+      "role"
+    ],
+    "required": [
+      "task",
+      "role"
+    ]
+  },
+  "run.waits.sign_off": {
+    "offered": [
+      "task",
+      "role"
+    ],
+    "required": [
+      "task",
+      "role"
+    ]
+  },
+  "run.waits.task": {
+    "offered": [
+      "task",
+      "after",
+      "merged"
+    ],
+    "required": [
+      "task",
+      "after"
+    ]
+  },
+  "run.waits.task.merged": {
+    "offered": [],
+    "required": []
+  },
+  "run.wake.changes_asked": {
+    "offered": [
+      "worker",
+      "id"
+    ],
+    "required": [
+      "worker",
+      "id"
+    ]
+  },
+  "run.wake.changes_queued": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run.wake.design_on_claude": {
+    "offered": [],
+    "required": []
+  },
+  "run.wake.follow_up": {
+    "offered": [
+      "landed"
+    ],
+    "required": [
+      "landed"
+    ]
+  },
+  "run.wake.handed_off": {
+    "offered": [
+      "worker",
+      "round",
+      "verdict",
+      "path"
+    ],
+    "required": [
+      "worker",
+      "round",
+      "path"
+    ]
+  },
+  "run.wake.landed": {
+    "offered": [],
+    "required": []
+  },
+  "run.wake.needs_sign_off": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run.wake.nothing_landed": {
+    "offered": [],
+    "required": []
+  },
+  "run.wake.rounds_raised": {
+    "offered": [
+      "worker",
+      "max"
+    ],
+    "required": [
+      "worker",
+      "max"
+    ]
+  },
+  "run.wake.signed_off": {
+    "offered": [
+      "worker",
+      "which"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run.wake.signed_off.choosing": {
+    "offered": [
+      "variant"
+    ],
+    "required": [
+      "variant"
+    ]
+  },
+  "run.wake.skipped": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run.wake.stopped_partway": {
+    "offered": [
+      "wakes"
+    ],
+    "required": [
+      "wakes"
+    ]
+  },
+  "run.wake.task_done": {
+    "offered": [
+      "task"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run.wake.workers_raised": {
+    "offered": [
+      "max"
+    ],
+    "required": [
+      "max"
+    ]
+  },
+  "run_tools.answered": {
+    "offered": [
+      "id",
+      "end"
+    ],
+    "required": [
+      "id",
+      "end"
+    ]
+  },
+  "run_tools.change": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.end": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.failed": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "run_tools.finished_without_landing": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.follow_up.landing": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.follow_up.merged": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.gone": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.held": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.integrator.itself": {
+    "offered": [
+      "role"
+    ],
+    "required": [
+      "role"
+    ]
+  },
+  "run_tools.integrator.unused": {
+    "offered": [
+      "role"
+    ],
+    "required": [
+      "role"
+    ]
+  },
+  "run_tools.issue": {
+    "offered": [
+      "target"
+    ],
+    "required": [
+      "target"
+    ]
+  },
+  "run_tools.landed": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.lander": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.commit": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.follow_up": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.no_review": {
+    "offered": [
+      "small"
+    ],
+    "required": []
+  },
+  "run_tools.landing.no_review.small": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.no_whole_review": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.not_handed": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.landing.nothing": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.nothing_written": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.pull_request": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.landing.requires": {
+    "offered": [
+      "role"
+    ],
+    "required": [
+      "role"
+    ]
+  },
+  "run_tools.landing.sign_off": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.landing.task.conflict": {
+    "offered": [
+      "task",
+      "title",
+      "files"
+    ],
+    "required": [
+      "task",
+      "files"
+    ]
+  },
+  "run_tools.landing.task.merging": {
+    "offered": [
+      "task",
+      "title"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run_tools.landing.task.queued": {
+    "offered": [
+      "task",
+      "title"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run_tools.landing.task.unapproved": {
+    "offered": [
+      "task",
+      "title"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run_tools.landing.task.unmerged": {
+    "offered": [
+      "task",
+      "title",
+      "error"
+    ],
+    "required": [
+      "task",
+      "error"
+    ]
+  },
+  "run_tools.landing_turn": {
+    "offered": [
+      "done"
+    ],
+    "required": [
+      "done"
+    ]
+  },
+  "run_tools.more_lines": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "run_tools.more_lines.one": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.no_orchestrator": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.no_provider": {
+    "offered": [
+      "value"
+    ],
+    "required": [
+      "value"
+    ]
+  },
+  "run_tools.no_role": {
+    "offered": [
+      "role",
+      "roles"
+    ],
+    "required": [
+      "role",
+      "roles"
+    ]
+  },
+  "run_tools.no_text": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.no_tool": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "run_tools.no_verdict": {
+    "offered": [
+      "approved",
+      "changes_needed"
+    ],
+    "required": [
+      "approved",
+      "changes_needed"
+    ]
+  },
+  "run_tools.no_worker": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "run_tools.not_orchestrator": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.not_task_number": {
+    "offered": [
+      "value"
+    ],
+    "required": [
+      "value"
+    ]
+  },
+  "run_tools.not_worker": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.note.canvas": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.note.no_other": {
+    "offered": [
+      "provider"
+    ],
+    "required": [
+      "provider"
+    ]
+  },
+  "run_tools.one_writer": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.one_writer.outside": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.parallel_cap": {
+    "offered": [
+      "count",
+      "max",
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "run_tools.past_cap": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "run_tools.past_cap.wake": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "run_tools.prompt.at_work": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.prompt.integrating": {
+    "offered": [
+      "task",
+      "integrator"
+    ],
+    "required": [
+      "task",
+      "integrator"
+    ]
+  },
+  "run_tools.prompt.integrating.unknown": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.prompt.integrator": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.prompt.revising": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.prompt.skipped": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.prompt.waits_sign_off": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.prompted": {
+    "offered": [
+      "worker",
+      "end"
+    ],
+    "required": [
+      "worker",
+      "end"
+    ]
+  },
+  "run_tools.read.handoff": {
+    "offered": [
+      "id",
+      "role",
+      "round",
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "run_tools.read.not_handed": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.read.unreadable": {
+    "offered": [
+      "path",
+      "error"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "run_tools.replaced": {
+    "offered": [
+      "why",
+      "again"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "run_tools.replaced.again": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.replaced.pending": {
+    "offered": [
+      "round"
+    ],
+    "required": [
+      "round"
+    ]
+  },
+  "run_tools.replaced.skipped": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.round_cap": {
+    "offered": [
+      "worker",
+      "round",
+      "max"
+    ],
+    "required": [
+      "worker",
+      "round",
+      "max"
+    ]
+  },
+  "run_tools.sign_off.changes": {
+    "offered": [
+      "worker",
+      "id"
+    ],
+    "required": [
+      "worker",
+      "id"
+    ]
+  },
+  "run_tools.sign_off.not_handed": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.sign_off.not_role": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.sign_off.revising": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "run_tools.sign_off.signed": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.sign_off.waiting": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.sign_off_asked": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.started": {
+    "offered": [
+      "id",
+      "role",
+      "on",
+      "note",
+      "end"
+    ],
+    "required": [
+      "id",
+      "end"
+    ]
+  },
+  "run_tools.started.on": {
+    "offered": [
+      "task"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run_tools.taken": {
+    "offered": [
+      "change"
+    ],
+    "required": [
+      "change"
+    ]
+  },
+  "run_tools.taken.playbook": {
+    "offered": [
+      "change"
+    ],
+    "required": [
+      "change"
+    ]
+  },
+  "run_tools.taken.recipe": {
+    "offered": [
+      "change"
+    ],
+    "required": [
+      "change"
+    ]
+  },
+  "run_tools.task.conflict": {
+    "offered": [
+      "task",
+      "files",
+      "id"
+    ],
+    "required": [
+      "task",
+      "files",
+      "id"
+    ]
+  },
+  "run_tools.task.conflict_review": {
+    "offered": [
+      "task",
+      "files",
+      "id"
+    ],
+    "required": [
+      "task",
+      "files",
+      "id"
+    ]
+  },
+  "run_tools.task.has_role": {
+    "offered": [
+      "task",
+      "role",
+      "id"
+    ],
+    "required": [
+      "task",
+      "id"
+    ]
+  },
+  "run_tools.task.has_writer": {
+    "offered": [
+      "task",
+      "id"
+    ],
+    "required": [
+      "task",
+      "id"
+    ]
+  },
+  "run_tools.task.no_such": {
+    "offered": [
+      "task",
+      "count"
+    ],
+    "required": [
+      "task",
+      "count"
+    ]
+  },
+  "run_tools.task.none_planned": {
+    "offered": [],
+    "required": []
+  },
+  "run_tools.task.none_ready": {
+    "offered": [
+      "task",
+      "why"
+    ],
+    "required": [
+      "task",
+      "why"
+    ]
+  },
+  "run_tools.task.not_done": {
+    "offered": [
+      "task",
+      "id"
+    ],
+    "required": [
+      "task",
+      "id"
+    ]
+  },
+  "run_tools.task.nothing_to_review": {
+    "offered": [
+      "task"
+    ],
+    "required": [
+      "task"
+    ]
+  },
+  "run_tools.task.start_ready": {
+    "offered": [
+      "task",
+      "role",
+      "list"
+    ],
+    "required": [
+      "task",
+      "list"
+    ]
+  },
+  "run_tools.task.unmerged": {
+    "offered": [
+      "task",
+      "error"
+    ],
+    "required": [
+      "task",
+      "error"
+    ]
+  },
+  "run_tools.task.waits": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "run_tools.unprompted": {
+    "offered": [
+      "worker",
+      "round"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.unsigned": {
+    "offered": [
+      "worker"
+    ],
+    "required": [
+      "worker"
+    ]
+  },
+  "run_tools.worker_cap": {
+    "offered": [
+      "count",
+      "max"
+    ],
+    "required": [
+      "count",
+      "max"
+    ]
+  },
+  "scratchpad.orchestrator": {
+    "offered": [],
+    "required": []
+  },
+  "scratchpad.own": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "scratchpad.read_only": {
+    "offered": [],
+    "required": []
+  },
+  "scratchpad.ticket": {
+    "offered": [
+      "key",
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "scratchpad.worker": {
+    "offered": [],
+    "required": []
+  },
+  "session.precedence": {
+    "offered": [],
+    "required": []
+  },
+  "session.shared_checkout": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.ask.allowed": {
+    "offered": [
+      "named",
+      "place",
+      "list",
+      "how"
+    ],
+    "required": [
+      "named",
+      "place",
+      "list",
+      "how"
+    ]
+  },
+  "session_tools.ask.asks_off": {
+    "offered": [
+      "place",
+      "named",
+      "list"
+    ],
+    "required": [
+      "place",
+      "named",
+      "list"
+    ]
+  },
+  "session_tools.ask.listed": {
+    "offered": [
+      "named",
+      "place",
+      "list",
+      "since",
+      "how"
+    ],
+    "required": [
+      "named",
+      "place",
+      "list",
+      "how"
+    ]
+  },
+  "session_tools.ask.listed.since": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.ask.no": {
+    "offered": [
+      "named"
+    ],
+    "required": [
+      "named"
+    ]
+  },
+  "session_tools.ask.off": {
+    "offered": [
+      "place",
+      "named"
+    ],
+    "required": [
+      "place",
+      "named"
+    ]
+  },
+  "session_tools.ask.sbx_socket": {
+    "offered": [
+      "place"
+    ],
+    "required": [
+      "place"
+    ]
+  },
+  "session_tools.ask.unanswered": {
+    "offered": [
+      "minutes"
+    ],
+    "required": [
+      "minutes"
+    ]
+  },
+  "session_tools.ask.unsaved": {
+    "offered": [
+      "place",
+      "error"
+    ],
+    "required": [
+      "place",
+      "error"
+    ]
+  },
+  "session_tools.ask.withdrawn": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.cap.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "session_tools.cap.one": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.fix": {
+    "offered": [
+      "what"
+    ],
+    "required": [
+      "what"
+    ]
+  },
+  "session_tools.how.domain": {
+    "offered": [
+      "restart"
+    ],
+    "required": [
+      "restart"
+    ]
+  },
+  "session_tools.how.domain_port": {
+    "offered": [
+      "domain",
+      "port",
+      "restart"
+    ],
+    "required": [
+      "domain",
+      "port",
+      "restart"
+    ]
+  },
+  "session_tools.how.port": {
+    "offered": [
+      "port"
+    ],
+    "required": [
+      "port"
+    ]
+  },
+  "session_tools.how.restart": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.how.socket": {
+    "offered": [
+      "restart"
+    ],
+    "required": [
+      "restart"
+    ]
+  },
+  "session_tools.how.writable": {
+    "offered": [
+      "restart"
+    ],
+    "required": [
+      "restart"
+    ]
+  },
+  "session_tools.info.follow": {
+    "offered": [
+      "label",
+      "url",
+      "role",
+      "threads"
+    ],
+    "required": [
+      "label",
+      "url",
+      "role",
+      "threads"
+    ]
+  },
+  "session_tools.info.follows": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.follows.none": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.heavy": {
+    "offered": [
+      "slots"
+    ],
+    "required": [
+      "slots"
+    ]
+  },
+  "session_tools.info.heavy.off": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.peer": {
+    "offered": [
+      "handle",
+      "title",
+      "place"
+    ],
+    "required": [
+      "handle",
+      "title"
+    ]
+  },
+  "session_tools.info.peers": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "session_tools.info.peers.in_run": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.peers.none": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.place": {
+    "offered": [
+      "place"
+    ],
+    "required": [
+      "place"
+    ]
+  },
+  "session_tools.info.ports": {
+    "offered": [
+      "ports",
+      "tool"
+    ],
+    "required": [
+      "ports",
+      "tool"
+    ]
+  },
+  "session_tools.info.ports.none": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "session_tools.info.ports.off": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.prompts": {
+    "offered": [
+      "number",
+      "shipped"
+    ],
+    "required": [
+      "number",
+      "shipped"
+    ]
+  },
+  "session_tools.info.prompts.shipped": {
+    "offered": [
+      "number"
+    ],
+    "required": [
+      "number"
+    ]
+  },
+  "session_tools.info.role.submitted": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.role.unsubmitted": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.scratchpad.own": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "session_tools.info.scratchpad.ticket": {
+    "offered": [
+      "path",
+      "ticket"
+    ],
+    "required": [
+      "path",
+      "ticket"
+    ]
+  },
+  "session_tools.info.session": {
+    "offered": [
+      "title",
+      "place",
+      "dir"
+    ],
+    "required": [
+      "title",
+      "dir"
+    ]
+  },
+  "session_tools.info.thread": {
+    "offered": [
+      "number",
+      "path"
+    ],
+    "required": [
+      "number",
+      "path"
+    ]
+  },
+  "session_tools.info.threads": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "session_tools.info.threads.none": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.info.title.named": {
+    "offered": [
+      "title"
+    ],
+    "required": [
+      "title"
+    ]
+  },
+  "session_tools.info.title.untitled": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.mcp.no_session": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.mcp.unreached": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "session_tools.named.port": {
+    "offered": [
+      "port"
+    ],
+    "required": [
+      "port"
+    ]
+  },
+  "session_tools.named.split": {
+    "offered": [
+      "command"
+    ],
+    "required": [
+      "command"
+    ]
+  },
+  "session_tools.named.value": {
+    "offered": [
+      "value"
+    ],
+    "required": [
+      "value"
+    ]
+  },
+  "session_tools.own": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "session_tools.proposed.command": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.proposed.list": {
+    "offered": [
+      "key"
+    ],
+    "required": [
+      "key"
+    ]
+  },
+  "session_tools.proposed.list_text": {
+    "offered": [
+      "key"
+    ],
+    "required": [
+      "key"
+    ]
+  },
+  "session_tools.proposed.max_parts": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.proposed.not_bare": {
+    "offered": [
+      "command"
+    ],
+    "required": [
+      "command"
+    ]
+  },
+  "session_tools.proposed.os": {
+    "offered": [
+      "os",
+      "oses"
+    ],
+    "required": [
+      "os",
+      "oses"
+    ]
+  },
+  "session_tools.proposed.part": {
+    "offered": [
+      "index",
+      "index0",
+      "count"
+    ],
+    "required": [
+      "index",
+      "index0",
+      "count"
+    ]
+  },
+  "session_tools.proposed.report": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "session_tools.proposed.reports_many": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.refused.failed": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "session_tools.refused.no_line": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "session_tools.refused.no_tool": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "session_tools.refused.not_a_session": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.refused.not_served": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.refused.which_thread": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.running.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "session_tools.running.none": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.running.one": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.slots": {
+    "offered": [
+      "slots",
+      "own",
+      "running",
+      "waiting"
+    ],
+    "required": [
+      "slots",
+      "running",
+      "waiting"
+    ]
+  },
+  "session_tools.split.added": {
+    "offered": [
+      "command",
+      "place",
+      "heavy",
+      "rules"
+    ],
+    "required": [
+      "command",
+      "place",
+      "rules"
+    ]
+  },
+  "session_tools.split.asks_off": {
+    "offered": [
+      "command",
+      "place"
+    ],
+    "required": [
+      "command",
+      "place"
+    ]
+  },
+  "session_tools.split.dismissed": {
+    "offered": [
+      "command"
+    ],
+    "required": [
+      "command"
+    ]
+  },
+  "session_tools.split.has": {
+    "offered": [
+      "place",
+      "command",
+      "rules"
+    ],
+    "required": [
+      "place",
+      "command",
+      "rules"
+    ]
+  },
+  "session_tools.split.heavy": {
+    "offered": [
+      "prefix"
+    ],
+    "required": [
+      "prefix"
+    ]
+  },
+  "session_tools.split.no_project": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.split.slots_off": {
+    "offered": [
+      "place"
+    ],
+    "required": [
+      "place"
+    ]
+  },
+  "session_tools.split.unanswered": {
+    "offered": [
+      "minutes"
+    ],
+    "required": [
+      "minutes"
+    ]
+  },
+  "session_tools.split.unsaved": {
+    "offered": [
+      "place",
+      "error"
+    ],
+    "required": [
+      "place",
+      "error"
+    ]
+  },
+  "session_tools.split.withdrawn": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.this_project": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.trouble.locked": {
+    "offered": [
+      "tracker",
+      "site"
+    ],
+    "required": [
+      "tracker",
+      "site"
+    ]
+  },
+  "session_tools.trouble.missing": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.trouble.rejected": {
+    "offered": [
+      "tracker",
+      "site"
+    ],
+    "required": [
+      "tracker",
+      "site"
+    ]
+  },
+  "session_tools.trouble.signed_out": {
+    "offered": [
+      "tracker",
+      "site"
+    ],
+    "required": [
+      "tracker",
+      "site"
+    ]
+  },
+  "session_tools.waiting.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "session_tools.waiting.none": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.waiting.one": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.wanted.domain": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.wanted.domain.bad_port": {
+    "offered": [
+      "domain"
+    ],
+    "required": [
+      "domain"
+    ]
+  },
+  "session_tools.wanted.domain.never": {
+    "offered": [
+      "domain",
+      "tool"
+    ],
+    "required": [
+      "domain",
+      "tool"
+    ]
+  },
+  "session_tools.wanted.own_port": {
+    "offered": [
+      "port"
+    ],
+    "required": [
+      "port"
+    ]
+  },
+  "session_tools.wanted.path": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.wanted.port": {
+    "offered": [],
+    "required": []
+  },
+  "session_tools.wanted.too_wide": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "slots.denied": {
+    "offered": [
+      "command"
+    ],
+    "required": [
+      "command"
+    ]
+  },
+  "slots.got": {
+    "offered": [
+      "waited"
+    ],
+    "required": [
+      "waited"
+    ]
+  },
+  "slots.no_shell": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "slots.not_run": {
+    "offered": [
+      "reason"
+    ],
+    "required": [
+      "reason"
+    ]
+  },
+  "slots.nothing": {
+    "offered": [],
+    "required": []
+  },
+  "slots.reason.ended": {
+    "offered": [],
+    "required": []
+  },
+  "slots.reason.session_ended": {
+    "offered": [],
+    "required": []
+  },
+  "slots.reason.turned_away": {
+    "offered": [],
+    "required": []
+  },
+  "slots.rules": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "slots.split.before_failed": {
+    "offered": [
+      "command",
+      "exit",
+      "index"
+    ],
+    "required": [
+      "command",
+      "exit",
+      "index"
+    ]
+  },
+  "slots.split.cut": {
+    "offered": [
+      "mb"
+    ],
+    "required": [
+      "mb"
+    ]
+  },
+  "slots.split.gone": {
+    "offered": [],
+    "required": []
+  },
+  "slots.split.header": {
+    "offered": [
+      "count",
+      "commit",
+      "parts"
+    ],
+    "required": [
+      "count",
+      "commit",
+      "parts"
+    ]
+  },
+  "slots.split.header.offload": {
+    "offered": [
+      "name",
+      "os",
+      "commit"
+    ],
+    "required": [
+      "name",
+      "os",
+      "commit"
+    ]
+  },
+  "slots.split.header.part": {
+    "offered": [
+      "index",
+      "name",
+      "os"
+    ],
+    "required": [
+      "index",
+      "name",
+      "os"
+    ]
+  },
+  "slots.split.header.part_here": {
+    "offered": [
+      "index",
+      "name",
+      "os"
+    ],
+    "required": [
+      "index",
+      "name",
+      "os"
+    ]
+  },
+  "slots.split.left.away": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.left.here": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "slots.split.left.limit": {
+    "offered": [
+      "mb",
+      "files"
+    ],
+    "required": [
+      "mb",
+      "files"
+    ]
+  },
+  "slots.split.left.path": {
+    "offered": [],
+    "required": []
+  },
+  "slots.split.left.refused": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.left.relayed": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost": {
+    "offered": [],
+    "required": []
+  },
+  "slots.split.lost.away": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.before": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.commit": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.ended": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.memory": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.refused": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.said": {
+    "offered": [
+      "how",
+      "said"
+    ],
+    "required": [
+      "how",
+      "said"
+    ]
+  },
+  "slots.split.lost.time": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.toolchain": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.lost.wall": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.merge": {
+    "offered": [],
+    "required": []
+  },
+  "slots.split.merge.failed": {
+    "offered": [
+      "command",
+      "exit"
+    ],
+    "required": [
+      "command",
+      "exit"
+    ]
+  },
+  "slots.split.merge.rule": {
+    "offered": [],
+    "required": []
+  },
+  "slots.split.no_shell": {
+    "offered": [
+      "what",
+      "error"
+    ],
+    "required": [
+      "what",
+      "error"
+    ]
+  },
+  "slots.split.part": {
+    "offered": [
+      "index"
+    ],
+    "required": [
+      "index"
+    ]
+  },
+  "slots.split.reports.leaves": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "slots.split.reports.missing": {
+    "offered": [
+      "index",
+      "why"
+    ],
+    "required": [
+      "index",
+      "why"
+    ]
+  },
+  "slots.split.reports.not_copied": {
+    "offered": [
+      "index",
+      "error"
+    ],
+    "required": [
+      "index",
+      "error"
+    ]
+  },
+  "slots.split.rule.here": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "slots.split.rule.lost": {
+    "offered": [
+      "why",
+      "here"
+    ],
+    "required": [
+      "why",
+      "here"
+    ]
+  },
+  "slots.split.rule.part": {
+    "offered": [
+      "index",
+      "count",
+      "at"
+    ],
+    "required": [
+      "index",
+      "count",
+      "at"
+    ]
+  },
+  "slots.split.unknown_os": {
+    "offered": [],
+    "required": []
+  },
+  "slots.split.verdict.also": {
+    "offered": [
+      "index",
+      "exit",
+      "on"
+    ],
+    "required": [
+      "index",
+      "exit",
+      "on"
+    ]
+  },
+  "slots.split.verdict.failed": {
+    "offered": [
+      "exit",
+      "index",
+      "on"
+    ],
+    "required": [
+      "exit",
+      "index",
+      "on"
+    ]
+  },
+  "slots.split.verdict.lost": {
+    "offered": [
+      "index",
+      "why"
+    ],
+    "required": [
+      "index",
+      "why"
+    ]
+  },
+  "slots.split.verdict.offload": {
+    "offered": [
+      "exit",
+      "name",
+      "os",
+      "lost"
+    ],
+    "required": [
+      "exit",
+      "name",
+      "os"
+    ]
+  },
+  "slots.split.verdict.offload_lost": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "slots.split.verdict.passed": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "slots.took": {
+    "offered": [
+      "took",
+      "hint"
+    ],
+    "required": [
+      "hint"
+    ]
+  },
+  "slots.unreachable": {
+    "offered": [],
+    "required": []
+  },
+  "slots.waiting": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "slots.why.in_line": {
+    "offered": [
+      "why",
+      "place"
+    ],
+    "required": [
+      "why",
+      "place"
+    ]
+  },
+  "slots.why.machine_cap": {
+    "offered": [
+      "used",
+      "cap",
+      "holders"
+    ],
+    "required": [
+      "holders"
+    ]
+  },
+  "slots.why.machine_hold": {
+    "offered": [],
+    "required": []
+  },
+  "slots.why.project_cap": {
+    "offered": [
+      "project",
+      "used",
+      "cap",
+      "holders"
+    ],
+    "required": [
+      "project",
+      "holders"
+    ]
+  },
+  "slots.why.project_hold": {
+    "offered": [
+      "project"
+    ],
+    "required": [
+      "project"
+    ]
+  },
+  "split.rules": {
+    "offered": [
+      "commands"
+    ],
+    "required": [
+      "commands"
+    ]
+  },
+  "time.month.apr": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.aug": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.dec": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.feb": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.jan": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.jul": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.jun": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.mar": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.may": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.nov": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.oct": {
+    "offered": [],
+    "required": []
+  },
+  "time.month.sep": {
+    "offered": [],
+    "required": []
+  },
+  "time.weekday.fri": {
+    "offered": [],
+    "required": []
+  },
+  "time.weekday.mon": {
+    "offered": [],
+    "required": []
+  },
+  "time.weekday.sat": {
+    "offered": [],
+    "required": []
+  },
+  "time.weekday.sun": {
+    "offered": [],
+    "required": []
+  },
+  "time.weekday.thu": {
+    "offered": [],
+    "required": []
+  },
+  "time.weekday.tue": {
+    "offered": [],
+    "required": []
+  },
+  "time.weekday.wed": {
+    "offered": [],
+    "required": []
+  },
+  "time.when": {
+    "offered": [
+      "weekday",
+      "day",
+      "month",
+      "year",
+      "time"
+    ],
+    "required": [
+      "weekday",
+      "day",
+      "month",
+      "year",
+      "time"
+    ]
+  },
+  "todo.bad_time": {
+    "offered": [
+      "key"
+    ],
+    "required": [
+      "key"
+    ]
+  },
+  "todo.clock": {
+    "offered": [
+      "time"
+    ],
+    "required": [
+      "time"
+    ]
+  },
+  "todo.done": {
+    "offered": [],
+    "required": []
+  },
+  "todo.due": {
+    "offered": [
+      "time"
+    ],
+    "required": [
+      "time"
+    ]
+  },
+  "todo.empty": {
+    "offered": [],
+    "required": []
+  },
+  "todo.needs_text": {
+    "offered": [],
+    "required": []
+  },
+  "todo.no_id": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "todo.no_item": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "todo.no_text": {
+    "offered": [],
+    "required": []
+  },
+  "todo.no_tool": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "todo.not_a_time": {
+    "offered": [
+      "text"
+    ],
+    "required": [
+      "text"
+    ]
+  },
+  "todo.nothing_to_change": {
+    "offered": [],
+    "required": []
+  },
+  "todo.remind": {
+    "offered": [
+      "time"
+    ],
+    "required": [
+      "time"
+    ]
+  },
+  "todo.reminder_gone": {
+    "offered": [
+      "time"
+    ],
+    "required": [
+      "time"
+    ]
+  },
+  "todo.said_no": {
+    "offered": [],
+    "required": []
+  },
+  "todo.unanswered": {
+    "offered": [
+      "minutes"
+    ],
+    "required": [
+      "minutes"
+    ]
+  },
+  "todo.unsaved": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "todo.withdrawn": {
+    "offered": [],
+    "required": []
+  },
+  "tool.change_setting": {
+    "offered": [],
+    "required": []
+  },
+  "tool.change_setting.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.change_setting.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.change_setting.setting": {
+    "offered": [],
+    "required": []
+  },
+  "tool.change_setting.value": {
+    "offered": [],
+    "required": []
+  },
+  "tool.comment_on_pr": {
+    "offered": [],
+    "required": []
+  },
+  "tool.comment_on_pr.pr": {
+    "offered": [],
+    "required": []
+  },
+  "tool.comment_on_pr.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.crew_off": {
+    "offered": [],
+    "required": []
+  },
+  "tool.crew_off.crew": {
+    "offered": [],
+    "required": []
+  },
+  "tool.crews": {
+    "offered": [],
+    "required": []
+  },
+  "tool.crews.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.delete_timer": {
+    "offered": [],
+    "required": []
+  },
+  "tool.delete_timer.timer": {
+    "offered": [],
+    "required": []
+  },
+  "tool.dismiss_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.dismiss_sessions.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review.comments": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review.comments.body": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review.comments.line": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review.comments.path": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review.comments.start_line": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review.summary": {
+    "offered": [],
+    "required": []
+  },
+  "tool.draft_review.verdict": {
+    "offered": [],
+    "required": []
+  },
+  "tool.end_command": {
+    "offered": [],
+    "required": []
+  },
+  "tool.end_command.command": {
+    "offered": [],
+    "required": []
+  },
+  "tool.end_command.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.find_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.find_sessions.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.find_sessions.limit": {
+    "offered": [],
+    "required": []
+  },
+  "tool.find_sessions.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.find_sessions.query": {
+    "offered": [],
+    "required": []
+  },
+  "tool.find_sessions.state": {
+    "offered": [],
+    "required": []
+  },
+  "tool.finish_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.finish_sessions.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.follow_pull_request": {
+    "offered": [],
+    "required": []
+  },
+  "tool.follow_pull_request.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.follow_pull_request.session": {
+    "offered": [],
+    "required": []
+  },
+  "tool.follow_pull_request.take": {
+    "offered": [],
+    "required": []
+  },
+  "tool.follow_pull_request.url": {
+    "offered": [],
+    "required": []
+  },
+  "tool.hand_off": {
+    "offered": [],
+    "required": []
+  },
+  "tool.hand_off.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.hand_off.verdict": {
+    "offered": [
+      "approved",
+      "changes_needed"
+    ],
+    "required": [
+      "approved",
+      "changes_needed"
+    ]
+  },
+  "tool.hold_slots": {
+    "offered": [],
+    "required": []
+  },
+  "tool.hold_slots.hold": {
+    "offered": [],
+    "required": []
+  },
+  "tool.hold_slots.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.hold_slots.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.let_through": {
+    "offered": [],
+    "required": []
+  },
+  "tool.let_through.command": {
+    "offered": [],
+    "required": []
+  },
+  "tool.let_through.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.link_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.link_sessions.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.message_session": {
+    "offered": [],
+    "required": []
+  },
+  "tool.message_session.session": {
+    "offered": [],
+    "required": []
+  },
+  "tool.message_session.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.overview": {
+    "offered": [],
+    "required": []
+  },
+  "tool.overview.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.places": {
+    "offered": [],
+    "required": []
+  },
+  "tool.places.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.prompt_worker": {
+    "offered": [],
+    "required": []
+  },
+  "tool.prompt_worker.message": {
+    "offered": [],
+    "required": []
+  },
+  "tool.prompt_worker.past_cap": {
+    "offered": [],
+    "required": []
+  },
+  "tool.prompt_worker.worker": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.before": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.checked": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.command": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.max_parts": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.merge": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.oses": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.part": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.reports": {
+    "offered": [],
+    "required": []
+  },
+  "tool.propose_test_split.why": {
+    "offered": [],
+    "required": []
+  },
+  "tool.read_handoff": {
+    "offered": [],
+    "required": []
+  },
+  "tool.read_handoff.worker": {
+    "offered": [],
+    "required": []
+  },
+  "tool.read_session": {
+    "offered": [],
+    "required": []
+  },
+  "tool.read_session.catch_up": {
+    "offered": [],
+    "required": []
+  },
+  "tool.read_session.session": {
+    "offered": [],
+    "required": []
+  },
+  "tool.read_session.turns": {
+    "offered": [],
+    "required": []
+  },
+  "tool.ready_for_review": {
+    "offered": [],
+    "required": []
+  },
+  "tool.ready_for_review.pr": {
+    "offered": [],
+    "required": []
+  },
+  "tool.ready_for_review.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.reply_in_thread": {
+    "offered": [],
+    "required": []
+  },
+  "tool.reply_in_thread.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.reply_in_thread.thread": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_domain": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_domain.domain": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_domain.why": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_landing": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_landing.next_steps": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_landing.skip_review": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_landing.summary": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_port": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_port.port": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_port.why": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_sign_off": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_sign_off.worker": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_socket": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_socket.path": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_socket.why": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_writable": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_writable.path": {
+    "offered": [],
+    "required": []
+  },
+  "tool.request_writable.why": {
+    "offered": [],
+    "required": []
+  },
+  "tool.resolve_thread": {
+    "offered": [],
+    "required": []
+  },
+  "tool.resolve_thread.thread": {
+    "offered": [],
+    "required": []
+  },
+  "tool.resume_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.resume_sessions.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.runs": {
+    "offered": [],
+    "required": []
+  },
+  "tool.runs.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.search_conversations": {
+    "offered": [],
+    "required": []
+  },
+  "tool.search_conversations.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.search_conversations.limit": {
+    "offered": [],
+    "required": []
+  },
+  "tool.search_conversations.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.search_conversations.words": {
+    "offered": [],
+    "required": []
+  },
+  "tool.send_to_peer": {
+    "offered": [],
+    "required": []
+  },
+  "tool.send_to_peer.handle": {
+    "offered": [],
+    "required": []
+  },
+  "tool.send_to_peer.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.session_info": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_crew_size": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_crew_size.crew": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_slots_cap": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_slots_cap.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_slots_cap.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.account": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.at": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.crew": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.days": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.does": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.every_hours": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.if_late_minutes": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.offset_minutes": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.on": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.prompt": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.provider": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.repeats": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.reset": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.size": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.spare_percent": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.time": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.times": {
+    "offered": [],
+    "required": []
+  },
+  "tool.set_timer.until": {
+    "offered": [],
+    "required": []
+  },
+  "tool.settings": {
+    "offered": [],
+    "required": []
+  },
+  "tool.settings.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.settings.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.settings.query": {
+    "offered": [],
+    "required": []
+  },
+  "tool.show": {
+    "offered": [],
+    "required": []
+  },
+  "tool.show.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.show.id": {
+    "offered": [],
+    "required": []
+  },
+  "tool.show.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.show.setting": {
+    "offered": [],
+    "required": []
+  },
+  "tool.skip_timer": {
+    "offered": [],
+    "required": []
+  },
+  "tool.skip_timer.timer": {
+    "offered": [],
+    "required": []
+  },
+  "tool.slots": {
+    "offered": [],
+    "required": []
+  },
+  "tool.slots.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.branch": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.model": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.place": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.prompt": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.provider": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.title": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_session.worktree": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_worker": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_worker.brief": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_worker.past_cap": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_worker.provider": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_worker.role": {
+    "offered": [],
+    "required": []
+  },
+  "tool.start_worker.task": {
+    "offered": [],
+    "required": []
+  },
+  "tool.stop_following": {
+    "offered": [],
+    "required": []
+  },
+  "tool.stop_following.session": {
+    "offered": [],
+    "required": []
+  },
+  "tool.stop_following.url": {
+    "offered": [],
+    "required": []
+  },
+  "tool.stop_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.stop_sessions.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.switchyard_guide": {
+    "offered": [],
+    "required": []
+  },
+  "tool.timer_go_off_now": {
+    "offered": [],
+    "required": []
+  },
+  "tool.timer_go_off_now.timer": {
+    "offered": [],
+    "required": []
+  },
+  "tool.timers": {
+    "offered": [],
+    "required": []
+  },
+  "tool.timers.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_add": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_add.due": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_add.remind": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_add.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_read": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_remove": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_remove.id": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_update": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_update.done": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_update.due": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_update.id": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_update.remind": {
+    "offered": [],
+    "required": []
+  },
+  "tool.todo_update.text": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_assign": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_assign.issue": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_close": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_close.comment": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_close.issue": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_comment": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_comment.body": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_comment.issue": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_create": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_create.body": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_create.labels": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_create.on": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_create.parent": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_create.title": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_create.tracker": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_edit": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_edit.body": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_edit.issue": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_edit.labels": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_edit.state": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_edit.title": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_link": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_link.issue": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_link.link": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_link.other": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_open_pull": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_open_pull.base": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_open_pull.body": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_open_pull.branch": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_open_pull.title": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_read": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_read.issue": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_search": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_search.on": {
+    "offered": [],
+    "required": []
+  },
+  "tool.tracker_search.query": {
+    "offered": [],
+    "required": []
+  },
+  "tool.turn_away": {
+    "offered": [],
+    "required": []
+  },
+  "tool.turn_away.command": {
+    "offered": [],
+    "required": []
+  },
+  "tool.turn_away.host": {
+    "offered": [],
+    "required": []
+  },
+  "tool.unlink_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.unlink_sessions.sessions": {
+    "offered": [],
+    "required": []
+  },
+  "tool.usage": {
+    "offered": [],
+    "required": []
+  },
+  "tool.usage.host": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.how.github": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.how.local": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.how.other": {
+    "offered": [
+      "tracker",
+      "team",
+      "tools"
+    ],
+    "required": [
+      "tracker",
+      "tools"
+    ]
+  },
+  "trackers.how.team": {
+    "offered": [
+      "team"
+    ],
+    "required": [
+      "team"
+    ]
+  },
+  "trackers.issues.several": {
+    "offered": [
+      "names",
+      "hows"
+    ],
+    "required": [
+      "hows"
+    ]
+  },
+  "trackers.maps.same": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.maps.same_as_first": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.note": {
+    "offered": [
+      "tracker_doc",
+      "issues",
+      "maps"
+    ],
+    "required": [
+      "issues",
+      "maps"
+    ]
+  },
+  "trackers.tools.assigned": {
+    "offered": [
+      "url"
+    ],
+    "required": [
+      "url"
+    ]
+  },
+  "trackers.tools.bad_link": {
+    "offered": [
+      "blocked_by",
+      "parent"
+    ],
+    "required": [
+      "blocked_by",
+      "parent"
+    ]
+  },
+  "trackers.tools.by": {
+    "offered": [
+      "author"
+    ],
+    "required": [
+      "author"
+    ]
+  },
+  "trackers.tools.changed": {
+    "offered": [
+      "url"
+    ],
+    "required": [
+      "url"
+    ]
+  },
+  "trackers.tools.closed": {
+    "offered": [
+      "url"
+    ],
+    "required": [
+      "url"
+    ]
+  },
+  "trackers.tools.commented": {
+    "offered": [
+      "url"
+    ],
+    "required": [
+      "url"
+    ]
+  },
+  "trackers.tools.filed": {
+    "offered": [
+      "url"
+    ],
+    "required": [
+      "url"
+    ]
+  },
+  "trackers.tools.give": {
+    "offered": [
+      "key"
+    ],
+    "required": [
+      "key"
+    ]
+  },
+  "trackers.tools.labels": {
+    "offered": [
+      "labels"
+    ],
+    "required": [
+      "labels"
+    ]
+  },
+  "trackers.tools.linked": {
+    "offered": [
+      "url",
+      "other"
+    ],
+    "required": [
+      "url",
+      "other"
+    ]
+  },
+  "trackers.tools.no_base": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.no_forge": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.no_tool": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "trackers.tools.not_an_issue": {
+    "offered": [
+      "reference"
+    ],
+    "required": [
+      "reference"
+    ]
+  },
+  "trackers.tools.not_searched": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "trackers.tools.nothing_matches": {
+    "offered": [
+      "names"
+    ],
+    "required": [
+      "names"
+    ]
+  },
+  "trackers.tools.opened": {
+    "offered": [
+      "url"
+    ],
+    "required": [
+      "url"
+    ]
+  },
+  "trackers.tools.pulls_on_github": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.someone": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.state": {
+    "offered": [
+      "state"
+    ],
+    "required": [
+      "state"
+    ]
+  },
+  "trackers.tools.status.blocked": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.status.claimed": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.status.closed": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.status.not_ready": {
+    "offered": [],
+    "required": []
+  },
+  "trackers.tools.status.open": {
+    "offered": [],
+    "required": []
+  },
+  "wayfinder.last_ticket": {
+    "offered": [],
+    "required": []
+  },
+  "wayfinder.quiet": {
+    "offered": [],
+    "required": []
+  },
+  "yard.act.not_yours": {
+    "offered": [],
+    "required": []
+  },
+  "yard.ask.no": {
+    "offered": [],
+    "required": []
+  },
+  "yard.ask.timeout": {
+    "offered": [
+      "minutes"
+    ],
+    "required": [
+      "minutes"
+    ]
+  },
+  "yard.ask.withdrawn": {
+    "offered": [],
+    "required": []
+  },
+  "yard.cache.cold": {
+    "offered": [
+      "size"
+    ],
+    "required": [
+      "size"
+    ]
+  },
+  "yard.cache.size": {
+    "offered": [
+      "size"
+    ],
+    "required": [
+      "size"
+    ]
+  },
+  "yard.cache.warm": {
+    "offered": [
+      "span",
+      "size"
+    ],
+    "required": [
+      "span",
+      "size"
+    ]
+  },
+  "yard.called": {
+    "offered": [
+      "title",
+      "place"
+    ],
+    "required": [
+      "title",
+      "place"
+    ]
+  },
+  "yard.cap.range": {
+    "offered": [],
+    "required": []
+  },
+  "yard.change.already": {
+    "offered": [
+      "setting",
+      "now",
+      "of"
+    ],
+    "required": [
+      "setting",
+      "now",
+      "of"
+    ]
+  },
+  "yard.change.in": {
+    "offered": [
+      "place"
+    ],
+    "required": [
+      "place"
+    ]
+  },
+  "yard.change.not_repo": {
+    "offered": [
+      "place",
+      "setting"
+    ],
+    "required": [
+      "place",
+      "setting"
+    ]
+  },
+  "yard.change.on": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.command.line": {
+    "offered": [
+      "line",
+      "session"
+    ],
+    "required": [
+      "line",
+      "session"
+    ]
+  },
+  "yard.command.none.running": {
+    "offered": [
+      "id",
+      "slots"
+    ],
+    "required": [
+      "id",
+      "slots"
+    ]
+  },
+  "yard.command.none.waiting": {
+    "offered": [
+      "id",
+      "slots"
+    ],
+    "required": [
+      "id",
+      "slots"
+    ]
+  },
+  "yard.command.which": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.conversation.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.conversation.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.crew.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.crew.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.heavy_command.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.heavy_command.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.item.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.item.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.place.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.place.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.run.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.run.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.session.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.session.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.slot.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.slot.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.timer.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.timer.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.count.worker.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.count.worker.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.crew.done": {
+    "offered": [],
+    "required": []
+  },
+  "yard.crew.flags": {
+    "offered": [
+      "items"
+    ],
+    "required": [
+      "items"
+    ]
+  },
+  "yard.crew.group": {
+    "offered": [
+      "group"
+    ],
+    "required": [
+      "group"
+    ]
+  },
+  "yard.crew.held": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "yard.crew.map": {
+    "offered": [
+      "map"
+    ],
+    "required": [
+      "map"
+    ]
+  },
+  "yard.crew.none": {
+    "offered": [
+      "id",
+      "crews"
+    ],
+    "required": [
+      "id",
+      "crews"
+    ]
+  },
+  "yard.crew.off": {
+    "offered": [],
+    "required": []
+  },
+  "yard.crew.on": {
+    "offered": [],
+    "required": []
+  },
+  "yard.crew.places": {
+    "offered": [
+      "taken",
+      "size"
+    ],
+    "required": [
+      "taken",
+      "size"
+    ]
+  },
+  "yard.crew.size": {
+    "offered": [],
+    "required": []
+  },
+  "yard.crew.waiting": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.crew.waiting.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.crews.none": {
+    "offered": [],
+    "required": []
+  },
+  "yard.did.cap": {
+    "offered": [
+      "commands",
+      "of"
+    ],
+    "required": [
+      "commands",
+      "of"
+    ]
+  },
+  "yard.did.couldnt": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "yard.did.crew_off": {
+    "offered": [],
+    "required": []
+  },
+  "yard.did.crew_size": {
+    "offered": [
+      "places"
+    ],
+    "required": [
+      "places"
+    ]
+  },
+  "yard.did.deleted": {
+    "offered": [],
+    "required": []
+  },
+  "yard.did.dismissed": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.did.ended": {
+    "offered": [
+      "command"
+    ],
+    "required": [
+      "command"
+    ]
+  },
+  "yard.did.finished": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.did.followed": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.did.held_already": {
+    "offered": [
+      "of"
+    ],
+    "required": [
+      "of"
+    ]
+  },
+  "yard.did.hold": {
+    "offered": [
+      "of"
+    ],
+    "required": [
+      "of"
+    ]
+  },
+  "yard.did.let_through": {
+    "offered": [
+      "command"
+    ],
+    "required": [
+      "command"
+    ]
+  },
+  "yard.did.lift": {
+    "offered": [
+      "of"
+    ],
+    "required": [
+      "of"
+    ]
+  },
+  "yard.did.linked": {
+    "offered": [
+      "both"
+    ],
+    "required": [
+      "both"
+    ]
+  },
+  "yard.did.message_gone": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.did.message_waits": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.did.messaged": {
+    "offered": [
+      "session",
+      "read"
+    ],
+    "required": [
+      "session",
+      "read"
+    ]
+  },
+  "yard.did.no_hold": {
+    "offered": [
+      "of"
+    ],
+    "required": [
+      "of"
+    ]
+  },
+  "yard.did.not_started": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "yard.did.resumed": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.did.set": {
+    "offered": [
+      "setting",
+      "choice",
+      "of"
+    ],
+    "required": [
+      "setting",
+      "choice",
+      "of"
+    ]
+  },
+  "yard.did.skipped": {
+    "offered": [],
+    "required": []
+  },
+  "yard.did.started": {
+    "offered": [
+      "title",
+      "place",
+      "id",
+      "show"
+    ],
+    "required": [
+      "title",
+      "place",
+      "id",
+      "show"
+    ]
+  },
+  "yard.did.stopped": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.did.timer_due": {
+    "offered": [
+      "when"
+    ],
+    "required": [
+      "when"
+    ]
+  },
+  "yard.did.timer_set": {
+    "offered": [
+      "id"
+    ],
+    "required": [
+      "id"
+    ]
+  },
+  "yard.did.timer_unset": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "yard.did.turned_away": {
+    "offered": [
+      "command"
+    ],
+    "required": [
+      "command"
+    ]
+  },
+  "yard.did.undismissed": {
+    "offered": [
+      "session",
+      "error"
+    ],
+    "required": [
+      "session",
+      "error"
+    ]
+  },
+  "yard.did.undoable": {
+    "offered": [],
+    "required": []
+  },
+  "yard.did.unfinished": {
+    "offered": [
+      "session",
+      "error"
+    ],
+    "required": [
+      "session",
+      "error"
+    ]
+  },
+  "yard.did.unfollowed": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.did.unlinked": {
+    "offered": [
+      "both"
+    ],
+    "required": [
+      "both"
+    ]
+  },
+  "yard.did.unresumed": {
+    "offered": [
+      "session",
+      "error"
+    ],
+    "required": [
+      "session",
+      "error"
+    ]
+  },
+  "yard.did.went_off": {
+    "offered": [
+      "timers"
+    ],
+    "required": [
+      "timers"
+    ]
+  },
+  "yard.dismiss.already": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.dismiss.running": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.everywhere.away": {
+    "offered": [
+      "state"
+    ],
+    "required": [
+      "state"
+    ]
+  },
+  "yard.everywhere.foot": {
+    "offered": [],
+    "required": []
+  },
+  "yard.everywhere.this": {
+    "offered": [],
+    "required": []
+  },
+  "yard.failed": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "yard.finish.already": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.follow.taken": {
+    "offered": [
+      "title"
+    ],
+    "required": [
+      "title"
+    ]
+  },
+  "yard.found.for": {
+    "offered": [
+      "query"
+    ],
+    "required": [
+      "query"
+    ]
+  },
+  "yard.found.more": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.found.none": {
+    "offered": [
+      "about",
+      "search"
+    ],
+    "required": [
+      "about",
+      "search"
+    ]
+  },
+  "yard.here": {
+    "offered": [],
+    "required": []
+  },
+  "yard.hold.which": {
+    "offered": [],
+    "required": []
+  },
+  "yard.host.away": {
+    "offered": [
+      "host",
+      "state"
+    ],
+    "required": [
+      "host",
+      "state"
+    ]
+  },
+  "yard.host.several": {
+    "offered": [],
+    "required": []
+  },
+  "yard.host.this": {
+    "offered": [],
+    "required": []
+  },
+  "yard.host.unknown": {
+    "offered": [
+      "named",
+      "list"
+    ],
+    "required": [
+      "named",
+      "list"
+    ]
+  },
+  "yard.host.unread": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "yard.hosted.no_call": {
+    "offered": [
+      "call",
+      "tool"
+    ],
+    "required": [
+      "call",
+      "tool"
+    ]
+  },
+  "yard.kept.account": {
+    "offered": [
+      "shown"
+    ],
+    "required": [
+      "shown"
+    ]
+  },
+  "yard.kept.host": {
+    "offered": [
+      "shown"
+    ],
+    "required": [
+      "shown"
+    ]
+  },
+  "yard.kept.its_place": {
+    "offered": [],
+    "required": []
+  },
+  "yard.kept.place": {
+    "offered": [
+      "place",
+      "shown"
+    ],
+    "required": [
+      "place",
+      "shown"
+    ]
+  },
+  "yard.kept.shown": {
+    "offered": [
+      "show"
+    ],
+    "required": [
+      "show"
+    ]
+  },
+  "yard.line.branch": {
+    "offered": [
+      "branch"
+    ],
+    "required": [
+      "branch"
+    ]
+  },
+  "yard.line.follows.many": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.line.follows.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.line.linked": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.line.pulls": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.line.worker": {
+    "offered": [],
+    "required": []
+  },
+  "yard.link.already": {
+    "offered": [
+      "both"
+    ],
+    "required": [
+      "both"
+    ]
+  },
+  "yard.link.two": {
+    "offered": [],
+    "required": []
+  },
+  "yard.link.worker": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.message.empty": {
+    "offered": [],
+    "required": []
+  },
+  "yard.message.long": {
+    "offered": [
+      "bytes",
+      "most"
+    ],
+    "required": [
+      "bytes",
+      "most"
+    ]
+  },
+  "yard.no_tool": {
+    "offered": [
+      "tool"
+    ],
+    "required": [
+      "tool"
+    ]
+  },
+  "yard.not_yardmaster": {
+    "offered": [],
+    "required": []
+  },
+  "yard.overview.crews": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.overview.idle": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.overview.more": {
+    "offered": [
+      "count",
+      "find"
+    ],
+    "required": [
+      "count",
+      "find"
+    ]
+  },
+  "yard.overview.no_sessions": {
+    "offered": [],
+    "required": []
+  },
+  "yard.overview.runs": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.overview.slots": {
+    "offered": [
+      "slots"
+    ],
+    "required": [
+      "slots"
+    ]
+  },
+  "yard.overview.stopped": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.overview.timers": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.overview.timers.held": {
+    "offered": [
+      "count",
+      "held",
+      "timers"
+    ],
+    "required": [
+      "count",
+      "held",
+      "timers"
+    ]
+  },
+  "yard.overview.usage": {
+    "offered": [
+      "usage"
+    ],
+    "required": [
+      "usage"
+    ]
+  },
+  "yard.overview.waiting": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.overview.working": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.place.gone": {
+    "offered": [],
+    "required": []
+  },
+  "yard.place.none": {
+    "offered": [
+      "named",
+      "places"
+    ],
+    "required": [
+      "named",
+      "places"
+    ]
+  },
+  "yard.place.several": {
+    "offered": [
+      "count",
+      "named",
+      "places"
+    ],
+    "required": [
+      "count",
+      "named",
+      "places"
+    ]
+  },
+  "yard.place.vanished": {
+    "offered": [],
+    "required": []
+  },
+  "yard.places.group": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.places.groups": {
+    "offered": [],
+    "required": []
+  },
+  "yard.places.home": {
+    "offered": [],
+    "required": []
+  },
+  "yard.places.own_branches": {
+    "offered": [],
+    "required": []
+  },
+  "yard.places.shared": {
+    "offered": [],
+    "required": []
+  },
+  "yard.places.workspace": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "yard.places.worktree": {
+    "offered": [],
+    "required": []
+  },
+  "yard.provider.unknown": {
+    "offered": [
+      "given"
+    ],
+    "required": [
+      "given"
+    ]
+  },
+  "yard.put_away": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.read.catch_up": {
+    "offered": [
+      "span"
+    ],
+    "required": [
+      "span"
+    ]
+  },
+  "yard.read.end": {
+    "offered": [],
+    "required": []
+  },
+  "yard.read.folder": {
+    "offered": [
+      "path"
+    ],
+    "required": [
+      "path"
+    ]
+  },
+  "yard.read.no_catch_up": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "yard.relay.dropped": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.relay.late": {
+    "offered": [
+      "host",
+      "secs"
+    ],
+    "required": [
+      "host",
+      "secs"
+    ]
+  },
+  "yard.relay.no_window": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.relay.refused": {
+    "offered": [],
+    "required": []
+  },
+  "yard.resume.held_running": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.resume.no_conversation": {
+    "offered": [
+      "id",
+      "search"
+    ],
+    "required": [
+      "id",
+      "search"
+    ]
+  },
+  "yard.resume.running": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.run.landing": {
+    "offered": [
+      "landing"
+    ],
+    "required": [
+      "landing"
+    ]
+  },
+  "yard.run.problem": {
+    "offered": [
+      "problem"
+    ],
+    "required": [
+      "problem"
+    ]
+  },
+  "yard.run.stopped": {
+    "offered": [],
+    "required": []
+  },
+  "yard.run.under_way": {
+    "offered": [],
+    "required": []
+  },
+  "yard.run.unlanded": {
+    "offered": [],
+    "required": []
+  },
+  "yard.runs.foot": {
+    "offered": [
+      "find",
+      "show"
+    ],
+    "required": [
+      "find",
+      "show"
+    ]
+  },
+  "yard.runs.none": {
+    "offered": [],
+    "required": []
+  },
+  "yard.search.active": {
+    "offered": [
+      "span"
+    ],
+    "required": [
+      "span"
+    ]
+  },
+  "yard.search.agent_said": {
+    "offered": [],
+    "required": []
+  },
+  "yard.search.head": {
+    "offered": [
+      "count",
+      "words"
+    ],
+    "required": [
+      "count",
+      "words"
+    ]
+  },
+  "yard.search.held": {
+    "offered": [
+      "id",
+      "state"
+    ],
+    "required": [
+      "id",
+      "state"
+    ]
+  },
+  "yard.search.kept": {
+    "offered": [],
+    "required": []
+  },
+  "yard.search.more": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.search.no_project": {
+    "offered": [],
+    "required": []
+  },
+  "yard.search.no_words": {
+    "offered": [],
+    "required": []
+  },
+  "yard.search.none": {
+    "offered": [
+      "words",
+      "reading"
+    ],
+    "required": [
+      "words",
+      "reading"
+    ]
+  },
+  "yard.search.reading": {
+    "offered": [],
+    "required": []
+  },
+  "yard.search.unheld": {
+    "offered": [
+      "handle"
+    ],
+    "required": [
+      "handle"
+    ]
+  },
+  "yard.search.untitled": {
+    "offered": [],
+    "required": []
+  },
+  "yard.search.user_said": {
+    "offered": [],
+    "required": []
+  },
+  "yard.session.gone": {
+    "offered": [],
+    "required": []
+  },
+  "yard.session.none": {
+    "offered": [
+      "named",
+      "find"
+    ],
+    "required": [
+      "named",
+      "find"
+    ]
+  },
+  "yard.session.several": {
+    "offered": [
+      "named"
+    ],
+    "required": [
+      "named"
+    ]
+  },
+  "yard.sessions.which": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.accounts": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.agent": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.answer_trust": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.auto_follow": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.auto_review": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.catch_up_after": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.codex_status": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.editors": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.fast_models": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.fetch": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.files": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.groups": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.heavy_commands": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.hold": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.hosts": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.keep_awake": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.keep_current": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.keep_warm": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.keep_warm_hours": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.keep_warm_tokens": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.keyboard": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.landed_worktrees": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.long_wait": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.peer_message_cap": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.phones": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.playbooks": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.projects": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.pull_post_cap": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_after": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_done": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_gate": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_input": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_permission": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_pull_approved": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_pull_changes": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_pull_commented": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_pull_draft": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.push_pull_review": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.recipes": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.sandbox": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.show_options": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.slots_cap": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.stop_finished_agents": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.trackers": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.usage_limits": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.warn_cache": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.host.zoom": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.agent": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.auto_follow": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.auto_review": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.builds": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.catch_up": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.follow_posts": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.issue_rules": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.issues_from": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.landed_worktrees": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.models": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.name_branches": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.new_session": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.opens_in": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.own_worktrees": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.run": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.sandbox": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.sandbox_reach": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.secrets": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.wayfinder_quiet": {
+    "offered": [],
+    "required": []
+  },
+  "yard.setting.place.when_merged": {
+    "offered": [],
+    "required": []
+  },
+  "yard.settings.foot": {
+    "offered": [
+      "change",
+      "show"
+    ],
+    "required": [
+      "change",
+      "show"
+    ]
+  },
+  "yard.settings.found.host": {
+    "offered": [
+      "section"
+    ],
+    "required": [
+      "section"
+    ]
+  },
+  "yard.settings.found.place": {
+    "offered": [
+      "section"
+    ],
+    "required": [
+      "section"
+    ]
+  },
+  "yard.settings.host": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.settings.in_app": {
+    "offered": [],
+    "required": []
+  },
+  "yard.settings.kept": {
+    "offered": [
+      "setting",
+      "found",
+      "show"
+    ],
+    "required": [
+      "setting",
+      "found",
+      "show"
+    ]
+  },
+  "yard.settings.no_match": {
+    "offered": [
+      "query"
+    ],
+    "required": [
+      "query"
+    ]
+  },
+  "yard.settings.none": {
+    "offered": [
+      "key",
+      "settings"
+    ],
+    "required": [
+      "key",
+      "settings"
+    ]
+  },
+  "yard.settings.not_offered": {
+    "offered": [
+      "value"
+    ],
+    "required": [
+      "value"
+    ]
+  },
+  "yard.settings.now": {
+    "offered": [
+      "now"
+    ],
+    "required": [
+      "now"
+    ]
+  },
+  "yard.settings.of_host": {
+    "offered": [
+      "key"
+    ],
+    "required": [
+      "key"
+    ]
+  },
+  "yard.settings.of_place": {
+    "offered": [
+      "key"
+    ],
+    "required": [
+      "key"
+    ]
+  },
+  "yard.settings.place": {
+    "offered": [
+      "place"
+    ],
+    "required": [
+      "place"
+    ]
+  },
+  "yard.settings.places": {
+    "offered": [],
+    "required": []
+  },
+  "yard.settings.takes": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.settings.takes_one": {
+    "offered": [
+      "setting",
+      "list"
+    ],
+    "required": [
+      "setting",
+      "list"
+    ]
+  },
+  "yard.settings.users": {
+    "offered": [],
+    "required": []
+  },
+  "yard.settings.which": {
+    "offered": [
+      "settings"
+    ],
+    "required": [
+      "settings"
+    ]
+  },
+  "yard.show.dashboard": {
+    "offered": [],
+    "required": []
+  },
+  "yard.show.here_only": {
+    "offered": [
+      "what"
+    ],
+    "required": [
+      "what"
+    ]
+  },
+  "yard.show.host_settings": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.show.host_slots": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.show.keyed": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.show.no_run": {
+    "offered": [
+      "id",
+      "runs"
+    ],
+    "required": [
+      "id",
+      "runs"
+    ]
+  },
+  "yard.show.on_host": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.show.page": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "yard.show.place_settings": {
+    "offered": [
+      "name"
+    ],
+    "required": [
+      "name"
+    ]
+  },
+  "yard.show.place_settings_at": {
+    "offered": [
+      "name",
+      "section"
+    ],
+    "required": [
+      "name",
+      "section"
+    ]
+  },
+  "yard.show.put_away": {
+    "offered": [
+      "title"
+    ],
+    "required": [
+      "title"
+    ]
+  },
+  "yard.show.run": {
+    "offered": [],
+    "required": []
+  },
+  "yard.show.settings": {
+    "offered": [],
+    "required": []
+  },
+  "yard.show.showing": {
+    "offered": [
+      "shown"
+    ],
+    "required": [
+      "shown"
+    ]
+  },
+  "yard.show.slots": {
+    "offered": [],
+    "required": []
+  },
+  "yard.show.terminal": {
+    "offered": [
+      "title"
+    ],
+    "required": [
+      "title"
+    ]
+  },
+  "yard.show.timers": {
+    "offered": [],
+    "required": []
+  },
+  "yard.show.what": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.slots.caps": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.slots.for": {
+    "offered": [
+      "span"
+    ],
+    "required": [
+      "span"
+    ]
+  },
+  "yard.slots.head": {
+    "offered": [
+      "host",
+      "line"
+    ],
+    "required": [
+      "host",
+      "line"
+    ]
+  },
+  "yard.slots.held": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.slots.let_through": {
+    "offered": [],
+    "required": []
+  },
+  "yard.slots.line": {
+    "offered": [
+      "running",
+      "cap",
+      "waiting"
+    ],
+    "required": [
+      "running",
+      "cap",
+      "waiting"
+    ]
+  },
+  "yard.slots.line.held": {
+    "offered": [
+      "running",
+      "cap",
+      "waiting",
+      "host"
+    ],
+    "required": [
+      "running",
+      "cap",
+      "waiting",
+      "host"
+    ]
+  },
+  "yard.slots.not_project": {
+    "offered": [
+      "named"
+    ],
+    "required": [
+      "named"
+    ]
+  },
+  "yard.slots.nothing": {
+    "offered": [],
+    "required": []
+  },
+  "yard.slots.running": {
+    "offered": [],
+    "required": []
+  },
+  "yard.slots.waited": {
+    "offered": [
+      "span"
+    ],
+    "required": [
+      "span"
+    ]
+  },
+  "yard.slots.waiting": {
+    "offered": [],
+    "required": []
+  },
+  "yard.slots.why.hold": {
+    "offered": [],
+    "required": []
+  },
+  "yard.slots.why.hold_host": {
+    "offered": [
+      "host"
+    ],
+    "required": [
+      "host"
+    ]
+  },
+  "yard.slots.why.host_cap": {
+    "offered": [
+      "cap",
+      "host"
+    ],
+    "required": [
+      "cap",
+      "host"
+    ]
+  },
+  "yard.slots.why.next": {
+    "offered": [],
+    "required": []
+  },
+  "yard.slots.why.project_cap": {
+    "offered": [
+      "used",
+      "cap"
+    ],
+    "required": [
+      "used",
+      "cap"
+    ]
+  },
+  "yard.span.days": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.span.hours": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.span.minutes": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.span.now": {
+    "offered": [],
+    "required": []
+  },
+  "yard.start.no_prompt": {
+    "offered": [],
+    "required": []
+  },
+  "yard.start.refused": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "yard.state.busy": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.busy.held": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.busy.queued": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.dismissed": {
+    "offered": [
+      "since"
+    ],
+    "required": [
+      "since"
+    ]
+  },
+  "yard.state.done": {
+    "offered": [
+      "since"
+    ],
+    "required": [
+      "since"
+    ]
+  },
+  "yard.state.done.unseen": {
+    "offered": [
+      "since"
+    ],
+    "required": [
+      "since"
+    ]
+  },
+  "yard.state.exited": {
+    "offered": [
+      "since"
+    ],
+    "required": [
+      "since"
+    ]
+  },
+  "yard.state.exited.cant": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "yard.state.exited.fresh": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.finished": {
+    "offered": [
+      "since"
+    ],
+    "required": [
+      "since"
+    ]
+  },
+  "yard.state.input": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.new": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.permission": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.starting": {
+    "offered": [],
+    "required": []
+  },
+  "yard.state.waiting_for": {
+    "offered": [
+      "state",
+      "since"
+    ],
+    "required": [
+      "state",
+      "since"
+    ]
+  },
+  "yard.stop.already": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.timer.cant": {
+    "offered": [
+      "error"
+    ],
+    "required": [
+      "error"
+    ]
+  },
+  "yard.timer.crew": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.day": {
+    "offered": [
+      "day"
+    ],
+    "required": [
+      "day"
+    ]
+  },
+  "yard.timer.does": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.due": {
+    "offered": [
+      "span"
+    ],
+    "required": [
+      "span"
+    ]
+  },
+  "yard.timer.every": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.held": {
+    "offered": [
+      "span",
+      "why"
+    ],
+    "required": [
+      "span",
+      "why"
+    ]
+  },
+  "yard.timer.last": {
+    "offered": [
+      "span",
+      "did",
+      "detail"
+    ],
+    "required": [
+      "span",
+      "did",
+      "detail"
+    ]
+  },
+  "yard.timer.no_account": {
+    "offered": [
+      "usage"
+    ],
+    "required": [
+      "usage"
+    ]
+  },
+  "yard.timer.none": {
+    "offered": [
+      "id",
+      "timers"
+    ],
+    "required": [
+      "id",
+      "timers"
+    ]
+  },
+  "yard.timer.on": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.overdue": {
+    "offered": [
+      "span"
+    ],
+    "required": [
+      "span"
+    ]
+  },
+  "yard.timer.repeats": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.reset": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.resume": {
+    "offered": [
+      "sessions"
+    ],
+    "required": [
+      "sessions"
+    ]
+  },
+  "yard.timer.resume_stopped": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.start": {
+    "offered": [
+      "place"
+    ],
+    "required": [
+      "place"
+    ]
+  },
+  "yard.timer.start.prompt": {
+    "offered": [
+      "place",
+      "prompt"
+    ],
+    "required": [
+      "place",
+      "prompt"
+    ]
+  },
+  "yard.timer.time": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.unknown": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timer.when": {
+    "offered": [],
+    "required": []
+  },
+  "yard.timers.clock": {
+    "offered": [
+      "when",
+      "host"
+    ],
+    "required": [
+      "when",
+      "host"
+    ]
+  },
+  "yard.timers.none": {
+    "offered": [],
+    "required": []
+  },
+  "yard.turns.agent": {
+    "offered": [],
+    "required": []
+  },
+  "yard.turns.earlier": {
+    "offered": [
+      "count"
+    ],
+    "required": [
+      "count"
+    ]
+  },
+  "yard.turns.earlier.one": {
+    "offered": [],
+    "required": []
+  },
+  "yard.turns.none": {
+    "offered": [],
+    "required": []
+  },
+  "yard.turns.tools": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.turns.user": {
+    "offered": [],
+    "required": []
+  },
+  "yard.unfollow.none": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.unfollow.not": {
+    "offered": [
+      "session",
+      "url"
+    ],
+    "required": [
+      "session",
+      "url"
+    ]
+  },
+  "yard.unfollow.several": {
+    "offered": [
+      "session"
+    ],
+    "required": [
+      "session"
+    ]
+  },
+  "yard.unlink.not_linked": {
+    "offered": [
+      "both"
+    ],
+    "required": [
+      "both"
+    ]
+  },
+  "yard.untitled": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.billed": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.default": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.five_hour": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.head": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.line.stop": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.line.switch": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.line.wrap_up": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.lines": {
+    "offered": [
+      "list"
+    ],
+    "required": [
+      "list"
+    ]
+  },
+  "yard.usage.none": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.reset_since": {
+    "offered": [],
+    "required": []
+  },
+  "yard.usage.resets": {
+    "offered": [
+      "span"
+    ],
+    "required": [
+      "span"
+    ]
+  },
+  "yard.usage.stale": {
+    "offered": [
+      "stale"
+    ],
+    "required": [
+      "stale"
+    ]
+  },
+  "yard.usage.unavailable": {
+    "offered": [
+      "why"
+    ],
+    "required": [
+      "why"
+    ]
+  },
+  "yard.usage.unread": {
+    "offered": [
+      "window"
+    ],
+    "required": [
+      "window"
+    ]
+  },
+  "yard.usage.used": {
+    "offered": [
+      "window",
+      "used"
+    ],
+    "required": [
+      "window",
+      "used"
+    ]
+  },
+  "yard.usage.weekly": {
+    "offered": [],
+    "required": []
+  },
+  "yardmaster.message": {
+    "offered": [
+      "text"
+    ],
+    "required": [
+      "text"
+    ]
+  },
+  "yardmaster.rules": {
+    "offered": [],
+    "required": []
+  }
+}
