@@ -28,6 +28,8 @@ nothing = '''nothing to run'''
 # Why a waiting command was turned away, when not by you with a reason of yours.
 "reason.ended" = '''it was ended before it started'''
 "reason.session_ended" = '''its session ended'''
+# A run's reviewer on its kind's own instructions reviews by reading: Switchyard turns away its heavy commands.
+"reason.reviewer" = '''a run's reviewer reviews by reading and doesn't build or run tests. Put the case in your handoff, for a writer to add as a test and run'''
 "reason.turned_away" = '''turned away in Switchyard'''
 
 # A shell command its place denies, refused by the hook before it runs.

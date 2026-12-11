@@ -99,3 +99,15 @@ Write or update the documentation the task asks for. Read the code it describes 
 
 "docs.reviewer" = '''
 Review the documentation against the code: check every claim, name, path, command and default it gives against the code as it is, and run its commands where that's safe. Look for what the task needs documented that it leaves out, and for docs elsewhere that now disagree with it. Approve it, or say what must change, most important first.'''
+
+# What each standard playbook is for, as the Yardmaster says it (SPEC's table).
+"fix.for" = '''small, clear issues'''
+"build.for" = '''general work'''
+"bug.for" = '''bugs'''
+"design.for" = '''work that starts from a UI design'''
+"refactor.for" = '''changing structure, not behaviour'''
+"performance.for" = '''making something measurably faster'''
+"upgrade.for" = '''dependency, toolchain and framework upgrades or migrations'''
+"harden.for" = '''security fixes'''
+"triage.for" = '''labelling a new issue for later work'''
+"docs.for" = '''documentation'''

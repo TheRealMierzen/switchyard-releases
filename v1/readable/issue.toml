@@ -14,6 +14,11 @@ title = ''', whose title starts with `{reference}`,'''
 "into.github" = ''' Your branch started from `{branch}`, not the default branch, so the pull request goes into `{branch}`: pass `--base {quoted}`.'''
 "into.gitlab" = ''' Your branch started from `{branch}`, not the default branch, so the merge request goes into `{branch}`: give the tool that as its `base`.'''
 
+# Added after whatever has a session open or push to a pull request (`pull_request`, `reach.land.branch`,
+# `improve.land`, `run.landing.follow_up`), so it doesn't open, or stay, in conflict with its base.
+"mergeable.github" = '''Before you push, fetch the pull request's base branch and merge it into yours (rebase instead only if the project's own instructions say to and the branch isn't pushed yet), so the pull request doesn't open in conflict with it; resolve any conflicts, and rerun the tests if the merge brought in changes. Once the pull request is open or updated, check that it can merge with `gh pr view --json mergeable,mergeStateStatus`. `UNKNOWN` means GitHub is still working it out: check again after a moment. If it says `CONFLICTING`, merge the base in again, resolve, push, and check again until it doesn't.'''
+"mergeable.gitlab" = '''Before you push, fetch the merge request's base branch and merge it into yours (rebase instead only if the project's own instructions say to and the branch isn't pushed yet), so the merge request doesn't open in conflict with it; resolve any conflicts, and rerun the tests if the merge brought in changes. Once the merge request is open or updated, fetch the base again and check that it still merges: `git merge-tree --write-tree <fetched base> HEAD` exits non-zero and names the files when it conflicts. If it does, merge the base in again, resolve, push, and check again until it doesn't.'''
+
 "open.github" = '''pull request with `gh pr create`'''
 "open.gitlab" = '''merge request with the `tracker_open_pull` tool, which opens it on GitLab for you,'''
 

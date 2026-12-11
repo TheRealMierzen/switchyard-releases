@@ -1,7 +1,16 @@
 # Where a project's issues and maps are, for a session in a repo with no tracker doc.
 
 note = '''
-This repo has no tracker doc ({tracker_doc}), so here is where its work is tracked. Its issues are {issues}. Its wayfinder maps go {maps}: a map is an issue labelled `wayfinder:map` whose tickets are its sub-issues, each labelled `wayfinder:<type>`, claimed by assigning it to yourself and blocked by `Blocked by:` lines or the tracker's own blocking links. Local issues and maps under .scratch/<feature>/ count too.'''
+This repo has no tracker doc ({tracker_doc}), so here is where its work is tracked. Its issues are {issues}. Its wayfinder maps go {maps}: a map is an issue labelled `wayfinder:map` whose tickets are its sub-issues, each labelled `wayfinder:<type>`, claimed by assigning it to yourself and blocked with the tracker's own blocking links, or with `Blocked by:` lines only on a tracker that has none. Local issues and maps under .scratch/<feature>/ count too.'''
+
+# The same, for a project whose maps are local files, which have no labels or sub-issues.
+"note.local_maps" = '''
+This repo has no tracker doc ({tracker_doc}), so here is where its work is tracked. Its issues are {issues}. Its wayfinder maps are local Markdown files, not issues on a tracker: a map is `.scratch/<effort>/map.md`, and its tickets are the files in `.scratch/<effort>/issues/`, named `NN-<slug>.md` and numbered from `01`. Near the top of each ticket, on lines of their own, `Type:` names its type (`research`, `prototype`, `grilling` or `task`), `Blocked by: NN, NN` the tickets it waits on, and `Status:` where it stands: no such line while it's open, `claimed` once a session takes it, `resolved` once it's answered, with the answer under an `## Answer` heading. The map stays open until a `Status: closed` line under its title says otherwise.'''
+
+# For a session in a git worktree of a project whose `.scratch` git doesn't track, so the worktree
+# has none. `path` is the project's own.
+local_home = '''
+This session works in a git worktree, and git doesn't track this project's `.scratch` folder, so this worktree has none. The project's local issues and maps are in its main checkout, at `{path}`: wherever you are given or told a `.scratch/...` path, read and write it under there, by its full path. Don't make a `.scratch` folder in this worktree: nothing reads it, and it goes when the worktree does. What you write under there is in place at once, and is no part of your branch or its pull request.'''
 
 "how.github" = '''
 on GitHub, reached with `gh`'''

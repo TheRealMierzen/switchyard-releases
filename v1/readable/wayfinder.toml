@@ -43,7 +43,7 @@ The gate itself is one round of questions, through your tool for asking the user
 
 Apply the user's answers and overrides to the drafts, then hand back to wayfinder's own resolution step to record the result. An absorbed answer is part of the ticket's answer and gets no separate note of its own.
 
-Charting takes the same shape: name the destination (always escalated, since it is the destination) in the first gate, run the breadth-first grill, and bring back one gate covering what the fan-out surfaced. The map and its tickets are created after that gate, not during the grill.
+Charting takes the same shape: name the destination (always escalated, since it is the destination) in the first gate, run the breadth-first grill, and bring back one gate covering what the fan-out surfaced. The map and its tickets are created after that gate, not during the grill. Once they are, read them back and check each ticket is filed under the map and, on a tracker with blocking links, that each blocker is a real blocking link, not only a line in a body.
 
 ## Narrate less
 

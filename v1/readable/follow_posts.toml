@@ -48,7 +48,7 @@ several = ''' Name the pull request after `{comment_word}` or `{ready_word}`: {l
 follows_none = '''This session follows no pull request, so there's nowhere to post. The user follows one from the pull request's chip under the session, or its menu.'''
 empty = '''The text is empty, so nothing was posted.'''
 nothing_to_post = '''That isn't something to post.'''
-drafted = '''Drafted as a pending review proposing `{verdict}`, with {comments}; it replaces the draft before. Only the user submits it. A comment on lines outside the diff comes back to you.'''
+drafted = '''Taken as your draft proposing `{verdict}`, with {comments}; it replaces the draft before, and Switchyard writes it into the user's pending review next. Only the user submits it. A comment on lines outside the diff, or a forge that won't take it, comes back to you.'''
 "comments.none" = '''no comments on lines'''
 "comments.one" = '''1 comment on lines'''
 "comments.many" = '''{count} comments on lines'''
@@ -74,8 +74,12 @@ gone = '''Thread {number} was deleted, so {what} in it wasn't posted. You may an
 "gone.unnumbered" = '''Thread was deleted, so {what} in it wasn't posted. You may answer in a comment instead.'''
 you_wrote = '''You wrote'''
 
-# A drafted review's comments that aren't on the change (`list`, why for each, `count` of them), and
-# a drafted review the forge refused for good (`error`).
+# A drafted review's comments that aren't on the change (`list`, why for each, `count` of them), a
+# drafted review the forge refused for good (`error`), one whose writing failed `tries` times and was
+# given up on, with the last `error`, and one now in the pending review, with `comments` (one of
+# `comments.*`).
 "draft.misplaced.one" = '''1 of your review's comments wasn't drafted, as it isn't on the change: {list}. Lines are on the new side of the diff. The rest of the review was drafted.'''
 "draft.misplaced" = '''{count} of your review's comments weren't drafted, as they aren't on the change: {list}. Lines are on the new side of the diff. The rest of the review was drafted.'''
 "draft.refused" = '''The forge refused your drafted review, so it isn't all in the pending review ({error}). Draft it again.'''
+"draft.written" = '''Your drafted review is in the user's pending review now, with {comments}. Only the user submits it.'''
+"draft.failed" = '''Writing your drafted review to the forge failed {tries} times, so it was given up on and isn't all in the pending review ({error}). Draft it again.'''

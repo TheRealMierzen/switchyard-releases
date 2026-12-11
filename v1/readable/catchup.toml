@@ -36,3 +36,5 @@ left_out = '''
 "now.input" = '''waiting for my answer to a question'''
 "now.done" = '''at its prompt, its last turn done'''
 "now.exited" = '''stopped, waiting to be resumed'''
+# Added to `now.*` when Switchyard restarted while the session was working or waiting on me.
+"now.cut_off" = ''', and Switchyard restarted while it was working or waiting on me, so that turn or question was cut off'''

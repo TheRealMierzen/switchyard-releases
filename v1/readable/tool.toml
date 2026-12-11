@@ -396,7 +396,7 @@ The runs under way: each one's task, place and where it stands.'''
 Only this host, by its name; `this PC` is the computer Switchyard's app runs on. Left out: every host that can be reached, each under its name.'''
 
 settings = '''
-Switchyard's settings, as the app's Settings shows them: each with its label, where it is, what it's set to and what it takes. Read it before you say whether there's a setting for something, or what one is set to. Left without a `place`, it lists the settings of the whole host, and names the ones each place has for itself, among them each project's issue rules: what each of its issues starts, by label, type and state. `change_setting` changes one.'''
+Switchyard's settings, as the app's Settings shows them: each with its label, where it is, what it's set to and what it takes. Read it before you say whether there's a setting for something, or what one is set to. Left without a `place`, it lists the settings of the whole host, and names the ones each place has for itself, among them each project's issue rules: what each of its issues starts, by label, type and state. `change_setting` changes one; sources and issue rules have tools of their own (`sources`, `issue_rules`).'''
 
 "settings.host" = '''
 The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
@@ -605,10 +605,52 @@ Delete a timer. Switchyard asks the user to allow it first, in its own words, an
 "delete_timer.timer" = '''
 The timer, by its id from `timers`.'''
 
+put_crew_on = '''
+Put a crew on: it keeps `size` sessions at work on a map, an issue group, all issues of a tracker, or a place's items, starting one on the next takeable ticket, issue or item whenever a place is free. Give exactly one of `map`, `group`, `tracker` or `items`. A crew already on that, with the same match, is set up again with what's given, and one that's off is turned on again. Its starts never ask, so what they'd ask (an account past its switch line, a branch name) is refused here instead. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+
+"put_crew_on.place" = '''
+The project its sessions start in, by its id or name from `places`; for `items`, a project, a group or This PC.'''
+
+"put_crew_on.map" = '''
+A wayfinder map to work, as its sessions are started on it: the map issue's URL, or a map.md path.'''
+
+"put_crew_on.group" = '''
+An issue group to work, by its key: its parent issue's URL, the repo's issues URL, or a local issues folder.'''
+
+"put_crew_on.tracker" = '''
+All issues of one of the project's trackers, by the name `issue_rules` gives it (`github`, `linear:ENG`, `local`).'''
+
+"put_crew_on.items" = '''
+True to work the place's items (`sources`), oldest first.'''
+
+"put_crew_on.match" = '''
+What narrows it, each part any of its values and every part set. For issues: `labels` (with `all_labels` for every one of them), `excluded` labels, `types`, `states`, `epics`, `iterations`, `objectives`. For items: `sources` (by id), `kinds`, `labels`. A map takes no match. Left out, it narrows nothing.'''
+
+"put_crew_on.size" = '''
+How many places it keeps, from 1 to 16; 1 when left out.'''
+
+"put_crew_on.provider" = '''
+The agent its sessions run, when not the project's.'''
+
+"put_crew_on.model" = '''
+The model its sessions run, when not the provider's default.'''
+
+crew_on = '''
+Turn a crew that's off on again, as it was: its size, match and picks. It starts sessions on its free places at once. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+
+"crew_on.crew" = '''
+The crew, by its id from `crews`.'''
+
 crew_off = '''
-Turn a crew off: it starts no more sessions, and the ones it started carry on. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+Turn a crew off, which pauses it: it starts no more sessions, and the ones it started carry on. It's kept with its size, match and picks, so `crew_on` takes it up again. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
 
 "crew_off.crew" = '''
+The crew, by its id from `crews`.'''
+
+remove_crew = '''
+Stop a crew for good: it's turned off if it's on and removed, with its record, its flags and the timers that turn it on or off. The sessions it started carry on as anyone's would. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+
+"remove_crew.crew" = '''
 The crew, by its id from `crews`.'''
 
 set_crew_size = '''
@@ -616,6 +658,15 @@ Set how many places a crew keeps. Switchyard asks the user to allow it first, in
 
 "set_crew_size.crew" = '''
 The crew, by its id from `crews`.'''
+
+move_crew = '''
+Move a crew among its project's crews, in the order `crews` lists them and the project's Issues tab shows their rows. Only that order changes: crews still take turns in the order they were put on, and take the same issues. It happens at once, and the user is told and can undo it.'''
+
+"move_crew.crew" = '''
+The crew, by its id from `crews`.'''
+
+"move_crew.before" = '''
+The crew of the same project it goes just before, by its id from `crews`; left out, it goes after the project's last crew.'''
 
 link_sessions = '''
 Link two sessions, so their agents can message each other: each message is pasted into the other at its next idle point, and starts a turn there. It happens at once, and the user is told and can undo it.'''
@@ -677,6 +728,186 @@ The setting, by its key from `settings`.'''
 "change_setting.value" = '''
 What to set it to: one of what `settings` says it takes.'''
 
+sources = '''
+The sources this host reads items from (a mailbox, a Pipedrive account, a folder of voice notes, an MCP server, a web API or feed): each with its id, what it's read through, whether it's on, when it was last read or why it's broken, how many items it has and how many of them have no place, and its item rules. With a `source`, all of that one: its settings as its command names them, which secrets it has and lacks, its acts, its item rules in order with what each catches, and the kinds and labels its items carry. Read it before you say anything about a source.'''
+
+"sources.host" = '''
+Only this host, by its name; `this PC` is the computer Switchyard's app runs on. Left out: every host that can be reached, each under its name.'''
+
+"sources.source" = '''
+One source, by its id or its name, for all of it.'''
+
+source_takes = '''
+What a new source takes: left without a `command`, the commands Switchyard ships that a source can be added from; with one, its settings (which are required, and what each defaults to), the secrets only the user gives it, and what a session can do back to its items. Read it before `add_source`, and ask the user for what a required setting should be rather than guess.'''
+
+"source_takes.command" = '''
+A shipped command's name, as this lists them.'''
+
+"source_takes.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+issue_rules = '''
+A project's issue setups, one per tracker its issues come from and one for its local issues: each one's ready condition, its issue rules in order with how many issues each catches now or why it's broken, the presets on offer, the labels, types, states and the rest its tracker has, with how long ago they were read, and the skills, recipes and playbooks a rule can start there. It reads the trackers, names included, each time, so it takes a moment, and a label made on the tracker a moment ago is listed; call it again rather than conclude a name isn't there. Read it before you say what a project's issues start, and before `set_issue_rules`.'''
+
+"issue_rules.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"issue_rules.place" = '''
+The project, by its name or id.'''
+
+add_source = '''
+Add a source, read through one of the commands Switchyard ships, when the user asked for one. Read `source_takes` first, and give every required setting. You never take or set a secret: once it's added, the user gives it its password or token, or signs it in, in Settings › Sources, so `show` that. Its first read starts nothing, and it has no item rules until `set_item_rules` gives it some. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer. They're shown its name, what it's read through and every setting, whole.'''
+
+"add_source.command" = '''
+The shipped command it's read through, by its name from `source_takes`.'''
+
+"add_source.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"add_source.name" = '''
+What the user would call it: "Support inbox".'''
+
+"add_source.read_every_minutes" = '''
+How often it's read. Left out: what its command says, as `source_takes` gives it.'''
+
+"add_source.settings" = '''
+Its settings, each by its key from `source_takes`, in the user's own values.'''
+
+change_source = '''
+Change a source: its name, whether it's on, how often it's read, how many starts on arrival it may make in an hour before they're held, whether other Switchyards read it too, or its settings. Only what you give changes. Its secrets and sign-in, whether its items count as the user's own words, and its command are the user's to change, in Settings › Sources. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer. They're shown what changes.'''
+
+"change_source.flood" = '''
+Hold a flood: how many starts on arrival it may make in an hour.'''
+
+"change_source.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"change_source.name" = '''
+Its new name.'''
+
+"change_source.on" = '''
+True turns it on, which reads it; false stops its reads and keeps its items.'''
+
+"change_source.others_read" = '''
+Other Switchyards read this too: it claims an item at the source before starting it. Only for a source whose acts include `claim`.'''
+
+"change_source.read_every_minutes" = '''
+How often it's read.'''
+
+"change_source.settings" = '''
+The settings to change, each by its key from `sources`; null takes one off. The rest stay as they are.'''
+
+"change_source.source" = '''
+The source, by its id from `sources`, or its name.'''
+
+remove_source = '''
+Remove a source: its items, what it remembers of them, its held acts and its secrets go with it, and sessions already started on its items stay. To stop its reads and keep its items, turn it off with `change_source` instead. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+
+"remove_source.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"remove_source.source" = '''
+The source, by its id from `sources`, or its name.'''
+
+read_source_now = '''
+Read a source now rather than at its next time: after the user has signed it in, say, or to see whether it works. What arrives is started by its rules marked Starts on arrival, as at any read. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+
+"read_source_now.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"read_source_now.source" = '''
+The source, by its id from `sources`, or its name.'''
+
+set_item_rules = '''
+Set a source's item rules: which place each of its items goes to, and what it starts there. Give every rule it's to have, in order: the first that matches an item wins, one matching nothing means the item has no place, and an empty list takes them all away. Read `sources` with the `source` first, for the rules it has and the kinds and labels its items carry. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer. They're shown the new rules and the ones they replace.'''
+
+"set_item_rules.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"set_item_rules.rules" = '''
+The rules, in order.'''
+
+"set_item_rules.rules.kind" = '''
+The kind an item must be, in the source's own word. Left out: any.'''
+
+"set_item_rules.rules.labels" = '''
+Labels an item must carry, every one of them. Left out: any.'''
+
+"set_item_rules.rules.on_arrival" = '''
+Starts on arrival: each item it catches starts a session as it arrives, with nobody asked. Only when the user said to start them by themselves.'''
+
+"set_item_rules.rules.place" = '''
+Where a caught item goes: a project, a group or This PC, by its name or id from `places`.'''
+
+"set_item_rules.rules.starts" = '''
+What a caught item starts: `kind` is `prompt` (a plain prompt), `skill`, `recipe` or `playbook`, and `id` names the skill, or the recipe or playbook: its id, from `playbooks` or `issue_rules`. A name works only while no other has it. Left out: a plain prompt.'''
+
+"set_item_rules.source" = '''
+The source, by its id from `sources`, or its name.'''
+
+set_issue_rules = '''
+Set one of a project's issue setups: its issue rules, its ready condition, or both. What you leave out stays as it is; what you give replaces the whole of it, so give every rule it's to have, in order: the first that matches an issue wins, and an issue none matches starts with a plain prompt. Read `issue_rules` first, and name only labels, types, states and the rest that its tracker has. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer. They're shown the new setup and the one it replaces.'''
+
+"set_issue_rules.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"set_issue_rules.place" = '''
+The project, by its name or id.'''
+
+"set_issue_rules.ready" = '''
+The ready condition: `states` an issue is in one of, `labels` it carries one of, `excluded` labels it carries none of, and `epics`, `iterations` and `objectives` it's within one of, each a list of names. A list left out or empty asks nothing of that part. Leave `ready` out to keep the condition as it is.'''
+
+"set_issue_rules.rules" = '''
+The rules, in order. Leave it out to keep the rules as they are.'''
+
+"set_issue_rules.rules.before_ready" = '''
+Starts before ready: it also starts, by hand, on an issue it matches that isn't ready. For a rule that triages or investigates.'''
+
+"set_issue_rules.rules.epic" = '''
+The epic an issue must be in, by name.'''
+
+"set_issue_rules.rules.iteration" = '''
+The iteration an issue must be in, by name, or `@current` for whichever is running.'''
+
+"set_issue_rules.rules.label" = '''
+A label an issue must carry. `labels` can name several.'''
+
+"set_issue_rules.rules.labels" = '''
+Labels an issue must carry every one of.'''
+
+"set_issue_rules.rules.excluded" = '''
+Labels an issue must carry none of. A rule may name only these, to catch any issue without them.'''
+
+"set_issue_rules.rules.objective" = '''
+An objective an issue's epic must be under, by name.'''
+
+"set_issue_rules.rules.starts" = '''
+What a caught issue starts: `kind` is `prompt` (a plain prompt), `skill`, `recipe` or `playbook`, and `id` names the skill, or the recipe or playbook: its id, from `playbooks` or `issue_rules`. A name works only while no other has it.'''
+
+"set_issue_rules.rules.state" = '''
+The workflow state an issue must be in, by name.'''
+
+"set_issue_rules.rules.type" = '''
+The tracker's own type an issue must have.'''
+
+"set_issue_rules.tracker" = '''
+Which of the project's issue setups, by its name from `issue_rules` (`github`, `linear:ENG`, `local`). Left out: the only one it has besides `local`.'''
+
+apply_issue_preset = '''
+Apply a preset to one of a project's issue setups: a rule for each of the preset's names its tracker has that no rule names yet, added after the rules there, and its parts of the ready condition. `issue_rules` says which presets are on offer. Switchyard asks the user to allow it first, in its own words, and the call waits for their answer.'''
+
+"apply_issue_preset.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"apply_issue_preset.place" = '''
+The project, by its name or id.'''
+
+"apply_issue_preset.preset" = '''
+`triage_labels`: the triage labels (ready-for-agent, needs-triage, needs-info, bug, enhancement), each on its skill or playbook. `tracker_defaults`: the names the tracker ships with, Bug on the Bug playbook and the rest on Fix.'''
+
+"apply_issue_preset.tracker" = '''
+Which of the project's issue setups, by its name from `issue_rules` (`github`, `linear:ENG`, `local`). Left out: the only one it has besides `local`.'''
+
 todo_read = '''
 Read the user's TODO list on this computer: each item's id, whether it's ticked ([x]), its text, and any due time or reminder still to go off. Switchyard asks the user to allow each call first, and it waits until they answer. Use it only when the user has told you to work with their TODO list.'''
 
@@ -715,3 +946,282 @@ Take an item off the user's TODO list. Switchyard asks the user to allow each ca
 
 "todo_remove.id" = '''
 The item's id, from todo_read.'''
+
+item_read = '''
+Read the item this session was started from: its title, who it's from, its labels and link back, its text, and its attachments by name, type, size and id.'''
+
+item_fetch = '''
+Fetch one of the item's attachments into your scratchpad's attachments folder, and get its path. Asked again, it gives the same path.'''
+
+"item_fetch.attachment" = '''
+The attachment's id, as item_read lists it, or its name.'''
+
+item_handled = '''
+Mark the item Handled once the work it asked for is done. Where its source has a mark for that, Switchyard leaves it there too.'''
+
+themes = '''
+The themes on this PC: which is in use (or the light and dark ones under Follow the system), then each built-in theme and each of the user's own, by id, name and light or dark, with what's wrong with any. With a `theme`, every value it has, and for one of the user's own its file too, which says what it sets itself.'''
+
+"themes.theme" = '''
+One theme, by its id or name, to read its every value.'''
+
+page_colours = '''
+The colours a web page uses, for building a theme from a site the user names: its `theme-color`, its background, text, link, button and heading colours, its colour custom properties, and its colours by how often they're used, with those of its dark look apart. This PC fetches it, from the public internet only. Nothing of the page but its colours and title is read out.'''
+
+"page_colours.url" = '''
+The page's whole address, http or https.'''
+
+make_theme = '''
+Make a new theme of the user's, from colours they give or describe, from `page_colours`, or as a copy of another theme with `from`. Three colours (background, text, accent) make a whole theme: set only what you're sure of, and the rest is filled in to match. Check its values with `themes` afterwards. It happens at once, and the user is told and can undo it. It isn't put in use: call `use_theme` when they want it.'''
+
+"make_theme.name" = '''
+What it's called. Its file is named from it.'''
+
+"make_theme.appearance" = '''
+Whether it's a light or a dark theme. Needed without `from`; with it, the copied theme's is kept unless this says otherwise.'''
+
+"make_theme.from" = '''
+A theme to copy, by id or name: built-in or the user's own. Every value of it is written out, then what else is given is written over it.'''
+
+"make_theme.colors" = '''
+Colours by name: background, background-raised, background-sunk, background-hover, border, border-strong, text, text-soft, text-faint, accent, accent-hover, text-on-accent, git-add, git-del, git-mod, issue-open, issue-merged, issue-closed, danger, warning, syntax-comment, syntax-keyword, syntax-string, syntax-number, syntax-function, syntax-type, syntax-property, syntax-meta, shadow, backdrop. Each a CSS colour (hex, rgb() or hsl()), written as hex. Text colours are kept at 4.5:1 on the background; the accent should be 3:1 against it.'''
+
+"make_theme.terminal" = '''
+The terminal's colours by name: background, foreground, cursor, selection, and the 16 ANSI ones (black, red, green, yellow, blue, magenta, cyan, white, brightBlack … brightWhite). Left out, they're filled in from the theme.'''
+
+"make_theme.font" = '''
+Fonts already installed on the user's computer: `ui` and `term`, each a family name, and `termSize`, the terminal's size in px (10 to 18). Left out, Switchyard's own fonts are kept.'''
+
+"make_theme.density" = '''
+The spacing: compact, regular or comfortable.'''
+
+change_theme = '''
+Change one of the user's own themes: what's given is written over its file, and `unset` leaves values out to be filled in again. A built-in theme isn't changed: copy it with `make_theme` and `from`. It happens at once, and the user is told and can undo it. A theme in use shows the change at once.'''
+
+"change_theme.theme" = '''
+The user's theme, by its id or name from `themes`.'''
+
+"change_theme.name" = '''
+A new name. The file keeps its own.'''
+
+"change_theme.appearance" = '''
+Whether it's a light or a dark theme.'''
+
+"change_theme.colors" = '''
+Colours to set, by the names `make_theme` takes, each a CSS colour.'''
+
+"change_theme.terminal" = '''
+Terminal colours to set, by the names `make_theme` takes.'''
+
+"change_theme.font" = '''
+Fonts to set: `ui`, `term` and `termSize`, as `make_theme` takes them.'''
+
+"change_theme.density" = '''
+The spacing: compact, regular or comfortable.'''
+
+"change_theme.unset" = '''
+What to leave out of the file, to be filled in again: a colour's name, `terminal.<name>`, `font.ui`, `font.term`, `font.termSize` or `density`.'''
+
+use_theme = '''
+Put a theme in use, as picking it in Settings › Display would: with Follow the system on, it becomes the theme for its own light or dark, and the other stays. It happens at once, and the user is told and can undo it.'''
+
+"use_theme.theme" = '''
+The theme, by its id or name from `themes`.'''
+
+playbooks = '''
+The playbooks of a host: each one's id, name and kind (standard, standard and changed in place, or the user's own), what it's for, who can use it, its roles, caps and what it asks before landing. With `playbook`, everything about one: every field, its guidance and its roles' instructions whole, what differs from how a changed standard one ships, and every issue rule, item rule, place's Run setting and timer that names it. Read it before you say what a playbook does, before you pick one for a rule, and before you change one. Rules and starts name a playbook by its id.'''
+
+"playbooks.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"playbooks.playbook" = '''
+One playbook, by its id, or its name when no other playbook has it. Left out: every playbook.'''
+
+make_playbook = '''
+Make a playbook of the user's own, when they asked for one: a new one, or with `from` a copy of another (every role, the same places), with what's given written over it. A new one without `from` has no roles and isn't usable anywhere yet, so give it its roles and `available_to`. Its name must be one no other playbook has, a standard one's included. Switchyard asks the user to allow it first, showing every field and any guidance or instructions whole, and the call waits for their answer; once done, the user can undo it.'''
+
+"make_playbook.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"make_playbook.name" = '''
+Its name, which no other playbook may have, ignoring case.'''
+
+"make_playbook.from" = '''
+The playbook to copy, by its id from `playbooks`. Left out: a new one.'''
+
+change_playbook = '''
+Change a playbook: only what's given changes, and a field given as null is taken off. A standard one is changed in place, as Settings does: the change is kept in the config under its id, and changing it back to how it ships resets it. One that couldn't be read isn't changed here. Read it with `playbooks` first. Switchyard asks the user to allow it first, showing each change and any guidance or instructions it writes whole, and the call waits for their answer; once done, the user can undo it.'''
+
+"change_playbook.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"change_playbook.playbook" = '''
+The playbook, by its id from `playbooks`, or its name when no other has it.'''
+
+"change_playbook.name" = '''
+A new name, which no other playbook may have, ignoring case.'''
+
+remove_playbook = '''
+Remove one of the user's own playbooks, or reset a changed standard one to how it ships. An unchanged standard one can't be removed. What names it is shown first: after a removal those are refused, and after a reset they start the standard one. A run in progress keeps its own copy. Switchyard asks the user to allow it first, and the call waits for their answer; once done, the user can undo it.'''
+
+"remove_playbook.host" = '''
+The host it's on, by its name, when that isn't this PC. An id that ends `@host` says so by itself.'''
+
+"remove_playbook.playbook" = '''
+The playbook, by its id from `playbooks`, or its name when no other has it.'''
+
+"make_playbook.available_to" = '''
+Who can use it: "all", or a list of places by name or id from `places`. An empty list leaves it usable nowhere yet.'''
+
+"make_playbook.gate_landing" = '''
+Ask me before landing: the run waits for the user before it lands.'''
+
+"make_playbook.improve" = '''
+Suggest improvements afterwards: once a run ends, a session looks back on it and offers changes to the project's agent setup.'''
+
+"make_playbook.max_workers" = '''
+Workers a run may start, the orchestrator not counted. At least 2.'''
+
+"make_playbook.max_rounds" = '''
+Turns per writer, counting its first. At least 1.'''
+
+"make_playbook.max_tasks" = '''
+Tasks a planner may split the work into, each with a fresh writer and its own reviewer. 0 or null: plans aren't split.'''
+
+"make_playbook.parallel_writers" = '''
+Task writers that may work at once, each in a worktree of its own. 0, 1 or null: one at a time.'''
+
+"make_playbook.guidance" = '''
+The orchestrator's instructions, whole; null takes them off. They prompt the orchestrator, so write only what the user asked for: they're shown whole when they're asked.'''
+
+"make_playbook.orchestrator" = '''
+The orchestrator's agent: `provider` (`claude` or `codex`), `model` and `effort`, each to set, or null to take it off and follow the project's default.'''
+
+"make_playbook.requires" = '''
+Roles, by name, that must hand off before a run lands. Left out, it keeps its own, following a role renamed and dropping one removed.'''
+
+"make_playbook.roles" = '''
+The whole list of roles, in order. An entry whose `name` (or `was`, to rename one) is one of the playbook's roles is that role, with what it gives written over it; any other is a new role of its `kind`. A role left out is removed.'''
+
+"make_playbook.roles.name" = '''
+The role's name, unique in the playbook. A new role left without one is named after its kind.'''
+
+"make_playbook.roles.was" = '''
+The name the role has now, to rename it to `name`.'''
+
+"make_playbook.roles.kind" = '''
+What the role does: a new role needs one. Changing it takes the new kind's defaults.'''
+
+"make_playbook.roles.provider" = '''
+`claude` or `codex`; null follows the project's default.'''
+
+"make_playbook.roles.model" = '''
+Its model; null follows the default.'''
+
+"make_playbook.roles.effort" = '''
+Its effort; null follows the default.'''
+
+"make_playbook.roles.skill" = '''
+A skill it runs with; null for none.'''
+
+"make_playbook.roles.instructions" = '''
+Its instructions, in place of its kind's own; null goes back to its kind's. They prompt a worker that may write code, so write only what the user asked for: they're shown whole when they're asked.'''
+
+"make_playbook.roles.read_only" = '''
+It reads but doesn't edit files.'''
+
+"make_playbook.roles.verdict" = '''
+It ends with approved or changes needed.'''
+
+"make_playbook.roles.subagents" = '''
+Whether it may use subagents: "off", or `allowed`, `model` and `effort`.'''
+
+"make_playbook.roles.other_provider" = '''
+Prefer a provider other than the writer's.'''
+
+"make_playbook.roles.sign_off" = '''
+Its handoff waits for the user's sign-off before writers in other roles work.'''
+
+"make_playbook.roles.max_rounds" = '''
+Turns per worker in this role, counting its first; null for the playbook's.'''
+
+"make_playbook.roles.variants" = '''
+A designer shows at most this many variants; null for 2.'''
+
+"change_playbook.available_to" = '''
+Who can use it: "all", or a list of places by name or id from `places`. An empty list leaves it usable nowhere yet.'''
+
+"change_playbook.gate_landing" = '''
+Ask me before landing: the run waits for the user before it lands.'''
+
+"change_playbook.improve" = '''
+Suggest improvements afterwards: once a run ends, a session looks back on it and offers changes to the project's agent setup.'''
+
+"change_playbook.max_workers" = '''
+Workers a run may start, the orchestrator not counted. At least 2.'''
+
+"change_playbook.max_rounds" = '''
+Turns per writer, counting its first. At least 1.'''
+
+"change_playbook.max_tasks" = '''
+Tasks a planner may split the work into, each with a fresh writer and its own reviewer. 0 or null: plans aren't split.'''
+
+"change_playbook.parallel_writers" = '''
+Task writers that may work at once, each in a worktree of its own. 0, 1 or null: one at a time.'''
+
+"change_playbook.guidance" = '''
+The orchestrator's instructions, whole; null takes them off. They prompt the orchestrator, so write only what the user asked for: they're shown whole when they're asked.'''
+
+"change_playbook.orchestrator" = '''
+The orchestrator's agent: `provider` (`claude` or `codex`), `model` and `effort`, each to set, or null to take it off and follow the project's default.'''
+
+"change_playbook.requires" = '''
+Roles, by name, that must hand off before a run lands. Left out, it keeps its own, following a role renamed and dropping one removed.'''
+
+"change_playbook.roles" = '''
+The whole list of roles, in order. An entry whose `name` (or `was`, to rename one) is one of the playbook's roles is that role, with what it gives written over it; any other is a new role of its `kind`. A role left out is removed.'''
+
+"change_playbook.roles.name" = '''
+The role's name, unique in the playbook. A new role left without one is named after its kind.'''
+
+"change_playbook.roles.was" = '''
+The name the role has now, to rename it to `name`.'''
+
+"change_playbook.roles.kind" = '''
+What the role does: a new role needs one. Changing it takes the new kind's defaults.'''
+
+"change_playbook.roles.provider" = '''
+`claude` or `codex`; null follows the project's default.'''
+
+"change_playbook.roles.model" = '''
+Its model; null follows the default.'''
+
+"change_playbook.roles.effort" = '''
+Its effort; null follows the default.'''
+
+"change_playbook.roles.skill" = '''
+A skill it runs with; null for none.'''
+
+"change_playbook.roles.instructions" = '''
+Its instructions, in place of its kind's own; null goes back to its kind's. They prompt a worker that may write code, so write only what the user asked for: they're shown whole when they're asked.'''
+
+"change_playbook.roles.read_only" = '''
+It reads but doesn't edit files.'''
+
+"change_playbook.roles.verdict" = '''
+It ends with approved or changes needed.'''
+
+"change_playbook.roles.subagents" = '''
+Whether it may use subagents: "off", or `allowed`, `model` and `effort`.'''
+
+"change_playbook.roles.other_provider" = '''
+Prefer a provider other than the writer's.'''
+
+"change_playbook.roles.sign_off" = '''
+Its handoff waits for the user's sign-off before writers in other roles work.'''
+
+"change_playbook.roles.max_rounds" = '''
+Turns per worker in this role, counting its first; null for the playbook's.'''
+
+"change_playbook.roles.variants" = '''
+A designer shows at most this many variants; null for 2.'''
