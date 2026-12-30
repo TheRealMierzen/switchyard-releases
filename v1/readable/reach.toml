@@ -1,5 +1,6 @@
 # The first prompt of a session reaching a wayfinder map's destination. `read` is `issue.read.*`,
-# `sigil` the agent's skill sigil, and `land` is `land.branch` or `land.here`.
+# `sigil` the agent's skill sigil, `build` one of `build.*`, `link` one of `link.*`, and `land` is
+# `land.branch` or `land.here`.
 
 prompt = '''
 Reach the destination of this wayfinder map: {map}
@@ -8,18 +9,39 @@ Every ticket on it is closed, so the way is clear. Wayfinder only plans; this se
 
 1. Read the map ({read}): its Destination, Notes, Decisions so far, Not yet specified and Out of scope. Zoom into the closed tickets' resolutions as you need them, since each decision lives on its ticket.
 2. If anything is left in Not yet specified, settle it first, since no ticket is left to graduate it. Bring every item to me at once, each with your recommendation: one the Destination already covers is removed from the section, one past the destination moves to Out of scope with why, and one still to decide becomes a ticket on the map, wired as wayfinder does. Edit the map to match. If any became a ticket, stop there and say which: the destination waits for its decision, and the map stays open.
-3. Produce the destination as the Destination and Notes describe it, and nothing past it. A spec is written up from the decisions, where and in the form the map says; where it doesn't say, use the repo's spec skill if it has one, such as {sigil}to-spec. A decision is recorded, and a change made in place is made. Open any hand-off issue the Destination asks for, with the split into build issues it asks for, if it does: file each build issue under the hand-off issue (or under the map, if there is none) and block it on the ones it builds after, both with the tracker's own sub-issue and blocking links, writing `Blocked by:` lines only on a tracker that has none. Then read them back and check every link is there.
+3. Produce the destination as the Destination and Notes describe it, and nothing past it. A spec is written up from the decisions, where and in the form the map says; where it doesn't say, use the repo's spec skill if it has one, such as {sigil}to-spec. A decision is recorded, and a change made in place is made. Open any hand-off issue the Destination asks for, with the split into build issues it asks for, if it does. If it asks for build issues but names no hand-off issue, open a parent build issue for them yourself, saying what they build together. With no build issues, open no parent. Wherever the project's other issues go, these go {build}. {link} Then read them back and check every link is there, and for a parent you opened, its sub-issues and its block on the map, or the map named in its body.
 4. {land}
 
 Ask me about anything the decisions leave open before you write it up, rather than deciding it yourself.'''
 
-# On a branch of its own. `open` is `issue.open.*`, `closes` one of `closes.*` or nothing for a
-# local map, `also` is `also` for a local map, and `close` is `issue.close_map.*`.
-"land.branch" = '''You are on a branch of your own in a git worktree. Once what you wrote is committed, push the branch and open a {open}{closes}. Don't merge it or any other pull request, and don't push to its base branch: merging is left to the user.{also} If nothing in the repo changed, {close} instead.'''
+# Where the hand-off and build issues go, and how they're reached: the project's Build issues go to,
+# or unset, the map's own tracker. `tracker` is the tracker's name, `team` `trackers.how.team` or nothing.
+"build.github" = '''on GitHub, filed with `gh`'''
+"build.local" = '''in local issue files, one Markdown file per issue, `.scratch/<feature>/issues/NN-<slug>.md` numbered from `01`, in a folder of the feature's own and never a map's'''
+"build.other" = '''on {tracker}{team}, filed with the `tracker_create` tool with `on` set to `build` and linked with `tracker_link`, never with a token or tools of your own'''
+
+# How they're linked: under the hand-off issue, or a parent the session opens when the Destination
+# names none. `same`: they're on the map's own tracker, so that parent can be blocked on the map.
+# `local`: the map and they are local files, which have no links but `Blocked by:` lines within a folder.
+# `apart`: they're on another, which no blocking link crosses to, so what they're under names the map
+# instead. `map` is the map's URL or file.
+"link.same" = '''File each build issue under the hand-off issue, or under the parent you opened, and block it on the ones it builds after. If you opened the parent, don't make it a sub-issue of the map: block it on the map. Use the tracker's own sub-issue and blocking links for all of these, writing `Blocked by:` lines only on a tracker that has none.'''
+"link.local" = '''File each build issue under the hand-off issue, or under the parent you opened, by naming that issue's file in its body, and block it on the ones it builds after with a `Blocked by:` line. If you opened the parent, name the map ({map}) in its body: a `Blocked by:` line names only issues in its own folder, so it can't name the map.'''
+"link.apart" = '''That isn't the map's tracker, so nothing links to the map: the hand-off issue, or the parent you opened, names the map ({map}) in its body. File each build issue under the hand-off issue, or under the parent you opened, and block it on the ones it builds after, both with the tracker's own sub-issue and blocking links, writing `Blocked by:` lines only on a tracker that has none.'''
+
+# On a branch of its own. `open` is `issue.open.*`, `closes` one of `closes.*`, and `close` is
+# `issue.close_map.*`.
+"land.branch" = '''You are on a branch of your own in a git worktree. Once what you wrote is committed, push the branch and open a {open}{closes}. Don't merge it or any other pull request, and don't push to its base branch: merging is left to the user. If nothing in the repo changed, {close} instead.'''
 "land.here" = '''Commit what you wrote to the repo, if anything, then {close}.'''
-also = ''' Also {close}.'''
+# The same for a local map in a `.scratch` git tracks: the map's file is on the branch, so closing
+# it is part of the pull request, and it closes for everyone when that merges.
+"land.branch.tracked" = '''You are on a branch of your own in a git worktree, and the map is a file on it. In your branch, {close}. Once that and what you wrote are committed, push the branch and open a {open}. Don't merge it or any other pull request, and don't push to its base branch: merging is left to the user. The map closes for everyone once it merges.'''
 
 # The pull request closes a map on its own forge; one elsewhere it only names, and Switchyard closes
-# once it merges. `comment` is `issue.comment_map.*`.
+# once it merges. `comment` is `issue.comment_map.*`. A local map in the project's own `.scratch` it
+# can't name, so the map's file links the pull request, and Switchyard closes it once it merges.
 "closes.same" = ''' whose body says `Closes {map}`, then {comment}'''
 "closes.other" = ''' whose body links the map ({map}), then {comment}. Switchyard closes the map once it merges'''
+# With no forge Switchyard knows, it sees no merge, so the session closes the map. `close` is `issue.close_map.local`.
+"closes.local_no_forge" = ''', then {close}'''
+"closes.local" = ''', then add a line under the map's title linking the pull request. Don't close the map yourself: Switchyard sets its `Status:` to `closed` once the pull request merges'''

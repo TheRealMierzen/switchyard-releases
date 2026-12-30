@@ -126,8 +126,20 @@ Caps Switchyard holds you to: {workers} workers in all, one writer at a time (re
 "orchestrator.moves" = '''
 Every tool returns at once. Make your move, then end your turn: never wait, poll, or call read_handoff on a worker that hasn't handed off. Moves that don't depend on each other go in one turn: a writer for each task that's ready, a sign-off request and the planner that can run meanwhile. Switchyard wakes you with a message when a worker hands off. Workers are named w1, w2, … in the order they start. Read a handoff's first lines with read_handoff, and the whole file only if you must. Verdicts come from the workers' handoffs; you can't set them.'''
 
+"orchestrator.held" = '''
+A worker held on usage (stopped partway by its account's lines, or unable to start) waits for its account. Once another account it may use has usage, Switchyard wakes you once for that hold: call move_worker to start it fresh there, in the same role and round with its handover (it keeps its place, so no cap counts the move), or end your turn to let it wait.{except}'''
+
+"orchestrator.held.asks" = '''
+ For a worker in {roles}, the human chooses instead, and move_worker is refused.'''
+
+"orchestrator.held.waits" = '''
+ A worker in {roles} waits for its own account's usage, and move_worker is refused.'''
+
 "orchestrator.landing" = '''
-Once the work as it is now is approved, and a handoff says the project's whole test suite passed on the tree the checkout has now, or on one that differs from it only in documentation no build or test reads (`git diff --stat <that tree> <tree now>` shows what differs), call request_landing.{gate} The tree a handoff names is what `{tree}` prints in the checkout; if no handoff names that one or one differing from it only in such documentation, prompt the last writer to run the whole suite first. Its summary and next_steps are what the human reads when the run lands, so write them for someone who watched none of it: what changed, then how to try it and what to check, with the commands or pages by name. If you need the human, or decide to give up, say so and end your turn without calling a tool.'''
+Once the work as it is now is approved, call request_landing.{gate} The project's whole test suite runs once, in the landing turn, on the work as it lands, so never ask a writer for it, in a round or before landing: ask for the tests that cover what it changes. If the suite fails there, nothing lands and you're woken with what failed: prompt a writer to fix it, then a reviewer, and ask to land again. request_landing's summary and next_steps are what the human reads when the run lands, so write them for someone who watched none of it: what changed, then how to try it and what to check, with the commands or pages by name. If you need the human, or decide to give up, say so and end your turn without calling a tool.'''
+
+"orchestrator.landing.read_only" = '''
+Every role here is read-only, so the run has nothing to land: no write is waited for and no approval is needed. Once the work is done (and the roles above that must hand off have), call request_landing to end the run. request_landing's summary and next_steps are what the human reads when the run ends, so write them for someone who watched none of it: what was done, then what to check. If you need the human, or decide to give up, say so and end your turn without calling a tool.'''
 
 "orchestrator.follow_up" = '''
 Once the run has landed, the human may still give you more to do. Starting or prompting a worker for it reopens the run, its last writer gets one more round, and you call request_landing again when it's done: the work lands where the run's did, on the same branch and pull request. A small follow-up may land without a fresh review if you call request_landing with skip_review; use your judgement.'''
@@ -154,7 +166,7 @@ Commit the run's work on the branch you're on: whatever it changed{since} that i
  since its start commit {commit}'''
 
 landing = '''
-Every step of the run has ended, approved. {what}
+Every step of the run has ended, approved. Before you land it, run the project's whole test suite on it, the way the project's own instructions say, unless a handoff says it passed on the tree the checkout has now, or on one that differs from it only in documentation no build or test reads: name the tree as your rules say, and compare it with `git diff --stat <that tree> <tree now>`. A failure the project's instructions name as known (a test that can't run where you are, say) doesn't hold up the landing; say which in what you write. If anything else fails, don't fix it, and commit and push nothing: say what failed, with the command and the tree it ran on, and end your final message with `{changes}`. If it passes: {what}
 
 Sum up the task, the plan and the reviews {sum_up} from the run's handoffs:
 {handoffs}
@@ -206,6 +218,12 @@ The task:
 "first.earlier" = '''
 Read what the steps before you handed on first:
 {list}'''
+
+"first.moved" = '''
+You take over {id}'s round {round} from an earlier session of it that was held on usage partway.{handover} Carry the round on from where it got to, then hand off as your rules say.'''
+
+"first.moved.handover" = '''
+ It wrote a handover when it stopped: {path}. Read it first.'''
 
 changes = '''
 The human asks for these changes:
@@ -502,11 +520,24 @@ The human asked for changes to {worker}'s handoff. Prompt {id} with prompt_worke
 "wake.landed" = '''
 The run has landed.'''
 
+"wake.landing_failed" = '''
+The run didn't land: the project's whole test suite failed in {worker}'s landing turn, so it committed and pushed nothing. Prompt a writer to fix what failed, then a reviewer, and ask to land again; its writer has one more round for it. What it said:
+{message}'''
+
+"wake.changed_unreviewed" = '''
+The run didn't land: you asked to land when its checkout had nothing to land, so no reviewer's approval was asked for, but the check that followed found changes. Have a reviewer approve the work as it is now, then ask to land again.'''
+
 "wake.nothing_landed" = '''
 The run had nothing to land.'''
 
 "wake.follow_up" = '''
 {landed} Take on what the human asked: starting or prompting a worker reopens the run.'''
+
+"wake.held" = '''
+{worker} is held on usage on {on}{until}; free: {free}. Call move_worker to start it fresh on one of them in the same round, with its handover, or end your turn to let it wait.'''
+
+"wake.held.until" = '''
+ until {until}'''
 
 "wake.stopped_partway" = '''
 Your session stopped partway through your move. Check whether you made it, then decide the next move from what happened since:
@@ -598,16 +629,16 @@ Split the work into at most {max} tasks. Each is done by a fresh implementer, {i
 {provider} on its default model'''
 
 "kind.plan" = '''
-Plan the task. Explore the code it touches and write a plan an implementer can follow: the approach, edge cases, and how to verify the whole. Then split the work into tasks, in the order they should be done, each small enough for one agent to finish in a single session without your context: one coherent change to a few files, with the tests passing at its end. Give each a heading `{heading}`, numbered from 1, followed by Scope (the files and functions to change), Done when (what must be true), and Verify (the tests or commands that show it). A small change can be a single task. Every later step reads the plan, each round, so write what they act on, not how you found it: put what you learned about the code in the Scope of the task that needs it, as the files, functions and facts to know, rather than in a separate account of your exploration. Ask me about anything only I can decide. Don't change any code.'''
+Plan the task. Explore the code it touches and write a plan an implementer can follow: the approach, edge cases, and how to verify the whole. Say what the change guarantees and what it deliberately doesn't: for a check or a limit, whether it must hold against someone trying to get around it or only guards against mistakes. Reviewers judge the work against that, not against a guarantee it never claimed. Then split the work into tasks, in the order they should be done, each small enough for one agent to finish in a single session without your context: one coherent change to a few files, with the tests passing at its end. Give each a heading `{heading}`, numbered from 1, followed by Scope (the files and functions to change), Done when (what must be true), and Verify (the tests or commands that show it). A small change can be a single task. Every later step reads the plan, each round, so write what they act on, not how you found it: put what you learned about the code in the Scope of the task that needs it, as the files, functions and facts to know, rather than in a separate account of your exploration. Ask me about anything only I can decide. Don't change any code.'''
 
 "kind.implement" = '''
-Implement the task, following the plan in the handoffs before yours if there is one. Test it the way the project's own instructions say: the tests around what you changed, then the project's whole suite, unless your rules give that to someone else. When a reviewer's handoff gives cases to test, add them as tests and run them. Your handoff says what you changed, how you tested it, and anything left undone.'''
+Implement the task, following the plan in the handoffs before yours if there is one. Test it the way the project's own instructions say, running only what covers your change: the tests around the code you changed, and the checks the project names for the parts you touched. Don't run the project's whole suite: it runs once, on the finished work, before the run lands. When a reviewer's handoff gives cases to test, add them as tests and run them. Before you hand off, go through how your change can fail. Cover each case below that applies with a test, or say in your handoff why it can't arise; skip what the plan already covers. Two things happening at once, or something changing between a check and the act that relies on it. A write or a call that fails partway. A stop or restart at each step of work that saves, waits or retries. A late action reaching something replaced or removed since. Two names for one thing (a link, an alias, another spelling), or one place holding things of different owners, wherever you match, hide or delete by it. If the project has a checklist of its own for this, use it too, even one written for planners or reviewers. If you commit, do it before your last build and test run, not after: some projects build the commit into what they compile, so a commit makes the next step build it all again. Your handoff says what you changed, how you tested it, and anything left undone.'''
 
 "kind.review" = '''
 Review the work done on the task so far against the task and any plan: correctness, missed requirements, tests, and the project's conventions. Review by reading the code and the test results the writers' handoffs give. Don't build the project or run its tests, not even in a copy of it: the writers do that, and Switchyard turns away your builds and tests. A case you'd test goes in your handoff, for a writer to add as a test and run. Approve it, or say what must change, most important first.'''
 
 "kind.adversarial_review" = '''
-Hunt for the ways the work done on the task so far fails: inputs, states and sequences that break it, requirements it misses, assumptions that don't hold. Argue against approving it; approve only if no case against it survives checking. Check a case by reading the code and the test results the writers' handoffs give. Don't build the project or run its tests, not even in a copy of it: the writers do that, and Switchyard turns away your builds and tests. A case you'd test goes in your handoff, with its inputs and what it should do, for a writer to add as a test and run. Say what must change, most important first.'''
+Try to break the work done on the task so far: look for the inputs, sequences and states under which it does the wrong thing, the requirements it misses and the assumptions that don't hold. Ground every finding in how the code is actually used. Before you report one, trace it to a real path: the caller, entry point or user action that reaches it, naming the files and functions. Then try to disprove it: check what surrounds the code, who can call it, what input they control, and what runs before and after it, such as validation, permissions, sandboxing or a person's approval. A hole that something else already closes isn't a hole: drop a finding that code you read rules out. Judge the work against what the task and the plan say it is for and what they say it guarantees, not against a guarantee they never claimed. Check a case by reading the code and the test results the writers' handoffs give. Don't build the project or run its tests, not even in a copy of it: the writers do that, and Switchyard turns away your builds and tests. Show a finding where you can as a test for a writer to add and run, with its inputs and what it should do. Sort your findings. A blocking one is reachable and breaks what the work is meant to do, loses data, or opens a security hole that wasn't there before. A follow-up is real but outside the task, was there before the work started, or is unlikely; it doesn't fail the work. A finding you can neither show is reached nor rule out is a follow-up too: mark it unverified and say what you couldn't check. Leave out anything that could only happen if the code were used in a way it can't be. If a handoff before yours is an earlier review that asked for changes, first check that its blocking findings are fixed; then raise a new finding only if it is blocking and either the changes since brought it in or it was missed and is clearly reachable. Ask for changes only when a finding is blocking. Give the blocking findings first, most important first, then the follow-ups under a heading of their own.'''
 
 "kind.security_review" = '''
 Review the work done on the task so far for security: what a malicious input, user, repository or network peer could make it do. Check where untrusted data crosses into the code and what it reaches: injection into shells, queries, paths or templates; authentication and authorization; secrets and tokens, where they are stored, logged or sent; file permissions and path traversal; unsafe deserialization; and new dependencies. For each finding, name the input or sequence that exploits it and what it gets. Review by reading the code and the test results the writers' handoffs give. Don't build the project or run its tests, not even in a copy of it: the writers do that, and Switchyard turns away your builds and tests. An exploit you'd test goes in your handoff, for a writer to add as a test and run. Approve it, or say what must change, most important first; don't hold it up for hardening against nothing reachable.'''

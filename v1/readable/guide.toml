@@ -23,7 +23,7 @@ the sandbox is off, so your commands run with the user's own reach'''
 
 # With asks off for the place, and the sandbox on.
 no_asks = '''
-The user has turned asks off for {place} (`Sandbox › Ask me`): those tools, and `propose_test_split`, turn you down at once, so don't call them. Tell the user what you need, why, and the setting that gives it.'''
+The user has turned asks off for {place} (`Sandbox › Ask me`): those tools, `request_install`, `propose_test_split` and `propose_prepare` turn you down at once, so don't call them. Tell the user what you need, why, and the setting that gives it.'''
 
 # With the sandbox off, in place of the sections on files, hosts, ports and sockets.
 off = '''
@@ -38,11 +38,23 @@ You may write your checkout, your scratchpad, temp (`$TMPDIR`) and your repo's g
 "write.none" = '''
 nothing more'''
 
+"write.cache" = '''
+- Package caches: your project's cache folder, which every worktree of the project shares and a read-only step writes too. npm, Yarn, pnpm, NuGet, .NET, pip, uv, Go's module and build caches, Gradle and Maven (where the folder's path has no space) are already pointed into it, unless the user's login points one elsewhere. Cargo isn't: for it, use temp as below. Every session of the project writes the same folder, so leave nothing there another session shouldn't build from.'''
+
+"write.cache.off" = '''
+- Package caches: {place} has its project cache turned off (`Sandbox › Project cache`), so no tool is pointed at one: use temp as below, or the user turns it back on.'''
+
+"write.cache.sbx" = '''
+- Package caches: your VM keeps its own, so no project cache folder is given.'''
+
 "write.caches" = '''
 - A tool's cache or build output elsewhere (`~/.cargo`, `~/.npm`, a `target/` you can't write): point the tool at temp first, such as `CARGO_HOME=$TMPDIR/cargo-home`, `CARGO_TARGET_DIR=$TMPDIR/target` or `npm_config_cache=$TMPDIR/npm-cache`.'''
 
 "write.ask" = '''
 - A folder the task really needs: ask with your `request_writable` tool, or without it the user adds it to `Sandbox › Also writable`. Writable from this session's next start. A cache shared that way is one any session can poison for the others, so say what it's for.'''
+
+"write.install" = '''
+- A toolchain install under home (`rustup component add`, `nvm install`, `npx playwright install`, `dotnet tool install`): ask with your `request_install` tool, which has the user run that one command for you, once, outside the sandbox. Don't ask to write its folder with `request_writable` instead: a folder of programs that run from `PATH` (`~/.cargo/bin`, `~/.rustup`, `~/.nvm`, `~/.dotnet/tools`) made writable would let any session change what every session runs.'''
 
 "write.protected" = '''
 - `~/.ssh`, the shells' startup files, `gh`'s config, the repo's `.git/hooks` and `.git/config`: protected, unless ticked in `Sandbox › Also writable, built in`. Ticked in {place}: {ticked}.'''
@@ -73,7 +85,7 @@ gh's config'''
 - Never, whatever the settings: Switchyard's own files and binary, and the accounts' settings and sign-ins (Claude's `settings.json`, `CLAUDE.md`, `hooks/`, `skills/`; Codex's `config.toml`, `AGENTS.md`, `rules/`). If one must change, give the user the exact edit to make themselves.'''
 
 "write.read_only_step" = '''
-- A step of a run that's read-only writes only temp. That isn't a setting: put what should change in your handoff.'''
+- A step of a run that's read-only writes only temp, and its project's cache where it has one. That isn't a setting: put what should change in your handoff.'''
 
 read = '''
 ## A file you can't read
@@ -161,6 +173,33 @@ A test split says how one of {place}'s test commands runs as parts, so a run of 
 "splits.none" = '''
 none yet'''
 
+# Said only where the session's project gives its sessions worktrees of their own: its commands for a
+# new worktree (`setup`, each as told, or `setup.none`).
+setup = '''
+## A new worktree's commands
+{place}'s sessions get worktrees of their own, and a new one has none of the folders git ignores. A session whose start makes its worktree is told to run these first, inside its sandbox: {setup}.
+- A command every new worktree here needs that isn't listed, such as `npm ci` or `dotnet restore`: propose it with your `propose_prepare` tool, which shows the user the whole command and waits for them to Allow or Deny it. It holds for worktrees made from then on and isn't run for you, so if you need it now, run it yourself. Don't propose again one they denied. Without the tool, they add it in `Worktrees › Commands for a new worktree`.
+- A slow first build in each new worktree: such a command can copy what stays valid there, such as compiled dependencies, from the main checkout's build output. `propose_prepare` says how to write one.'''
+
+"setup.none" = '''
+none yet'''
+
+"setup.in" = '''
+`{command}` in `{folder}`'''
+
+# Said to a session of a project.
+repo_setup = '''
+## The repo setup
+A project's Switchyard setup can be committed in its repo, in `.switchyard/` in the project's own folder, so everyone who has the repo works with it: `setup.json` holds its settings, and `recipes/*.json` and `playbooks/*.json` one recipe or playbook each. The rest of `.switchyard/` (handovers, `runs/`, `parts/`) is Switchyard's own and stays out of git.
+- A change to one counts once it's on the branch new work starts from, not in your checkout or on your branch. What runs a command, adds a PATH folder or loosens the sandbox then waits for the user's yes on each PC, so tell them when you add one.
+- It never holds a secret's value, only the names of those the project needs. A path under home is written `~/…`.
+- Before you commit one, run `switchyard setup-check` in the checkout: it names each mistake with its file, and fails when there are any. Change one only when the task asks for it.'''
+
+# Said only when the session's place has Helpers off.
+helpers_off = '''
+## Helpers
+Helpers are off in {place}, so your `start_helper` tool turns you down. Only the user turns them on, with `Helpers` in {place}'s settings (Start freely, or Ask first). Do the work yourself, or say what a helper would have done.'''
+
 credentials = '''
 ## A credential or an environment variable
 - A value this project's commands need (`DATABASE_URL`, a staging API key): the user adds it under `Secrets`, where its name is the environment variable's. It's in your environment from this session's next start. Ask them to add it there rather than paste it into the chat, and don't write a value you were given into a file, a commit or a message.
@@ -176,7 +215,7 @@ credentials = '''
 
 cli = '''
 ## Switchyard's own CLI and API
-- Yours to run: `switchyard slot -- <command>`, `switchyard reach`, `switchyard serve`, and your Switchyard tools, which act on this session only. `session_info` says where it stands now: its scratchpad, linked sessions, followed pull requests, ports and slots.
+- Yours to run: `switchyard slot -- <command>`, `switchyard reach`, `switchyard serve`, `switchyard setup-check`, and your Switchyard tools, which act on this session only. `session_info` says where it stands now: its scratchpad, linked sessions, followed pull requests, ports and slots.
 - Not yours: `switchyard status`, `url`, `start`, `stop`, `logs`, `data-dir` and the daemon's HTTP API. They need the daemon's token, which is kept from sessions on purpose. If one would help, give the user the command to run in their own terminal. Never stop or restart the daemon: it ends every session, this one too.
 - Don't read or set `SWITCHYARD_*` variables, and don't call the daemon with this session's token yourself.'''
 

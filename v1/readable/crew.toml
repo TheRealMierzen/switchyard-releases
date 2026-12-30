@@ -1,0 +1,50 @@
+# A crew's landing session: it lands the crew's integration branch on the default branch, once every
+# issue the crew took has been merged into it.
+
+# `branch` is the integration branch, `default` the default branch, `open` one of `issue.open.*`, and
+# `issues` one `land.issue.*` line per landed issue, each on a line of its own.
+land = '''You are in a git worktree on `{branch}`, this crew's integration branch: the pull requests for every issue the crew took have merged into it. Land it on `{default}`.
+
+1. Fetch `{default}` and merge it into `{branch}`, resolving any conflicts.
+2. Run the project's checks as its own instructions say, and fix what they find.
+3. Push `{branch}`.
+4. Open a {open} from `{branch}` into `{default}`. Its body lists every issue that landed, each line as given here:
+{issues}
+
+Don't merge it or any other pull request, and don't push to `{default}`: merging is left to the user.'''
+
+# An issue on the repo's own forge, which the pull request closes when it merges. The closing keyword
+# stays out of a code span, where the forge wouldn't act on it.
+"land.issue.closes" = '''- {title}: Closes {url}'''
+# An issue on another tracker, or a local file, which the pull request can't close: `ref` is its URL
+# or file. Whether it closes once the branch merges depends on the project (Switchyard, its tracker,
+# or the branch's own `.scratch`), so the line says only what this pull request doesn't do.
+"land.issue.named" = '''- {title}: {ref} (this pull request doesn't close it)'''
+# The same on GitLab, which calls it a merge request.
+"land.issue.named.gitlab" = '''- {title}: {ref} (this merge request doesn't close it)'''
+
+# A crew's carry-over session: it puts the group's earlier pull requests into the default branch together,
+# before Switchyard retargets them to the integration branch and merges them there. Switchyard goes on
+# only once each one's branch on origin holds the one before it, the first the integration branch itself,
+# and `here` is on origin at the last one's commit, which says the checks passed.
+
+# `here` is the session's own branch, `branch` the integration branch, `default` the default branch, and
+# `pulls` one `carry.pull` line per pull request, in the order they merge.
+carry = '''You are in a git worktree on `{here}`, a branch of your own made from `{branch}`, this crew's integration branch. These pull requests were opened into `{default}`, and are to go into `{branch}` instead, in this order:
+{pulls}
+
+Each may be fine on its own and still conflict, or not build, with the others. So put them together here first:
+
+1. Fetch origin. Merge `origin/{default}` into your branch, then `origin/{branch}` if it has moved.
+2. In the order above, merge each pull request's branch from origin into yours, resolving conflicts so that every one still does what it set out to. After each, note the commit you're on: that's the commit its branch gets, even where the merge changed nothing.
+3. Run the project's checks as its own instructions say, and fix what the combination broke. Commit the fixes on top: the last pull request's branch gets that commit instead.
+4. Only once the checks pass, push each noted commit to its pull request's branch, and your own branch at the last of them, all in one go and never forced: `git push --atomic origin <commit>:refs/heads/<branch> … HEAD:refs/heads/{here}`. Your own branch on origin tells Switchyard the checks passed. If a branch moved meanwhile, the push is refused: merge what's new, check again, then push.
+
+If they can't be put together, or the checks can't be made to pass, push nothing and say why.
+
+Don't retarget or merge any pull request, and don't push to `{branch}` or `{default}`: once you're done, Switchyard checks that each branch has the ones before it, then retargets and merges them.'''
+# One of them: `issues` are the issues it does, by their short references.
+"carry.pull" = '''- {url} from `{branch}`, for {issues}'''
+
+# What a crew's session is told once its model server answers again, having cut off its turn by going off.
+carry_on = '''The server your model runs on stopped answering partway through your turn, and it's back. Carry on where you left off: check what is already done first.'''

@@ -1,0 +1,27 @@
+# What a session is told of its commands' toolchain (docs/SPEC.md → Launching › *A project's
+# toolchain*), at launch and at resume, only when there's something to say. `picked` and `missing`
+# are each empty, or a blank line and then `picked` or `missing` below.
+note = '''
+Switchyard worked out your commands' toolchain when your session started or resumed, from your project's PATH folders and the version files from your folder up to the checkout's root. What it found reaches the commands you run, not your own process, and a change to those files reaches them at your next resume.{picked}{missing}'''
+# `list`: one `picked.item` a line.
+picked = '''Your commands get these first on their PATH:
+{list}'''
+# A version put on PATH: `by` is its manager ("nvm"), `file` the file that asked for it.
+"picked.item" = '''- {tool} {version} from {by}, as `{file}` asks'''
+# `list`: one `missing.*` a line.
+missing = '''Not there:
+{list}'''
+# A version asked for that isn't installed, with the command that would install it.
+"missing.version" = '''- {tool} {asked}, which `{file}` asks for, isn't installed. To have it installed, ask with `request_install` to run `{install}`.'''
+# One with no one command that installs it (a .NET SDK).
+"missing.no_command" = '''- {tool} {asked}, which `{file}` asks for, isn't installed, and no one command installs it: if your work needs it, tell the user.'''
+# One of the project's PATH folders (`defaults.path`), left out: `why` is one of `folder.*`.
+"missing.folder" = '''- The project's PATH folder `{path}` is left out: {why}.'''
+"folder.not_there" = '''it isn't there'''
+"folder.secret" = '''it's in or holds a folder of secrets'''
+"folder.writable" = '''it's inside what this session may write'''
+"folder.splits" = '''its name holds the character PATH is split on'''
+
+# Added to `request_install`'s answer when an install that exited 0 changed the toolchain, and the
+# agent's commands can't have it before a resume (Codex, or a Claude given no env file).
+after_install = '''Switchyard worked your commands' toolchain out again after this install, and it changed: the change reaches your commands at your next resume, not before.'''

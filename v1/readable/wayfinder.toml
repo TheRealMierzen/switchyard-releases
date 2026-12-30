@@ -61,3 +61,36 @@ last_ticket = '''
 
 Other sessions may be working this map's other tickets at the same time, so read the map again just before you record your ticket's resolution. If no other ticket on it is still open after yours, nothing is left to graduate its **Not yet specified** section, so settle every item still there in this session, alongside your ticket's own questions to the user: one the Destination already covers is removed, one past the destination moves to **Out of scope** with why, and one still to decide becomes a ticket, wired like any other. Only once that section is empty is the way clear.
 '''
+
+# For a session a crew or timer started on a ticket of a local map: Switchyard marks the ticket
+# claimed in its file as the session starts, where git doesn't track `.scratch`.
+claimed_local = '''
+A crew started this session on its ticket. Where the ticket's file already says `Status: claimed` when you first read it, Switchyard wrote that for this session as it started it: the claim is yours, so carry on with the ticket rather than leave it to someone else, and don't claim it again.'''
+
+# For a session charting a map from an issue (Chart a map), as an issue rule, a crew or a timer starts
+# it. `target` is the issue's URL or path; `read` is one of `issue.read.*`, `comment` one of
+# `from_issue.comment.*` and `close` one of `from_issue.close.*`, for the issue's tracker.
+from_issue = '''
+# Chart a map from an issue
+
+This session charts a wayfinder map from the issue {target}, because it is too big for one run. Read it ({read}) and chart the map from it and what it says, as you would from a description you were given. Then, in this order:
+
+1. Link the issue and the map to each other: the issue's URL in the map's Notes, and {comment}.
+2. Once its tickets are filed, read them back and check each is filed under the map and, on a tracker with blocking links, that each blocker is a real blocking link, not only a line in a body.
+3. Close the issue: {close}. Closing it hands the issue over to the map; nothing else starts work on it.
+
+Don't start work on any of the map's tickets, and don't change any code: the map waits for the user. If the user declines to chart it, leave the issue open.'''
+
+"from_issue.comment.github" = '''a comment on the issue with the map's URL (`gh issue comment {target} --body ...`)'''
+"from_issue.comment.other" = '''a comment on the issue with the map's URL, with the `tracker_comment` tool'''
+"from_issue.comment.local" = '''a line in the issue's file linking the map'''
+"from_issue.close.github" = '''`gh issue close {target} --comment ...`, the comment naming the map'''
+"from_issue.close.other" = '''with the `tracker_close` tool, with a comment naming the map'''
+"from_issue.close.local" = '''add a `Status: closed` line under its title in its file, and a line naming the map'''
+
+# For a session charting a map from an item (Chart a map, What an item starts). `source` is the
+# item's source's name.
+from_item = '''
+# Chart a map from an item
+
+This session charts a wayfinder map from the item it was started from, because it is too big for one run. Read it with the `item_read` tool and chart the map from it. In the map's Notes, name the item's link back, as `item_read` gives it, or where it has none, its source ({source}) and its title. Once the map is charted and its tickets are read back, mark the item handled with `item_handled`. Don't start work on any of the map's tickets, and don't change any code: the map waits for the user. If the user declines to chart it, leave the item as it is.'''

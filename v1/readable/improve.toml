@@ -5,7 +5,7 @@ prompt = '''{opening} and suggest how this project's agent setup could make the 
 
 What happened is in {dir}: {what}. Read the project's agent setup too: AGENTS.md and CLAUDE.md files (the nested ones as well), skills under `.claude/skills` and `.agents/skills`, rules under `.claude/rules` and `.cursor/rules`, and `.claude/settings.json`.
 
-Look for where {it} lost time or went wrong, and what would have headed it off: commands guessed or run wrong, the layout or conventions found out the hard way, instructions missing, stale, contradicted or ignored, the same mistake caught by a reviewer more than once, permission prompts that keep coming, a workflow that a skill would have done better.
+Look for where {it} lost time or went wrong, and what would have headed it off: commands guessed or run wrong, the layout or conventions found out the hard way, instructions missing, stale, contradicted or ignored, the same mistake caught by a reviewer more than once, builds or tests run again though nothing they cover had changed, permission prompts that keep coming, a workflow that a skill would have done better.
 
 Then end your turn with your suggestions as a numbered list, at most about eight, the strongest first. Each says what happened (which session, and its words where they help), the change, and why it would help. A change is one of:
 - an addition to or fix of an AGENTS.md or CLAUDE.md, with the text;

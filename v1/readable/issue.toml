@@ -3,12 +3,18 @@
 
 plain = '''Work on this issue: {target}'''
 
-# How work on a branch of its own lands. `open` is one of `open.*`; `closes` is `closes`, or nothing
-# for a local file; `into` is one of `into.*`, or nothing into the default branch.
+# How work on a branch of its own lands. `open` is one of `open.*`; `closes` is `closes`, or one of
+# `closes.local*` for a local file; `into` is one of `into.*`, or nothing into the default branch.
 pull_request = '''You are on a branch of your own in a git worktree. Once the work is committed, push the branch and open a {open}{closes}.{into} Don't merge it or any other pull request, and don't push to its base branch: merging is left to the user.'''
 
 # `title` is `title` on Shortcut, Linear and Jira, else nothing.
 closes = '''{title} whose body says `Closes {url}`'''
+# A local issue's file, in place of `closes`: the project's own where git doesn't track `.scratch`,
+# which Switchyard marks done once the pull request merges, or the branch's own copy where it does.
+"closes.local" = '''. Don't mark the issue done yourself: Switchyard sets its `Status:` to `done` once the pull request merges'''
+# With no forge Switchyard knows, it sees no merge, so the session marks it.
+"closes.local_no_forge" = '''. Once the branch is pushed, set the issue's `Status:` to `done` in its file'''
+"closes.local_tracked" = ''', with the issue's file saying `Status: done` in it, so the issue closes when it merges'''
 title = ''', whose title starts with `{reference}`,'''
 
 "into.github" = ''' Your branch started from `{branch}`, not the default branch, so the pull request goes into `{branch}`: pass `--base {quoted}`.'''
@@ -59,3 +65,48 @@ branch = '''This is {id}, and this checkout is on its branch `{branch}`. Commit 
 "ready.check.label" = ''' Check that `{label}` is on it only when an agent could do the issue in one session without asking anything.'''
 "ready.check.excluded" = ''' Check that it left none of {labels} on the issue that no longer applies, and took off none that still does.'''
 "ready.check.state" = ''' If the issue is outside {states}, check that the triager named the state it belongs in and asked before moving it, rather than moving it.'''
+
+# `{ready}` for a start in a group on a tracker its projects share (Triage's triager, a skill or
+# recipe start), in place of the group's own ready condition, which means "ready to triage". See
+# docs/SPEC.md → Issue explorer → Triage in a group. `routes.told` lists each `routes.route`; then
+# come `routes.off` (with the group's ready labels), `routes.split` (and `routes.split.off`),
+# `routes.state.*` (each routed project's ready states, one `routes.state.one` each), `routes.failed`
+# and `routes.failed.act` (or `.act.plain` where the group has no ready labels), and `routes.propose`
+# for Triage's triager, which a reviewer follows. With no route at all, `routes.none` takes the place
+# of all but the failed part's act.
+"routes.route" = '''`{label}` for {project}, in `{path}`'''
+"routes.told" = ''' This tracker is shared by several projects, and triage here routes the story to the project that should build it, by adding that project's routing label: {routes}. Read each project's code to find whose the work is, then add the label of the project that builds it. A routing label not on the tracker yet is added anyway; every other label must already exist.'''
+"routes.off" = ''' Then take {labels} off, which mark it as waiting for triage.'''
+"routes.split" = ''' If it needs more than one project, split it: file one child per project with the `tracker_create` tool and its `parent`, each labelled with that project's routing label alone. Each child's body says what that project builds and the contract between them: what each side builds, what they share and which lands first. Where one must land first, link the other to it with the `tracker_link` tool's `blocked_by`. Give the parent no routing label.'''
+"routes.split.off" = ''' Take {labels} off the parent too.'''
+"routes.state.one" = '''{project}: {states}'''
+"routes.state.ask" = ''' A project takes a story only in its own ready states ({states}). For the story, or for each child, name the ready state of the project it goes to. If it is otherwise ready but in another state, say so, name the state it belongs in, and ask me before moving it there with the `tracker_edit` tool's `state`.'''
+"routes.state.comment" = ''' A project takes a story only in its own ready states ({states}). For the story, or for each child, name the ready state of the project it goes to. If it is otherwise ready but in another state, don't move it: say so, name the state it belongs in, and ask whether to move it there, both in your comment on the story and in your handoff.'''
+"routes.failed" = ''' If a child can't be filed (a Jira sub-task can't have children, or the create fails), or no project fits, the triage has failed.'''
+"routes.none" = ''' This tracker is shared by several projects, but none of them names a routing label for it, so the story can't be routed and the triage has failed.'''
+"routes.failed.act" = ''' When the triage fails, leave {labels} on, say why in a comment on the story, and assign the story with the `tracker_assign` tool so it reaches me.'''
+"routes.failed.act.plain" = ''' When the triage fails, say why in a comment on the story, and assign the story with the `tracker_assign` tool so it reaches me.'''
+"routes.propose" = ''' Propose the routing before you apply it: your comment on the story and your handoff say where it goes and, for a split, what each child would say. Add no routing label, take no label off and file no child until you're prompted again after the reviewer approves; then apply what was approved.'''
+
+# For a story sent back to triage, after the rest: what's already there, read now, as one
+# `routes.earlier` listing each `.session`, `.run` and `.pull` (by member), then each `.child`
+# (`.child.unrouted` where no routing label of the group's is on it), joined by "; ". `.going`,
+# `.ended`, `.open` and `.closed` are the states and statuses it gives. Left out for a fresh story.
+"routes.earlier" = ''' It was triaged before and sent back, and this is already there: {work}. Take that into account when you route it. On a split parent you may file a child for a project the story now needs. You may close a child that's no longer needed, with the `tracker_close` tool and a comment saying why, but only if it has no session under way and no open pull request; otherwise leave that child to me and say so.'''
+"routes.earlier.session" = '''{project}'s session "{title}" ({state})'''
+"routes.earlier.run" = '''{project}'s run "{title}" ({state})'''
+"routes.earlier.pull" = '''{project}'s pull request {pull} ({state})'''
+"routes.earlier.child" = '''child {id} "{title}", routed to {project} ({status})'''
+"routes.earlier.child.unrouted" = '''child {id} "{title}", routed nowhere ({status})'''
+"routes.earlier.going" = '''under way'''
+"routes.earlier.ended" = '''ended'''
+"routes.earlier.open" = '''open'''
+"routes.earlier.closed" = '''closed'''
+
+# `{ready}` for Triage's reviewer in a group: what to check of the routing the triager proposes, each
+# clause only where it applies. `check.route` lists the routes as `routes.told` does.
+"routes.check.route" = ''' Check that the proposed route goes to the projects whose code the work touches ({routes}), and to only one unless the work needs more.'''
+"routes.check.split" = ''' For a split, check that each child would carry its project's part and the contract between them, with `blocked_by` where order matters.'''
+"routes.check.off" = ''' Check that {labels} would come off.'''
+"routes.check.state" = ''' Check that states are asked about, not moved: a project takes a story only in its own ready states ({states}).'''
+"routes.check.none" = ''' No project names a routing label for this tracker, so check that the triager routed nothing, left the story's labels on and assigned it.'''

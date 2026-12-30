@@ -1,0 +1,36 @@
+# What a helper is told as it starts, and what `start_helper` and `end_helper` say back. `parent` is
+# the title of the session it helps, `handle` the handle it calls that session by, and `tool` the
+# tool it reports with.
+title = '''{handle} for {parent}'''
+
+"first.copy" = '''You're a helper of the Switchyard session "{parent}", which you call `{handle}`. It started you for the task below. You work in a throwaway copy of its folder: its committed and uncommitted changes, without files git ignores. You can build and run tests here, but you can't edit files, and nothing you write leaves this copy. When you're done, report to it with `{tool}` (handle `{handle}`) and end your turn; it may ask you more.'''
+"first.copy.codex" = '''You're a helper of the Switchyard session "{parent}", which you call `{handle}`. It started you for the task below. You work in a throwaway copy of its folder: its committed and uncommitted changes, without files git ignores. You can build and run tests here. Don't edit files: nothing you write leaves this copy. When you're done, report to it with `{tool}` (handle `{handle}`) and end your turn; it may ask you more.'''
+"first.writes" = '''You're a helper of the Switchyard session "{parent}", which you call `{handle}`. It started you for the task below. You may write: you're in a worktree of your own on the branch `{branch}`, made from its last commit, so its uncommitted changes aren't here. Commit your work on this branch; it merges or cherry-picks from it. When you're done, report to it with `{tool}` (handle `{handle}`), naming what you committed, and end your turn; it may ask you more.'''
+
+"started.copy" = '''Started `{handle}` in a throwaway copy of your folder. It reports with a message to you, which reaches you as a prompt once your turn has ended: end your turn to wait for it. Message it with `{tool}`.'''
+"started.writes" = '''Started `{handle}` in a worktree of its own on the branch `{branch}`, made from your last commit: your uncommitted changes aren't in it, so commit first if it needs them. What it commits stays on that branch for you to merge or cherry-pick. It reports with a message to you, which reaches you as a prompt once your turn has ended: end your turn to wait for it. Message it with `{tool}`.'''
+
+"refused.by_helper" = '''Helpers can't start or end helpers. Do the work yourself, or report to the session that started you.'''
+"refused.not_here" = '''This session can't have helpers: a run's steps, orchestrators and the Yardmaster have their own ways to start sessions.'''
+"refused.off" = '''Helpers are off where this session runs: its project's or group's **Helpers** setting is Off, and only the user can change it. Do the work yourself.'''
+"refused.not_a_repo" = '''Helpers need this session's folder to be a git repository, and it isn't one.'''
+"refused.copy_in_vm" = '''Nothing was started: this session's place runs its sessions in Docker Sandboxes, where a read-only helper can't be kept to its copy. Start one with `writes: true`, in a worktree of its own, or do the work yourself.'''
+"refused.no_prompt" = '''Nothing was started: say what it's to do in `prompt`.'''
+"refused.handle" = '''Nothing was started: {why}. Pick another handle, or leave it out.'''
+"refused.cap" = '''Nothing was started: this session already has {cap} helpers, as many as it may have at once. End one with `{tool}` first.'''
+"refused.not_installed" = '''Nothing was started: {provider} isn't installed here (`{binary}` isn't on PATH).'''
+"refused.no_provider" = '''Nothing was started: there's no provider called "{provider}". Use `claude`, `codex`, `gemini` or `copilot`, or leave it out.'''
+"refused.unavailable" = '''Nothing was started: {why}'''
+"refused.failed" = '''Nothing was started: {why}'''
+"refused.not_a_helper" = '''`{handle}` is linked to this session but isn't one of its helpers, so it wasn't ended. `{tool}` ends only the helpers this session started.'''
+"refused.unknown" = '''This session has no helper called `{handle}`. Its helpers: {helpers}.'''
+"refused.said_no" = '''Nothing was started: the user said no to starting `{handle}`. Do the work yourself, and don't ask for it again unless they say to.'''
+"refused.withdrawn" = '''Nothing was started: the ask to start `{handle}` was withdrawn before the user answered it.'''
+"refused.unanswered" = '''Nothing was started: the user didn't answer the ask to start `{handle}` within {minutes} minutes. Do the work yourself, or ask again later.'''
+"refused.unknown.none" = '''This session has no helper called `{handle}`: it has none.'''
+
+"ended" = '''Ended `{handle}`: it's finished and no longer linked to you.'''
+
+# What a helper's parent is told of it, as Switchyard's own notes.
+"ended_unreported" = '''`{handle}`, a helper of yours, stopped without reporting to you since it was last prompted, so what it was doing may be unfinished. If it's still linked to you, ask it where it got to with `{tool}`; otherwise carry on without its report.'''
+"waiting" = '''`{handle}`, a helper of yours, is waiting on the user: it asked them something only they can answer. It carries on once they have, and reports then; there's nothing for you to answer.'''

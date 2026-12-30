@@ -1,0 +1,3 @@
+# What a timer that keeps a window open sends: one short message, only to open the account's 5-hour
+# window.
+keep_open = '''Reply with only: ok'''

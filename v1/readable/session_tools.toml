@@ -23,6 +23,12 @@ this_project = '''this project'''
 "wanted.domain.bad_port" = '''`{domain}` names a port that isn't one: a port is a number from 1 to 65535.'''
 "wanted.path" = '''`path` is absolute, or under home as `~/…`.'''
 "wanted.too_wide" = '''`{path}` is too wide to ask for: name the folder the task writes.'''
+"wanted.parent" = '''`{path}` has `..` in it: name the folder itself, absolute or under home as `~/…`.'''
+"wanted.programs" = '''`{path}` holds programs or settings that run outside the sandbox, so it's never made writable. For an install there, ask with `{tool}` to have the user run that one command for you.'''
+"wanted.install" = '''`command` is the command line to run, as you would type it in your checkout.'''
+"wanted.install.lines" = '''`command` is one line of plain text, as the user sees it: no line breaks, control characters or invisible formatting characters. Ask for each command on its own.'''
+"wanted.install.long" = '''`command` is longer than {most} bytes: ask for a shorter line, or for each command on its own.'''
+"wanted.prepare.folder" = '''`folder` is a folder of your checkout, relative to its top, such as `app`: not absolute, not outside it with `..`, and plain text. Leave it out for the top.'''
 
 # A proposed test split that couldn't split anything. A part's placeholders (`{index}`, `{index0}`,
 # `{count}`) are values: the split reads them back. `oses` lists the OSes a part may run on.
@@ -40,6 +46,7 @@ this_project = '''this project'''
 "named.port" = '''port {port}'''
 "named.value" = '''`{value}`'''
 "named.split" = '''a test split for `{command}`'''
+"named.install" = '''running `{command}`'''
 
 # How a session uses what it asked for once it's listed (`how`). `restart` is `how.restart`.
 "how.port" = '''Reach it with `switchyard reach {port} -- <command>`, and serve on it with `switchyard serve {port} -- <command>`.'''
@@ -76,6 +83,46 @@ this_project = '''this project'''
 "split.withdrawn" = '''The proposal was withdrawn before the user answered.'''
 "split.unanswered" = '''The user didn't answer within {minutes} minutes, so the proposal was withdrawn.'''
 
+# How a proposed command for a project's new worktrees (`propose_prepare`) ended. `folder` is
+# `prepare.top`, or `prepare.in` with the folder of the checkout it runs in.
+"prepare.top" = '''at the top of the checkout'''
+"prepare.in" = '''in `{folder}`'''
+"prepare.no_project" = '''This session's folder belongs to no project, and only a project has commands for a new worktree. Tell the user which project the command is for.'''
+"prepare.worktrees_off" = '''{place}'s sessions don't get worktrees of their own (its worktree policy is off), so it has no commands for a new worktree and the user isn't asked. If you need `{command}`, run it yourself.'''
+"prepare.listed" = '''{place} lists `{command}`, {folder}, in its commands for a new worktree already: a session whose start makes its worktree is told to run it first. If you need it now, run it yourself.'''
+"prepare.asks_off" = '''The user has turned asks off for {place}, so they aren't asked. Don't propose it again: tell them you'd add `{command}`, and why, and that `Worktrees › Commands for a new worktree` in {place}'s settings takes it.'''
+"prepare.added" = '''The user added it: `{command}`, {folder}, is in {place}'s commands for a new worktree now, so each session whose start makes its worktree from now on is told to run it first. That doesn't run it for you: if you need it now, run it yourself, inside your sandbox.'''
+"prepare.unsaved" = '''The user added it, but {place}'s settings couldn't be saved: {error}'''
+"prepare.no" = '''The user said no to adding `{command}` to {place}'s commands for a new worktree. Don't propose it again unless they tell you to.'''
+"prepare.withdrawn" = '''The proposal was withdrawn before the user answered.'''
+"prepare.unanswered" = '''The user didn't answer within {minutes} minutes, so the proposal was withdrawn.'''
+
+# How an ask to run an install (`request_install`) ended. `tail` is `install.tail`, or
+# `install.tail.none` when it printed nothing; `minutes` is its time limit, the wait for a slot, or
+# the wait for an answer.
+"install.ran" = '''The user allowed it, and it ran once in your checkout and exited 0.{tail}'''
+"install.ran.failed" = '''The user allowed it, and it ran once in your checkout but exited with status {code}.{tail}'''
+"install.ran.signal" = '''The user allowed it, and it ran once in your checkout but was ended by a signal.{tail}'''
+"install.late" = '''The user allowed it, but it didn't finish within {minutes} minutes, so it was ended.{tail}'''
+"install.tail" = ''' The last of what it printed:
+{tail}'''
+"install.tail.none" = ''' It printed nothing.'''
+"install.no_slot" = '''The user allowed it, but no slot came free within {minutes} minutes, so it didn't run. Ask again later if you still need it.'''
+"install.turned_away" = '''The user allowed it, but it was turned away while it waited for a slot, so it didn't run: {reason}'''
+"install.failed" = '''The user allowed it, but it couldn't be started: {error}'''
+"install.no" = '''The user said no to running `{command}`. Don't ask again unless they tell you to, and don't run it another way.'''
+"install.asks_off" = '''The user has turned asks off for {place}, so they aren't asked to run `{command}`. Don't ask again, and don't run it another way: tell them what you need run and why.'''
+"install.read_only" = '''This session only reads, so it can't ask to run anything. Tell the user what you'd need run and why.'''
+"install.denied" = '''`{command}` runs `{prefix}`, which {place} denies, so the user isn't asked. Don't run it another way.'''
+"install.hidden" = '''{place} denies commands, so an install there must be one plain command: a program and its arguments, with no shell syntax (`;`, `|`, `&&`, redirections, `$`, quotes left open, globs, `~`), no wrapper (`sudo`, `env`, `timeout`, …), and no shell or interpreter (`bash`, `python`, `node`, `git`, …). `{command}` isn't, so the user isn't asked. Ask again with a plain line.'''
+"install.off" = '''The sandbox is off for {place}, so nothing holds you from running `{command}`: run it yourself.'''
+"install.sbx" = '''{place}'s sessions run in Docker Sandboxes, whose VM an install on this PC never reaches, so the user isn't asked. Install it inside the sandbox, or tell the user what you need.'''
+"install.withdrawn" = '''The ask was withdrawn before the user answered, and nothing ran.'''
+"install.unanswered" = '''The user didn't answer within {minutes} minutes, so the ask was withdrawn and nothing ran.'''
+"install.unknown" = '''The call was cut off while it ran (Switchyard restarted, or the connection was lost), so how it ended isn't known. Check whether what it installs is there before you ask again.'''
+"install.unsaved" = '''Switchyard couldn't keep this ask, so the user isn't asked and nothing ran: {error}. Try again later.'''
+"install.not_asked" = '''This call came back for an ask to run another command, or in another folder, so `{command}` isn't run and the user isn't asked. Ask again with `request_install`.'''
+
 # `session_info`'s heavy commands, where its project has slots: this PC's (`slots`, one of `cap.*`),
 # the project's own when lower (`own`), and how many run and wait (`running.*`, `waiting.*`).
 slots = '''{slots} on this PC{own}; {running}, {waiting}. A listed command waits for its turn by itself; run any other heavy one as `switchyard slot -- <command>`.'''
@@ -109,6 +156,19 @@ fix = '''{what}: fix it from the bell in Switchyard's app.'''
 "info.peers.none" = '''Linked sessions: none.'''
 "info.peers" = '''Linked sessions, which `{tool}` messages by handle:'''
 "info.peer" = '''`{handle}`: "{title}"{place}'''
+# The session's helpers, a line each, shown only when it has some. `state` is one of
+# `info.helper.{at_work,idle,waiting,stopped}`, `model` one of `info.helper.model*`, `works` one of
+# `info.helper.{writes,copy}`; `tool` is `end_helper`.
+"info.helpers" = '''Your helpers, which report to you and which `{tool}` finishes by handle:'''
+"info.helper" = '''`{handle}`: {state}; {provider}, {model}; {works}, in {folder}'''
+"info.helper.at_work" = '''at work'''
+"info.helper.idle" = '''idle'''
+"info.helper.waiting" = '''waiting on the user'''
+"info.helper.stopped" = '''stopped'''
+"info.helper.model" = '''model `{model}`'''
+"info.helper.model.default" = '''its place's default model'''
+"info.helper.writes" = '''writes on its own branch'''
+"info.helper.copy" = '''reads only, in a throwaway copy'''
 "info.follows.none" = '''Pull requests followed: none.'''
 "info.follows" = '''Pull requests followed:'''
 "info.follow" = '''`{label}` {url}{role}: {threads}'''

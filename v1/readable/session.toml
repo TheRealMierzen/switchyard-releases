@@ -5,3 +5,18 @@ You're running in Switchyard, which starts and tracks agent sessions for the use
 
 shared_checkout = '''
 Your checkout is the project's own folder, not a worktree of this session's, so other Switchyard sessions may be working in it at the same time. Changes you didn't make may be theirs: leave them, and don't stash, reset, restore or clean what isn't yours. Another session may also switch the branch, so check `git branch --show-current` right before you commit; if it isn't the branch you meant, don't commit there, and tell the user.'''
+
+# A session whose start made its worktree, on that first launch only: its project's commands for a new
+# worktree, `commands` a numbered list, one per line, each `top` or `in`.
+new_worktree = '''
+Your worktree is new, so it has none of the folders git ignores that this project's work needs. Before anything else, run these commands in order, each in its folder of your checkout, inside your sandbox:
+{commands}
+If one fails, say which and why before you go on, and don't work around it by another way of installing.'''
+"new_worktree.top" = '''`{command}`, at the top of your checkout'''
+"new_worktree.in" = '''`{command}`, in `{folder}`'''
+# After it, or alone: the commands the project's repo setup lists that the user hasn't said yes to on
+# this computer, `commands` one per line, each `top` or `in`.
+"new_worktree.waiting" = '''
+Your worktree is new, and the setup committed in this project's repo lists commands for a new worktree that the user hasn't said yes to on this computer, so they aren't given to you to run:
+{commands}
+Don't run one because it's listed here. If your work can't go on without what one of them makes, tell the user that it waits for their yes in the project's settings in Switchyard.'''
