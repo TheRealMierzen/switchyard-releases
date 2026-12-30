@@ -117,7 +117,7 @@ A lamp with a halo changed state while you weren't looking at it.
 ## New sessions
 
 **New session**, the **+** next to a project and Ctrl+N start a session straight away with the
-global agent and the project's other defaults. A project or group can be pinned to Claude or Codex
+global agent and the project's other defaults. A project or group can be pinned to one agent
 when it is designed around that agent. Shift+click (Ctrl+Shift+N) opens the dialog instead, to pick a
 different agent, model, effort or worktree, or to give a first prompt.
 Right-click a project for quick starts with a particular agent, model or Codex thinking level.
